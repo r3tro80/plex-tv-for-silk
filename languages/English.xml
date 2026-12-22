@@ -864,4 +864,16 @@
     <source>TV show</source>
     <translation>TV show</translation>
   </entry>
+  <entry id="fullscreen.enter">
+    <source>Enter fullscreen</source>
+    <translation>Enter fullscreen</translation>
+  </entry>
+  <entry id="fullscreen.exit">
+    <source>Exit fullscreen</source>
+    <translation>Exit fullscreen</translation>
+  </entry>
+  <entry id="fullscreen.error">
+    <source>Fullscreen is not available in this browser.</source>
+    <translation>Fullscreen is not available in this browser.</translation>
+  </entry>
 </plexTvLanguage>

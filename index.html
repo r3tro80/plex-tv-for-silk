@@ -152,7 +152,7 @@ header{
 
 .brand{
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr) minmax(0,1.4fr) minmax(max-content,1fr);
   align-items: center;
   gap: 12px;
   font-size: 25px;
@@ -215,6 +215,67 @@ header{
 #currentTime{
   font-size: 25px;
   font-weight: 700;
+}
+
+/* Comando a schermo intero della pagina, accanto all'orologio. */
+
+#toggleFullscreen{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 5px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+}
+
+#toggleFullscreen svg{
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+#toggleFullscreen:hover,
+#toggleFullscreen:focus-visible{
+  color: var(--accent);
+  background: transparent;
+}
+
+#toggleFullscreen:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Mantiene lo sfondo del tema anche quando la radice è in fullscreen. */
+
+:root:fullscreen{
+  background: var(--bg);
+}
+
+:root:-webkit-full-screen{
+  background: var(--bg);
+}
+
+/* Avviso locale: non sovrascrive i messaggi di Plex o della TV. */
+
+#fullscreenError{
+  position: fixed;
+  top: 60px;
+  right: 12px;
+  z-index: 30;
+  max-width: calc(100vw - 24px);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
 }
 
 /* 04. Barra canali, Plex e ricerca */
@@ -1526,6 +1587,19 @@ video{
     font-size: 20px;
   }
 
+  #toggleFullscreen{
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    padding: 3px;
+  }
+
+  #toggleFullscreen svg{
+    width: 22px;
+    height: 22px;
+  }
+
   /* Barra canali, Plex e ricerca */
 
   .channels{
@@ -2075,9 +2149,18 @@ video{
     <div id="headerDateTime">
       <span id="currentDate"></span>
       <strong id="currentTime"></strong>
+      <button id="toggleFullscreen" type="button" hidden>
+        <svg id="fullscreenExpandIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/>
+        </svg>
+        <svg id="fullscreenShrinkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <path d="M21 3l-7 7m0-7v7h7M3 21l7-7m0 7v-7H3"/>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+<div id="fullscreenError" role="status" data-i18n="fullscreen.error" hidden></div>
 <div class="toolbar">
   <nav class="channels" aria-label="Content selection" data-i18n-aria-label="ui.050">
     <div class="channel plex-tab active" data-view="plex">
@@ -2609,7 +2692,10 @@ const englishFallback = {
   "error.paused": "Plex rejected PAUSED ({status}).",
   "plex.missing": "To use Plex, enter the server address and token in Settings.",
   "content.movie": "Movie",
-  "content.show": "TV show"
+  "content.show": "TV show",
+  "fullscreen.enter": "Enter fullscreen",
+  "fullscreen.exit": "Exit fullscreen",
+  "fullscreen.error": "Fullscreen is not available in this browser."
 };
 let languageCatalog = {English:{locale:'en',translations:englishFallback}};
 let languageLocale = 'en';
@@ -2715,6 +2801,7 @@ function applyLanguage(name){
   }
   if($('resumeBtn').dataset.resumeTime) $('resumeBtn').textContent = t("ui.163",{time:$('resumeBtn').dataset.resumeTime});
   updateHeaderDateTime();
+  updateFullscreenButton();
   updateHeaderStatus();
   if(appConfig){
     document.querySelectorAll(".item[data-watch-key]").forEach(renderWatchCard);
@@ -2746,6 +2833,134 @@ function updateHeaderDateTime(){
 
 updateHeaderDateTime();
 setInterval(updateHeaderDateTime,1000);
+
+let fullscreenErrorTimer = null;
+let fullscreenPending = false;
+let fullscreenPendingTimer = null;
+
+// Restituisce la coppia di metodi disponibile per l'intera pagina.
+function getFullscreenApi(){
+  const root = document.documentElement;
+
+  if(typeof root.requestFullscreen === 'function' &&
+     typeof document.exitFullscreen === 'function' &&
+     document.fullscreenEnabled !== false){
+    return {
+      enter: () => root.requestFullscreen(),
+      exit: () => document.exitFullscreen()
+    };
+  }
+
+  const enter = root.webkitRequestFullscreen || root.webkitRequestFullScreen;
+  const exit = document.webkitExitFullscreen || document.webkitCancelFullScreen;
+
+  if(typeof enter === 'function' &&
+     typeof exit === 'function' &&
+     document.webkitFullscreenEnabled !== false){
+    return {
+      enter: () => enter.call(root),
+      exit: () => exit.call(document)
+    };
+  }
+
+  return null;
+}
+
+// Legge lo stato reale del browser, distinguendo la pagina dal solo video.
+function getFullscreenElement(){
+  return document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.webkitCurrentFullScreenElement ||
+    null;
+}
+
+// Aggiorna icona e testi nella lingua corrente, anche dopo un'uscita esterna.
+function updateFullscreenButton(){
+  const button = $('toggleFullscreen');
+  const element = getFullscreenElement();
+  const active = element === document.documentElement;
+  const api = getFullscreenApi();
+
+  button.hidden = (!api && !active) || (!!element && !active);
+  const label = t(active ? 'fullscreen.exit' : 'fullscreen.enter');
+  button.title = label;
+  button.setAttribute('aria-label', label);
+  $('fullscreenExpandIcon').toggleAttribute('hidden', active);
+  $('fullscreenShrinkIcon').toggleAttribute('hidden', !active);
+}
+
+// Conclude la richiesta senza lasciare il comando bloccato nei browser legacy.
+function finishFullscreenRequest(){
+  clearTimeout(fullscreenPendingTimer);
+  fullscreenPendingTimer = null;
+  fullscreenPending = false;
+  updateFullscreenButton();
+}
+
+// Mostra un avviso tradotto senza alterare la sessione video o lo stato Plex.
+function showFullscreenError(){
+  finishFullscreenRequest();
+  const message = $('fullscreenError');
+  message.textContent = t('fullscreen.error');
+  message.hidden = false;
+  clearTimeout(fullscreenErrorTimer);
+  fullscreenErrorTimer = setTimeout(()=>{
+    message.hidden = true;
+  }, 4500);
+}
+
+// Richiede o abbandona lo schermo intero solo in risposta al comando dell'utente.
+async function togglePageFullscreen(){
+  if(fullscreenPending) return;
+
+  const api = getFullscreenApi();
+  const element = getFullscreenElement();
+
+  if(element && element !== document.documentElement) return;
+  if(!api){
+    showFullscreenError();
+    return;
+  }
+
+  fullscreenPending = true;
+  clearTimeout(fullscreenErrorTimer);
+  $('fullscreenError').hidden = true;
+
+  // Le implementazioni WebKit meno recenti possono non restituire una Promise.
+  const entering = element !== document.documentElement;
+  fullscreenPendingTimer = setTimeout(()=>{
+    const active = getFullscreenElement() === document.documentElement;
+    if(active === entering) finishFullscreenRequest();
+    else showFullscreenError();
+  }, 3000);
+
+  try{
+    const result = element === document.documentElement ? api.exit() : api.enter();
+    if(result && typeof result.then === 'function'){
+      await result;
+      finishFullscreenRequest();
+    }
+  }catch(error){
+    console.warn('Fullscreen:', error);
+    if(fullscreenPending) showFullscreenError();
+  }
+}
+
+$('toggleFullscreen').addEventListener('click', togglePageFullscreen);
+
+// Sincronizza lo stato con ESC, comandi del browser ed eventi WebKit.
+for(const event of ['fullscreenchange', 'webkitfullscreenchange']){
+  document.addEventListener(event, finishFullscreenRequest);
+}
+
+for(const event of ['fullscreenerror', 'webkitfullscreenerror']){
+  document.addEventListener(event, ()=>{
+    if(fullscreenPending) showFullscreenError();
+  });
+}
+
+updateFullscreenButton();
+
 // Recupera o genera l’identificativo persistente del client Plex.
 function getPlexClientId(){
   const storageKey = 'plex-tv-client-id';

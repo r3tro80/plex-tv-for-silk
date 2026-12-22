@@ -864,4 +864,16 @@
     <source>TV show</source>
     <translation>Serie</translation>
   </entry>
+  <entry id="fullscreen.enter">
+    <source>Enter fullscreen</source>
+    <translation>Vollbild aktivieren</translation>
+  </entry>
+  <entry id="fullscreen.exit">
+    <source>Exit fullscreen</source>
+    <translation>Vollbild verlassen</translation>
+  </entry>
+  <entry id="fullscreen.error">
+    <source>Fullscreen is not available in this browser.</source>
+    <translation>Der Vollbildmodus ist in diesem Browser nicht verfügbar.</translation>
+  </entry>
 </plexTvLanguage>
