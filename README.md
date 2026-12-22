@@ -2,7 +2,7 @@
 
 A lightweight, multilingual, self-hosted web interface for Plex Media Server and live TV, designed for Amazon Echo Show and the Amazon Silk browser, also compatible with tablets, smartphones and desktop browsers.
 
-Repository: `plex-tv-for-silk`.
+[Download latest release](https://github.com/r3tro80/plex-tv-for-silk/releases/latest) · MIT License
 
 [Italiano](README.it.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
@@ -15,6 +15,43 @@ Repository: `plex-tv-for-silk`.
 - Ten configurable live TV slots, M3U import and individual stream URLs.
 - Responsive layout, nine themes and five interface languages: English, Italian, French, German and Spanish.
 - PHP-backed configuration and XML-based translations.
+
+## Screenshot
+
+Real photographs of Plex & TV running on Amazon Echo Show with Silk:
+
+| Live TV on Echo Show | Plex playback on Echo Show |
+|---|---|
+| <a href="screenshots/11-echo-show-live-tv.webp"><img src="screenshots/11-echo-show-live-tv.webp" alt="Live TV on Echo Show" width="420"></a> | <a href="screenshots/12-echo-show-plex.webp"><img src="screenshots/12-echo-show-plex.webp" alt="Plex playback on Echo Show" width="420"></a> |
+
+### Browser interface
+
+| Plex library and viewing history | Plex episode player |
+|---|---|
+| <a href="screenshots/01-plex-home.webp"><img src="screenshots/01-plex-home.webp" alt="Plex library and viewing history" width="420"></a> | <a href="screenshots/03-plex-player.webp"><img src="screenshots/03-plex-player.webp" alt="Plex episode player" width="420"></a> |
+
+| Live TV on desktop | Settings and themes |
+|---|---|
+| <a href="screenshots/05-live-tv-desktop.webp"><img src="screenshots/05-live-tv-desktop.webp" alt="Live TV on desktop" width="420"></a> | <a href="screenshots/02-settings.webp"><img src="screenshots/02-settings.webp" alt="Settings and themes" width="420"></a> |
+
+<details>
+<summary>More screenshots</summary>
+
+| Movie information | Playback settings |
+|---|---|
+| <a href="screenshots/07-content-information.webp"><img src="screenshots/07-content-information.webp" alt="Movie information" width="420"></a> | <a href="screenshots/08-playback-settings.webp"><img src="screenshots/08-playback-settings.webp" alt="Playback settings" width="420"></a> |
+
+| Live TV — Rai 1 | Live TV in a compact browser window |
+|---|---|
+| <a href="screenshots/04-live-tv-rai.webp"><img src="screenshots/04-live-tv-rai.webp" alt="Live TV — Rai 1" width="420"></a> | <a href="screenshots/06-live-tv-compact.webp"><img src="screenshots/06-live-tv-compact.webp" alt="Live TV in a compact browser window" width="420"></a> |
+
+| Compact Plex player | Narrow responsive layout |
+|---|---|
+| <a href="screenshots/09-compact-player.webp"><img src="screenshots/09-compact-player.webp" alt="Compact Plex player" width="420"></a> | <a href="screenshots/10-mobile-layout.webp"><img src="screenshots/10-mobile-layout.webp" alt="Narrow responsive layout" width="420"></a> |
+
+</details>
+
+Screenshots are illustrative; media artwork, channel logos and video frames belong to their respective rights holders. Connection details are hidden.
 
 ## Requirements
 
@@ -49,10 +86,6 @@ No. The responsive interface is also designed for smartphones, tablets and deskt
 ## Languages
 
 Copy `translator-template.xml` into `languages/` under the desired display name, set its `locale`, and fill in the `translation` elements. Preserve IDs, source strings and placeholders such as `{count}`. The language selector discovers valid XML files automatically. English is the fallback. Plex metadata is requested in the selected locale where supported; stored titles and summaries remain as supplied by Plex.
-
-## Screenshots
-
-Screenshots will be added after review using non-private demonstration content.
 
 ## License and attribution
 
