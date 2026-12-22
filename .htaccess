@@ -1,0 +1,4 @@
+# Apache only; requires AllowOverride authorization configuration.
+<FilesMatch "^config\.xml(?:\..*)?$">
+  Require all denied
+</FilesMatch>

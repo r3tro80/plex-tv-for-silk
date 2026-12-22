@@ -1,0 +1,6098 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Plex &amp; TV</title>
+<script>
+  const themeSafetyTimer = setTimeout(()=>{
+    document.documentElement.classList.add('theme-ready');
+  }, 6000);
+</script>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Viga:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 01. Tema e variabili */
+
+html:not(.theme-ready){
+  visibility: hidden;
+}
+
+html:not(.transitions-ready) *{
+  transition: none !important;
+}
+
+:root{
+  color-scheme: dark;
+  --bg: #101114;
+  --panel: #1B1D22;
+  --surface-soft: #292C33;
+  --text: #F5F5F5;
+  --muted: #AEB3BD;
+  --accent: #E5A00D;
+  --accent-hover: #F0B323;
+  --border: #2F333D;
+  --track: #393D47;
+  --input-bg: #252830;
+  --white: #FFFFFF;
+  --channel-bg: #252830;
+  --channel-text: #F5F5F5;
+  --channel-border: #393D47;
+  --channel-hover: #30343E;
+  --channel-hover-border: #4A5060;
+  --playerbar-bg: #1B1D22;
+  --small-bg: #343943;
+  --small-text: #FFFFFF;
+  --small-border: #444B57;
+  --small-hover: #414855;
+  --episode-bg: #343943;
+  --episode-text: #F5F5F5;
+  --episode-border: #515967;
+  --episode-hover: #414855;
+  --close-bg: #343943;
+  --close-text: #F5F5F5;
+  --close-border: #515967;
+  --close-hover: #414855;
+  --poster-size: 132px;
+  --shadow: 4px 5px 8px rgba(0,0,0,.25);
+}
+
+@supports (color: light-dark(black, white)){
+  :root{
+    --shadow: 4px 5px 8px
+      light-dark(rgba(0,0,0,.25), rgba(0,0,0,.65));
+  }
+}
+
+/* 02. Regole generali e controlli */
+
+*{
+  box-sizing: border-box;
+}
+
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--theme-font,Arial,Helvetica,sans-serif);
+}
+
+button,
+input,
+select{
+  font-family: inherit;
+}
+
+input{
+  min-width: 0;
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  color: var(--text);
+  font-size: 18px;
+  outline: none;
+}
+
+input:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,168,224,.13);
+}
+
+button{
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 0 18px;
+  min-height: 48px;
+  cursor: pointer;
+  transition: background .15s ease,transform .15s ease;
+}
+
+button:hover{
+  background: var(--accent-hover);
+}
+
+button:active{
+  transform: scale(.98);
+}
+
+main{
+  padding: 18px 22px 35px;
+}
+
+h2{
+  font-size: 20px;
+  margin: 8px 0 14px;
+  color: var(--text);
+}
+
+/* 03. Intestazione e orologio */
+
+header{
+  background: var(--panel);
+  padding: 18px 22px 6px;
+}
+
+.toolbar{
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--panel);
+  padding: 8px 22px 14px;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.brand{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  margin-bottom: 0;
+  color: var(--text);
+}
+
+.brand-name{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Icona contestuale e messaggio centrato rispetto all'intero header. */
+
+#brandIcon{
+  color: var(--accent);
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+#brandTitle{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#headerStatus{
+  color: var(--muted);
+  font-size: clamp(12px,1.5vw,17px);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#headerDateTime{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+#currentDate{
+  font-weight: 400;
+}
+
+#currentTime{
+  font-size: 25px;
+  font-weight: 700;
+}
+
+/* 04. Barra canali, Plex e ricerca */
+
+/* Barra principale e pulsanti comuni */
+
+.channels{
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.channel{
+  border-radius: 12px;
+  min-height: 52px;
+  padding: 8px 6px;
+  background: var(--channel-bg);
+  color: var(--channel-text);
+  border: 1px solid var(--channel-border);
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  transition: background .15s ease,border-color .15s ease;
+}
+
+.channels > .channel{
+  height: 56px;
+  min-height: 56px;
+  min-width: 0;
+}
+
+.channels > .channel:not(.plex-tab){
+  padding: 4px;
+}
+
+.channel:hover{
+  background: var(--channel-hover);
+  border-color: var(--channel-hover-border);
+}
+
+.channel.active{
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+.channel-logo{
+  display: block;
+  width: auto;
+  height: 38px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Pulsante Plex e ricerca integrata */
+
+.plex-tab{
+  padding: 6px 10px;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.plex-tab-main{
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plex-tab.active .plex-tab-main{
+  color: var(--white);
+}
+
+.plex-tab:not(.active) .plex-tab-main{
+  color: var(--channel-text);
+}
+
+.plex-tab-main:hover{
+  background: transparent;
+}
+
+.searchrow{
+  display: flex;
+  gap: 8px;
+}
+
+.plex-tab .searchrow{
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+
+.plex-tab .searchrow input{
+  height: 42px;
+}
+
+.plex-tab.has-plex .plex-tab-main{
+  flex: 0 0 100px;
+}
+
+.channels>.plex-tab{
+  flex: 1 1 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Pulsanti dei canali TV */
+
+.channels.plex-visible>.slot-button{
+  flex: 0 0 6%;
+}
+
+.channels>.slot-button{
+  flex: 1 1 0;
+  white-space: normal;
+  overflow: hidden;
+  font-size: clamp(11px,1.4vw,20px);
+  overflow-wrap: anywhere;
+}
+
+.channels>.slot-button svg{
+  width: 100%;
+  height: 42px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.channels>.slot-button img{
+  max-width: 100%;
+  max-height: 42px;
+  object-fit: contain;
+}
+
+/* Pulsante impostazioni */
+
+.settings-tab-btn{
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+#toggleSetup{
+  flex: 0 0 56px;
+  width: 56px;
+  margin-left: auto;
+}
+
+/* 05. Impostazioni */
+
+/* Pannello e controlli generali */
+
+#setup{
+  display: none;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+#setup.open{
+  display: block;
+}
+
+.setup-title{
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.setupgrid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.setupgrid label{
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.setupgrid input{
+  width: 100%;
+  font-size: 15px;
+}
+
+.setupgrid select{
+  width: 100%;
+  min-width: 0;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  cursor: pointer;
+}
+
+.setupgrid select:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,168,224,.13);
+}
+
+.setupgrid select:disabled{
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.note{
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 9px;
+}
+
+/* Connessione Plex */
+
+.settings-server-row{
+  display: grid;
+  grid-template-columns: auto minmax(0,5fr) minmax(0,4fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.settings-server-row > div,
+.settings-plex-grid > div{
+  min-width: 0;
+}
+
+.settings-group-title{
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 12px;
+}
+
+/* Selezione librerie Plex */
+
+#libraryChoices{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+#libraryChoices .library-choice{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+
+#libraryChoices label{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+#libraryChoices input{
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.library-refresh{
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  min-height: 36px;
+  padding: 4px 0 4px 8px;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+}
+
+.library-refresh:hover:not(:disabled){
+  background: var(--surface-soft);
+}
+
+.library-refresh:disabled{
+  background: transparent;
+  cursor: default;
+  opacity: .35;
+}
+
+.library-refresh svg{
+  width: 22px;
+  height: 22px;
+}
+
+.library-refresh[data-state="pending"]{
+  opacity: 1;
+}
+
+.library-refresh[data-state="pending"] svg{
+  animation: library-refresh-spin 1s linear infinite;
+}
+
+.library-refresh[data-state="success"]{
+  color: #43a047;
+}
+
+.library-refresh[data-state="error"]{
+  color: #e53935;
+}
+
+@keyframes library-refresh-spin{
+  to{ transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .library-refresh[data-state="pending"] svg{
+    animation: none;
+  }
+}
+
+/* Opzioni Plex */
+
+.settings-plex-grid{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.35fr) repeat(3,minmax(0,1fr));
+  margin-top: 12px;
+  align-items: end;
+  gap: 10px;
+}
+
+/* Controllo combinato autoplay e countdown: un solo campo grafico. */
+
+.setupgrid .autoplay-control{
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding-left: 10px;
+}
+
+.setupgrid .autoplay-control .settings-switch{
+  flex: 0 0 auto;
+  height: auto;
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
+}
+
+.setupgrid .autoplay-control select{
+  flex: 1;
+  width: 0;
+  border: 0;
+  background: transparent;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* Interruttori condivisi */
+
+.setupgrid .settings-switch{
+  display: flex;
+  align-items: center;
+  height: 50px;
+}
+
+.setupgrid .settings-switch input{
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--track);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.settings-switch input:checked{
+  background: var(--accent);
+}
+
+.settings-switch input::before{
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  transition: transform .2s ease;
+}
+
+.settings-switch input:checked::before{
+  transform: translateX(20px);
+}
+
+/* Playlist e configurazione canali */
+
+.playlist-row{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.slot-row{
+  display: grid;
+  grid-template-columns: 48px minmax(100px,1.2fr) 50px minmax(100px,2fr) minmax(140px,3fr) 50px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.slot-number{
+  display: none;
+}
+
+.slot-row.no-playlist{
+  grid-template-columns: 48px minmax(100px,1.2fr) 50px minmax(100px,2fr) minmax(140px,3fr);
+}
+
+.slot-row input:not([type=checkbox]),
+#server,
+#tokenInput,
+#playlistUrl,
+#plexProbe,
+#playlistProbe{
+  height: 50px;
+  min-height: 50px;
+}
+
+.slot-logo{
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot-logo img,
+.slot-logo svg{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slot-picker-btn{
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Finestra di selezione canale */
+
+#channelPicker{
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: min(680px,90vw);
+  max-height: 80vh;
+  padding: 16px;
+}
+
+#channelPicker::backdrop{
+  background: rgba(0,0,0,.65);
+}
+
+#channelPicker input{
+  width: 100%;
+  margin: 10px 0;
+}
+
+#channelPickerList{
+  max-height: 45vh;
+  overflow: auto;
+}
+
+#channelPickerList button{
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 5px;
+  background: var(--channel-bg);
+  color: var(--channel-text);
+  overflow-wrap: anywhere;
+}
+
+#channelPickerList button:hover{
+  background: var(--channel-hover);
+}
+
+/* Temi grafici */
+
+.settings-tabs{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.theme-buttons{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.theme-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 2px solid var(--theme-btn-border);
+  border-radius: 10px;
+  background: var(--theme-btn-bg);
+  color: var(--theme-btn-text);
+  font-family: var(--theme-btn-font);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.theme-btn:hover,
+.theme-btn.active{
+  border-color: var(--theme-btn-accent);
+}
+
+.theme-dot{
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--theme-btn-accent);
+  flex-shrink: 0;
+}
+
+.theme-btn.active::after{
+  content: "✓";
+  color: var(--theme-btn-accent);
+  font-weight: 700;
+}
+
+/* Salvataggio e modifiche non salvate */
+
+.settings-actions{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+#unsavedMessage{
+  font-size: 16px;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.settings-actions button{
+  min-height: 42px;
+  min-width: 110px;
+  box-shadow: var(--shadow);
+}
+
+/* 06. Contenuti Plex e navigazione */
+
+/* Contatori e scaffali */
+
+#continueCount,
+#recentCount{
+  font-size: 18px;
+  font-weight: normal;
+  opacity: .75;
+  color: var(--muted);
+}
+
+/* Separatore grafico dei contatori, con spaziatura simmetrica. */
+#continueCount:not(:empty)::before,
+#recentCount:not(:empty)::before{
+  content: "·";
+  margin: 0 8px;
+}
+
+.shelf{
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 1px 14px;
+  scrollbar-width: thin;
+}
+
+.item{
+  flex: 0 0 var(--poster-size);
+  min-width: 0;
+  cursor: pointer;
+}
+
+.poster{
+  width: var(--poster-size);
+  max-width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  background: var(--surface-soft);
+  border-radius: 9px;
+  display: block;
+  box-shadow: var(--shadow);
+}
+
+.item-title{
+  font-size: 14px;
+  line-height: 1.25;
+  margin-top: 7px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  color: var(--text);
+}
+
+.item-sub{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Avanzamento della visione */
+
+.progress-info{
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.progress-track{
+  height: 5px;
+  background: var(--track);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-fill{
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  width: 0;
+}
+
+/* Risultati e navigazione */
+
+.results{
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,var(--poster-size)),1fr));
+  gap: 16px;
+}
+
+.search-group + .search-group{
+  margin-top: 24px;
+}
+
+.search-group h3{
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.browse-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 14px;
+}
+
+.browse-head h2{
+  margin: 0;
+}
+
+.browse-actions{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+
+.search-btn svg{
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.browse-actions button,
+#closeSearchResults{
+  height: 34px;
+  min-height: 34px;
+}
+
+/* 07. Player Plex e TV */
+
+/* Contenitore video e barra comune */
+
+.playerwrap,
+.streamwrap{
+  display: none;
+  margin: 16px 0 24px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+video{
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  background: #000;
+}
+
+.playerbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--playerbar-bg);
+  color: var(--text);
+  border-top: 1px solid var(--border);
+}
+
+.playerbar span{
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Impostazioni riproduzione Plex */
+
+.plex-video-area{
+  position: relative;
+  background: #000;
+}
+
+.plex-close-actions{
+  background: var(--close-bg);
+  border: 1px solid var(--close-border);
+}
+
+#plexTracksBtn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  min-height: 38px;
+  padding: 4px;
+  background: var(--close-bg);
+  color: var(--close-text);
+  border: 0;
+}
+
+#plexTracksBtn:hover,
+#plexTracksBtn[aria-expanded="true"]{
+  background: var(--close-hover);
+}
+
+#plexTracksBtn svg{
+  width: 26px;
+  height: 26px;
+}
+
+#plexTracksBtn:disabled{
+  opacity: .5;
+  cursor: default;
+}
+
+.plex-close-actions #closePlayer{
+  border: 0;
+  box-shadow: none;
+}
+
+.plex-close-actions #plexTracksBtn:not([hidden]) + #closePlayer{
+  border-left: 1px solid var(--close-border);
+}
+
+#plexTracksMenu{
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 12px;
+  z-index: 3;
+  width: min(420px,calc(100% - 24px));
+  max-height: min(45vh,320px);
+  overflow: auto;
+  background: var(--panel);
+  background: color-mix(in srgb,var(--panel) 94%,transparent);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+
+#plexTracksMenu h3{
+  font-size: 14px;
+  margin: 4px 8px 8px;
+}
+
+#plexTracksMenu button{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 8px;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#plexTracksMenu button:hover:not(:disabled),
+#plexTracksMenu button:focus-visible{
+  background: var(--surface-soft);
+}
+
+#plexTracksMenu button:disabled{
+  cursor: default;
+}
+
+#plexTracksMenu button[aria-pressed="true"]{
+  color: var(--accent);
+}
+
+#plexTracksMenu .track-marker{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+#plexTracksMenu .track-marker svg{
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+#plexTracksMenu .track-label{
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+#plexTracksMenu .track-value{
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--accent);
+  text-align: right;
+  max-width: 58%;
+}
+
+#plexTracksMenu .track-arrow{
+  font-size: 16px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+#plexTracksStatus{
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 8px;
+  background: rgba(0,0,0,.85);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* Messaggi del player TV */
+
+#streamPlayer .playerbar{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+#streamTitle{
+  overflow-wrap: anywhere;
+}
+
+#streamMessage{
+  font-size: 18px;
+  font-weight: normal;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+#streamMessage:empty{
+  display: none;
+}
+
+#closeStream{
+  white-space: nowrap;
+}
+
+/* Titolo e controlli Plex */
+
+#playerBar{
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(76px, 1fr) fit-content(calc(100% - 88px));
+  align-items: center;
+  gap: 12px;
+}
+
+.player-actions{
+  display: flex;
+  align-items: flex-end;
+  align-content: flex-end;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.player-title-wrap{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#playingTitle{
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#playingTitle .episode-heading{
+  font-weight: 700;
+}
+
+#playingTitle .episode-number{
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#playingTitle .episode-name{
+  font-weight: 400;
+}
+
+#playerBar .button-group{
+  max-width: none;
+  min-width: max-content;
+  flex: 0 0 auto;
+}
+
+#playerBar .button-group > button{
+  min-width: max-content;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+#playerBar .plex-close-actions{
+  flex-shrink: 0;
+}
+
+#resumeText{
+  font-size: 18px;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+#resumeText:empty{
+  display: none;
+}
+
+/* Pulsanti doppi condivisi */
+
+.button-group{
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: var(--shadow);
+}
+
+.button-group > button{
+  border-radius: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Gruppo ripresa visione */
+
+.resume-group{
+  display: none;
+  background: var(--accent);
+}
+
+.playerbar.resume-open .resume-group{
+  display: inline-flex;
+}
+
+.resume-group > button + button{
+  border-left: 1px solid var(--white);
+}
+
+/* Gruppo navigazione episodi */
+
+.episode-group{
+  background: var(--episode-bg);
+  border: 1px solid var(--episode-border);
+}
+
+.episode-group > button{
+  border: 0;
+}
+
+/* Nasconde il gruppo se entrambi i pulsanti sono nascosti */
+
+.episode-group:not(:has(> button:not([style*="display: none"]):not([style*="display:none"]))){
+  display: none;
+}
+
+/* Separatore solo quando entrambi i pulsanti sono visibili */
+
+.episode-group:has(> #prevEpisodeBtn:not([style*="display: none"]):not([style*="display:none"]))
+#nextEpisodeBtn{
+  border-left: 1px solid var(--episode-border);
+}
+
+/* Pulsanti del player */
+
+.small{
+  background: var(--small-bg);
+  color: var(--small-text);
+  border: 1px solid var(--small-border);
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 18px;
+}
+
+.small:hover{
+  background: var(--small-hover);
+}
+
+/* Navigazione episodi */
+
+#prevEpisodeBtn,
+#nextEpisodeBtn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--episode-bg);
+  color: var(--episode-text);
+  border: 0;
+}
+
+#prevEpisodeBtn:hover,
+#nextEpisodeBtn:hover{
+  background: var(--episode-hover);
+}
+
+#prevEpisodeBtn svg,
+#nextEpisodeBtn svg{
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+#prevEpisodeBtn svg path,
+#nextEpisodeBtn svg path{
+  fill: currentColor;
+}
+
+/* Chiusura dei player */
+
+#closePlayer,
+#closeStream{
+  background: var(--close-bg);
+  color: var(--close-text);
+  border: 1px solid var(--close-border);
+  box-shadow: var(--shadow);
+}
+
+#closePlayer:hover,
+#closeStream:hover{
+  background: var(--close-hover);
+}
+
+/* 08. Pulsanti condivisi */
+
+.apply-btn,
+.resume-btn,
+.restart-btn{
+  background: var(--accent);
+  color: var(--white);
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 18px;
+}
+
+/* 09. Visibilità e stato */
+
+.status{
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 2px;
+}
+
+#status{
+  display: none !important;
+}
+
+.hidden{
+  display: none !important;
+}
+
+[hidden]{
+  display: none !important;
+}
+
+.not-found{
+  color: #e53935 !important;
+  font-weight: 700;
+}
+
+/* 10. Adattamento per schermi fino a 800 px */
+
+/* Riduzione progressiva della barra canali prima del layout mobile. */
+
+@media (max-width:1100px){
+  /* Spaziature interpolate tra 1100 e 800 px, senza salto in landscape. */
+
+  header{
+    padding-left: clamp(10px,calc(4vw - 22px),22px);
+    padding-right: clamp(10px,calc(4vw - 22px),22px);
+  }
+
+  .toolbar{
+    padding: clamp(6px,calc(.666667vw + .666667px),8px) clamp(10px,calc(4vw - 22px),22px) clamp(6px,calc(2.666667vw - 15.333333px),14px);
+  }
+
+  .channels{
+    margin-bottom: clamp(0px,calc(4.666667vw - 37.333333px),14px);
+  }
+
+  main{
+    padding: clamp(10px,calc(2.666667vw - 11.333333px),18px) clamp(10px,calc(4vw - 22px),22px) clamp(10px,calc(8.333333vw - 56.666667px),35px);
+  }
+
+  .channels{
+    gap: clamp(4px, .7vw, 8px);
+  }
+
+  .channels > .channel{
+    height: clamp(42px, 5.1vw, 56px);
+    min-height: clamp(42px, 5.1vw, 56px);
+  }
+
+  .channels.plex-visible > .slot-button{
+    flex-basis: clamp(30px, 5.5vw, 60px);
+  }
+
+  .channels > .slot-button svg,
+  .channels > .slot-button img{
+    max-height: clamp(28px, 3.8vw, 42px);
+  }
+
+  .plex-tab{
+    padding: 4px 6px;
+    gap: 5px;
+  }
+
+  .plex-tab.has-plex .plex-tab-main{
+    flex-basis: clamp(54px, 8vw, 88px);
+  }
+
+  .plex-tab .channel-logo{
+    height: clamp(25px, 3.4vw, 38px);
+  }
+
+  .plex-tab .searchrow input{
+    width: 100%;
+    height: clamp(32px, 3.8vw, 42px);
+    padding: 4px 7px;
+    font-size: clamp(13px, 1.5vw, 18px);
+  }
+
+  #toggleSetup{
+    flex-basis: clamp(42px, 5.1vw, 56px);
+    width: clamp(42px, 5.1vw, 56px);
+  }
+
+  #playerBar .button-group > button{
+    font-size: clamp(13px, 1.45vw, 16px);
+    padding: 6px clamp(6px, 1vw, 12px);
+  }
+}
+
+@media (max-device-width:800px) and (orientation:portrait), (max-width:800px) and (orientation:portrait){
+  /* Intestazione e orologio */
+
+  main{
+    padding: 18px 22px 35px;
+  }
+
+  header{
+    padding: 12px 12px 4px;
+  }
+
+  .toolbar{
+    padding: 8px 12px 12px;
+  }
+
+  body.setup-open .toolbar{
+    position: static;
+  }
+
+  .brand{
+    font-size: 20px;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .brand-name{
+    gap: 6px;
+  }
+
+  /* In verticale rimangono soltanto icona, titolo e orologio. */
+
+  .brand{
+    grid-template-columns: minmax(0,1fr) auto;
+  }
+
+  #headerStatus{
+    display: none;
+  }
+
+  #headerDateTime{
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  #currentTime{
+    font-size: 20px;
+  }
+
+  /* Barra canali, Plex e ricerca */
+
+  .channels{
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .channels > .channel{
+    height: 46px;
+    min-height: 46px;
+    padding: 4px;
+    box-sizing: border-box;
+  }
+
+  .channels > .plex-tab{
+    order: 0;
+    flex: 0 0 calc(100% - 54px);
+    padding: 4px 8px;
+    gap: 8px;
+  }
+
+  .channels > .slot-button,
+  .channels.plex-visible > .slot-button{
+    order: var(--mobile-order,2);
+    flex: 0 0 var(--mobile-width,100%);
+  }
+
+  #toggleSetup{
+    flex: 0 0 46px;
+    order: var(--mobile-order,99);
+    width: 46px;
+    min-width: 46px;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .settings-tab-btn{
+    width: 26px;
+    height: 26px;
+    padding: 0;
+  }
+
+  .channel-logo{
+    height: 32px;
+  }
+
+  .plex-tab .channel-logo{
+    height: 28px;
+  }
+
+  .plex-tab.has-plex .plex-tab-main{
+    flex: 0 0 65px;
+  }
+
+  .plex-tab .searchrow input{
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+
+  /* Impostazioni */
+
+  .settings-server-row{
+    grid-template-columns: 48px minmax(0,1fr) auto;
+  }
+
+  .settings-server-row > :nth-child(2){
+    grid-column: 2 / -1;
+  }
+
+  .settings-server-row > :nth-child(3){
+    grid-column: 1 / 3;
+  }
+
+  .settings-plex-grid{
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  /* Su smartphone i primi tre controlli occupano una riga intera. */
+
+  .settings-plex-grid > :nth-child(-n/**/+3){
+    grid-column: 1 / -1;
+  }
+
+  .settings-plex-grid select{
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+
+  .playlist-row{
+    grid-template-columns: 1fr;
+  }
+
+  .slot-row{
+    grid-template-columns: 48px minmax(0,1fr) 50px 50px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .slot-number{
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .slot-row > .settings-switch,
+  .slot-row > .slot-id,
+  .slot-row > .slot-logo{
+    grid-row: 2;
+  }
+
+  .slot-row > .slot-id{
+    padding: 8px;
+  }
+
+  .slot-row.no-playlist{
+    grid-template-columns: 48px minmax(0,1fr) 50px;
+  }
+
+  .slot-row .slot-name{
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .slot-row .slot-url{
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .slot-row .slot-picker-btn{
+    grid-column: 4;
+    grid-row: 2;
+  }
+
+  .slot-headings{
+    display: none;
+  }
+
+  /* Contenuti Plex e navigazione */
+
+  .browse-head{
+    gap: 8px;
+  }
+
+  .browse-head h2{
+    font-size: 16px;
+    min-width: 0;
+  }
+
+  .browse-actions{
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .browse-actions button,
+  #closeSearchResults{
+    font-size: 13px;
+    padding: 0 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .browse-actions button svg{
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Barre dei player */
+
+  #streamPlayer .playerbar{
+    gap: 8px;
+  }
+
+  #playerBar{
+    gap: 8px;
+    grid-template-columns: minmax(76px,1fr) fit-content(calc(100% - 84px));
+  }
+
+  #playerBar .player-actions{
+    gap: 6px;
+  }
+
+  #playerBar .button-group > button{
+    font-size: 13px;
+    padding: 6px;
+    flex: 1;
+  }
+
+  #playerBar #plexTracksBtn{
+    flex: 0 0 34px;
+    width: 34px;
+    padding: 4px;
+  }
+
+  #playerBar #plexTracksBtn svg{
+    width: 22px;
+    height: 22px;
+  }
+
+  #playerBar #prevEpisodeBtn svg,
+  #playerBar #nextEpisodeBtn svg{
+    width: 14px;
+    height: 14px;
+  }
+
+  #playerBar #playingTitle,
+  #playerBar #playingTitle span,
+  #playerBar #resumeText{
+    font-size: 14px;
+  }
+
+  #streamTitle,
+  #streamMessage,
+  #closeStream{
+    font-size: 14px;
+  }
+
+  /* Su schermi molto stretti il gruppo ripresa deve restare indivisibile. */
+
+  #playerBar .resume-group > button{
+    font-size: clamp(11px, 3.2vw, 13px);
+    padding: 6px 4px;
+  }
+}
+
+@media (max-width:800px) and (orientation:landscape){
+  .toolbar{
+    padding: 6px 10px;
+  }
+
+  .channels{
+    gap: 4px;
+    margin-bottom: 0;
+  }
+
+  .channels > .channel{
+    height: 42px;
+    min-height: 42px;
+  }
+
+  .channels>.slot-button svg,
+  .channels>.slot-button img{
+    max-height: 30px;
+  }
+
+  .plex-tab.has-plex .plex-tab-main{
+    flex-basis: 58px;
+  }
+
+  .plex-tab .searchrow input{
+    height: 32px;
+    padding: 4px 6px;
+    font-size: 14px;
+  }
+
+  #toggleSetup{
+    flex-basis: 42px;
+    width: 42px;
+  }
+
+  main{
+    padding: 10px;
+  }
+
+  .playerbar{
+    flex-wrap: wrap;
+  }
+
+  #playerBar .button-group > button{
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+
+  .playerbar .small{
+    font-size: 14px;
+  }
+}
+
+/* Ultima risorsa per viewport eccezionalmente stretti: niente pulsanti tagliati. */
+
+@media (max-width:350px){
+  #playerBar{
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  #playerBar .player-actions{
+    justify-content: flex-end;
+  }
+}
+
+/* 06 bis. Menu contestuale e scheda informazioni Plex */
+
+.poster-wrap{
+  position: relative;
+  width: var(--poster-size);
+  max-width: 100%;
+  aspect-ratio: 2/3;
+}
+
+.poster-wrap .poster{
+  width: 100%;
+  height: 100%;
+}
+
+.poster-wrap:not(.poster-ready) .content-more{
+  visibility: hidden;
+}
+
+/* Menu contestuale: area tattile quadrata da 100 px,
+   arco circolare concavo con gradiente radiale inverso
+   e colore determinato dallo stato di visione. */
+
+.content-more{
+  --menu-fill: #000;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100px;
+  height: 100px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.content-more.is-watched{
+  --menu-fill: var(--accent);
+}
+
+.content-more svg{
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: none;
+  pointer-events: none;
+}
+
+.content-more:hover,
+.content-more:active{
+  background: transparent;
+  box-shadow: none;
+}
+
+.content-menu{
+  position: fixed;
+  z-index: 10001;
+  max-width: calc(100vw - 16px);
+  min-width: 210px;
+  padding: 5px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.content-menu button{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  padding: 12px;
+  font-size: 15px;
+  min-height: 44px;
+}
+
+.content-menu button:hover,
+.content-menu button:focus-visible{
+  background: var(--channel-hover);
+}
+
+.content-menu svg{
+  flex: none;
+  color: var(--accent);
+}
+
+.content-overlay{
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  background: #000b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.content-overlay[hidden],
+.content-menu[hidden]{
+  display: none;
+}
+
+.content-dialog{
+  position: relative;
+  isolation: isolate;
+  width: min(850px,100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--playerbar-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.content-art{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .08;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.content-dialog-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.content-dialog-head button{
+  min-height: 36px;
+  padding: 5px 12px;
+}
+
+.content-detail{
+  display: grid;
+  grid-template-columns: minmax(100px,28%) minmax(0,1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.content-detail img{
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.content-detail h2{
+  font-size: clamp(22px,3vw,34px);
+  margin: 0 0 8px;
+}
+
+.content-detail h3{
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.content-meta{
+  color: var(--muted);
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.content-summary{
+  line-height: 1.55;
+  white-space: pre-line;
+  margin: 14px 0;
+}
+
+.content-tech{
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+
+.content-tech small{
+  display: block;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+@media (max-width:600px) and (orientation:portrait){
+  .content-detail{
+    grid-template-columns: 1fr;
+  }
+
+  .content-detail>div:first-child{
+    width: min(48%,180px);
+    margin: auto;
+  }
+
+  .content-dialog{
+    padding: 14px;
+  }
+
+  .content-tech{
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Selettore compatto della lingua dell'interfaccia. */
+.language-row{
+  display: grid;
+  grid-template-columns: 30px minmax(0,1fr) minmax(100px,180px);
+  align-items: center;
+  gap: 12px;
+}
+.language-row svg{
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+}
+.language-row .note{
+  margin-top: 0;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-name">
+      <svg id="brandIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <span id="brandTitle"></span>
+    </div>
+    <!-- Stato sintetico della sezione attiva -->
+    <span id="headerStatus" role="status"></span>
+    <div id="headerDateTime">
+      <span id="currentDate"></span>
+      <strong id="currentTime"></strong>
+    </div>
+  </div>
+</header>
+<div class="toolbar">
+  <nav class="channels" aria-label="Content selection" data-i18n-aria-label="ui.050">
+    <div class="channel plex-tab active" data-view="plex">
+      <button class="plex-tab-main" id="plexTabBtn" type="button" title="PLEX">
+        <svg
+          class="channel-logo"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 971 453"
+          role="img"
+          aria-label="Plex">
+          <g fill="currentColor">
+            <path d="M161.29 80.92C122.45 80.92 97.1 92.25 75.52 118.69V89.56H0V448.82C0 448.82 1.53 449.54 5.14 450.32C10.74 451.52 38.34 457.89 58.97 440.24C76.82 424.97 80.92 407.29 80.92 386.93V335C102.5 358.19 127.31 367.91 161.84 367.91C236.28 367.91 293.46 307.49 293.46 227.11C293.46 141.34 238.43 80.92 161.29 80.92ZM144.57 293.46C106.8 293.46 76.6 262.18 76.6 223.87C76.6 185.56 107.35 156.44 144.57 156.44C181.79 156.44 212.54 186.11 212.54 224.41C212.54 262.71 182.87 293.46 144.57 293.46Z"/>
+            <path d="M398.88 219.32C398.88 250.43 403.34 288.16 434.01 329.44C434.61 330.25 436.28 332.26 436.28 332.26C423.88 353.54 406.23 367.86 385.78 367.86C369.64 367.86 352.85 359.32 339.73 344.44C325.7 328.53 317.98 307.75 317.98 286.12V0H398.91L398.88 219.32Z"/>
+            <path d="M709.23 228.19C709.23 144.04 647.73 80.92 566.81 80.92C485.89 80.92 426.56 145.12 426.56 225.49C426.56 305.86 489.67 367.91 568.43 367.91C625.61 367.91 674.7 333.92 700.05 275.12H617.52C617.52 275.12 615.45 277.23 613.74 278.89C596.48 295.08 584.61 300.47 564.11 300.47C532.28 300.47 508.55 279.97 505.31 249.22H707.06C708.68 240.59 709.22 236.82 709.22 228.18L709.23 228.19ZM506.93 194.75C513.4 166.16 536.06 148.9 567.35 148.9C598.64 148.9 622.91 167.78 628.31 194.75H506.93Z"/>
+            <path d="M774.47 359.3H677.74L768.67 224.5L677.74 89.58H774.47L865.4 224.5L774.47 359.3Z"/>
+            <path d="M887.42 213.6L971 89.53H874.27L839.05 141.84L887.42 213.6Z"/>
+            <path d="M838.91 307.28C838.94 307.34 855.32 331.19 855.32 331.19C871.16 356.03 891.48 367.84 915.71 367.92C940.83 367.47 958.73 345.2 965.29 337.4C965.29 337.39 952.89 326.48 937.53 308.24C916.61 283.4 888.44 237.24 887.37 235.31L838.91 307.29V307.28Z"/>
+          </g>
+        </svg>
+      </button>
+      <div class="searchrow" id="plexSearchRow">
+        <input id="search" type="search" placeholder="Search movies or shows…" data-i18n-placeholder="ui.177" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- Slot canali TV -->
+    <button class="channel slot-button" type="button" data-view="slot1" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot2" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot3" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot4" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot5" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot6" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot7" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot8" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot9" hidden></button>
+    <button class="channel slot-button" type="button" data-view="slot10" hidden></button>
+    <button class="channel" id="toggleSetup" type="button" title="Settings" data-i18n-title="ui.001" aria-label="Settings" data-i18n-aria-label="ui.001">
+      <svg
+        class="settings-tab-btn"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        role="img"
+        aria-label="Settings" data-i18n-aria-label="ui.001">
+        <g fill="currentColor" fill-rule="evenodd">
+          <path d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54A.49.49 0 0 0 13.87 2h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.59.23-1.14.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.63 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.05.31-.08.63-.08.95s.02.63.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.37.29.61.22l2.39-.96c.49.39 1.04.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.59-.23 1.14-.55 1.63-.94l2.39.96c.24.09.49-.01.61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2-1.59ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/>
+        </g>
+      </svg>
+    </button>
+  </nav>
+</div>
+<main>
+  <!-- Pannello impostazioni -->
+  <section id="setup" aria-label="Settings" data-i18n-aria-label="ui.001">
+    <div class="setup-title"><span data-i18n="ui.001">Settings</span></div>
+
+    <div class="setupgrid">
+
+      <div class="settings-group-title"><span data-i18n="ui.142">General settings</span></div>
+      <div class="language-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>
+        <div><label for="activeLanguage"><span data-i18n="ui.143">Language</span></label><div class="note"><span data-i18n="ui.144">Interface language</span></div></div>
+        <select id="activeLanguage"><option value="English">English</option></select>
+      </div>
+      <!-- Tema grafico -->
+      <div class="settings-group-title" id="themeLabel"><span data-i18n="ui.031">Theme selection</span></div>
+
+      <div class="settings-tabs">
+        <div id="themeButtons" class="theme-buttons"
+             role="group" aria-labelledby="themeLabel"></div>
+      </div>
+	  
+      <div class="note">
+        <span data-i18n="ui.032">Theme changes are previewed immediately. They are saved only when you select “Save and close”.</span>
+      </div>
+
+      <div class="settings-group-title"><span data-i18n="ui.003">Plex settings</span></div>
+
+      <!-- Server Plex, token e qualità transcodifica -->
+      <div class="settings-server-row">
+        <div><label for="plexEnabled"><span data-i18n="ui.004">Enable</span></label><div class="settings-switch"><input id="plexEnabled" type="checkbox" role="switch"></div></div>
+        <div>
+          <label for="server"><span data-i18n="ui.005">Plex server URL</span></label>
+          <input
+            id="server"
+            type="url"
+            placeholder="Enter the Plex server address" data-i18n-placeholder="ui.006"
+            autocapitalize="off">
+        </div>
+
+        <div>
+          <label for="tokenInput"><span data-i18n="ui.007">Plex token</span></label>
+          <input
+            id="tokenInput"
+            type="password"
+            placeholder="Enter a valid Plex token" data-i18n-placeholder="ui.008"
+            autocomplete="new-password"
+            autocapitalize="off">
+        </div>
+
+        <button id="plexProbe" type="button"><span data-i18n="ui.009">Connect</span></button>
+      </div>
+
+      <!-- Riproduzione e visualizzazione Plex -->
+      <div id="plexProbeStatus" class="note" role="status"></div>
+      <div id="plexDetails" hidden><label><span data-i18n="ui.010">Plex libraries to include</span></label><div id="libraryChoices"></div>
+      <div id="libraryRefreshStatus" class="note" role="status" hidden></div>
+      <div class="settings-plex-grid">
+        <div>
+          <label for="transcodeQuality"><span data-i18n="ui.011">Plex transcoding quality</span></label>
+          <select id="transcodeQuality">
+            <option value="480p-1.5" data-i18n="ui.157">480p – 1.5 Mbps</option>
+            <option value="720p-3">720p – 3 Mbps</option>
+            <option value="720p-4">720p – 4 Mbps</option>
+            <option value="1080p-6">1080p – 6 Mbps</option>
+            <option value="1080p-8" selected>1080p – 8 Mbps (Default)</option>
+            <option value="1080p-12">1080p – 12 Mbps</option>
+          </select>
+        </div>
+
+
+        <!-- Autoplay e attesa del prossimo episodio nello stesso controllo -->
+        <div>
+          <label for="autoPlayNext"><span data-i18n="ui.012">Autoplay</span></label>
+          <div class="autoplay-control">
+            <div class="settings-switch">
+              <input id="autoPlayNext" type="checkbox" role="switch" checked>
+            </div>
+          <select id="nextEpisodeCountdown" aria-label="Next episode countdown" data-i18n-aria-label="ui.013">
+            <option value="0" selected data-i18n="ui.014">Immediately (Default)</option>
+            <option value="5" data-i18n="ui.146">5 seconds</option>
+            <option value="10" data-i18n="ui.147">10 seconds</option>
+            <option value="15" data-i18n="ui.148">15 seconds</option>
+            <option value="30" data-i18n="ui.149">30 seconds</option>
+          </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="resumeCountdown"><span data-i18n="ui.016">Resume countdown</span></label>
+          <select id="resumeCountdown">
+            <option value="0" data-i18n="ui.015">Disabled</option>
+            <option value="3" data-i18n="ui.145">3 seconds</option>
+            <option value="5" selected data-i18n="ui.155">5 seconds (Default)</option>
+            <option value="10" data-i18n="ui.147">10 seconds</option>
+            <option value="15" data-i18n="ui.148">15 seconds</option>
+            <option value="30" data-i18n="ui.149">30 seconds</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="recentLimit"><span data-i18n="ui.017">Maximum recently played items</span></label>
+          <select id="recentLimit">
+            <option value="10" data-i18n="ui.150">10 items</option>
+            <option value="20" data-i18n="ui.151">20 items</option>
+            <option value="30" data-i18n="ui.152">30 items</option>
+            <option value="50" selected data-i18n="ui.156">50 items (Default)</option>
+            <option value="100" data-i18n="ui.154">100 items</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="posterSize"><span data-i18n="ui.018">Poster size</span></label>
+          <select id="posterSize">
+            <option value="100" data-i18n="ui.019">Small (100 px)</option>
+            <option value="132" selected data-i18n="ui.020">Normal (132 px - Default)</option>
+            <option value="160" data-i18n="ui.021">Large (160 px)</option>
+            <option value="190" data-i18n="ui.022">Extra large (190 px)</option>
+          </select>
+        </div>
+
+      </div>
+
+      </div>
+      <div class="settings-group-title"><span data-i18n="ui.023">TV streaming settings</span></div>
+
+      <div class="playlist-row"><div><label for="playlistUrl"><span data-i18n="ui.024">IPTV playlist URL (M3U)</span></label><input id="playlistUrl" type="url" placeholder="M3U playlist address" data-i18n-placeholder="ui.025"></div><button id="playlistProbe" type="button"><span data-i18n="ui.026">Load playlist</span></button></div>
+      <div id="playlistStatus" class="note" role="status"></div>
+      <div id="slotSettings"></div>
+      <dialog id="channelPicker" aria-label="Select channel from playlist" data-i18n-aria-label="ui.027">
+        <div class="setup-title"><span data-i18n="ui.027">Select channel from playlist</span></div>
+        <input id="channelPickerSearch" type="search" placeholder="Search name or TVG-ID" data-i18n-placeholder="ui.028" aria-label="Search channel" data-i18n-aria-label="ui.029">
+        <div id="channelPickerList"></div>
+        <button id="channelPickerClose" type="button"><span data-i18n="ui.030">Close</span></button>
+      </dialog>
+      <div id="saveStatus" class="note" role="status"></div>
+      <!-- Pulsanti -->
+      <div class="settings-actions">
+        <button class="apply-btn" id="connect" type="button" hidden><span data-i18n="ui.033">Save and close</span></button>
+        <button class="apply-btn" id="closeSetup" type="button"><span data-i18n="ui.034">Close without saving</span></button>
+        <span id="unsavedMessage" class="not-found" role="status"></span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Player Plex -->
+  <section id="player" class="playerwrap">
+    <div id="plexVideoArea" class="plex-video-area">
+      <video id="video" controls playsinline></video>
+      <div id="plexTracksStatus" role="status" hidden></div>
+    </div>
+
+    <div class="playerbar" id="playerBar">
+      <div class="player-title-wrap">
+        <span id="playingTitle"><span data-i18n="ui.035">Playback</span></span>
+        <span id="resumeText"></span>
+      </div>
+
+      <div class="player-actions">
+
+        <div class="button-group resume-group">
+          <button class="resume-btn" id="resumeBtn" type="button"><span data-i18n="ui.036">Resume</span></button>
+          <button class="restart-btn" id="restartBtn" type="button"><span data-i18n="ui.037">Start over</span></button>
+        </div>
+
+        <div class="button-group episode-group">
+          <button class="small" id="prevEpisodeBtn" type="button" style="display:none">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M18 3L4 12l14 9V3z"/>
+            </svg>
+            <span data-i18n="ui.038">Previous</span>
+          </button>
+
+          <button class="small" id="nextEpisodeBtn" type="button" style="display:none">
+            <span data-i18n="ui.039">Next</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M6 3l14 9-14 9V3z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="button-group plex-close-actions">
+          <button id="plexTracksBtn" class="small" type="button" title="Playback settings" data-i18n-title="ui.040" aria-label="Playback settings" data-i18n-aria-label="ui.040" aria-controls="plexTracksMenu" aria-expanded="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M3 7h10.5m5 0H21M3 17h2.5m5 0H21"/>
+              <circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>
+            </svg>
+          </button>
+          <button class="small" id="closePlayer" type="button"><span data-i18n="ui.041">Close player</span></button>
+        </div>
+        <div id="plexTracksMenu" hidden aria-label="Track selection" data-i18n-aria-label="ui.042"></div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Player TV -->
+  <section id="streamPlayer" class="streamwrap">
+    <video id="streamVideo" controls playsinline></video>
+    <div class="playerbar">
+      <div class="player-title-wrap">
+        <span id="streamTitle">Streaming</span>
+        <span id="streamMessage"></span>
+      </div>
+      <button class="small" id="closeStream" type="button"><span data-i18n="ui.041">Close player</span></button>
+    </div>
+  </section>
+
+  <!-- Contenuti da continuare -->
+  <section id="continueSection">
+    <h2><span data-i18n="ui.043">Continue watching</span><span id="continueCount"></span></h2>
+    <div id="continueWatching" class="shelf"></div>
+  </section>
+
+  <!-- Contenuti riprodotti di recente -->
+  <section id="recentSection">
+    <h2><span data-i18n="ui.044">Recently played</span><span id="recentCount"></span></h2>
+    <div id="recent" class="shelf"></div>
+  </section>
+
+  <!-- Navigazione librerie Plex -->
+  <section id="browseSection" class="hidden">
+    <div class="browse-head">
+      <h2 id="browseTitle"><span data-i18n="ui.045">Content</span></h2>
+
+      <div class="browse-actions">
+        <button class="search-btn" id="backBrowse" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M18 3L4 12l14 9V3z"/>
+          </svg>
+          <span data-i18n="ui.046">Back</span>
+        </button>
+
+        <button class="search-btn" id="closeSearchBrowse" type="button">
+          <span data-i18n="ui.030">Close</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="browseGrid" class="results"></div>
+  </section>
+
+  <!-- Risultati della ricerca Plex -->
+  <section id="searchSection" class="hidden">
+    <div class="browse-head">
+      <h2><span data-i18n="ui.047">Search results</span></h2>
+
+      <button class="search-btn" id="closeSearchResults" type="button">
+        <span data-i18n="ui.030">Close</span>
+      </button>
+    </div>
+
+    <div id="results"></div>
+  </section>
+
+  <div id="status" class="status"><span data-i18n="ui.048">Connecting to Plex…</span></div>
+</main>
+<!-- Menu e finestra informazioni: fuori dagli scaffali per evitare il ritaglio durante lo scroll. -->
+<div id="contentMenu" class="content-menu" hidden></div>
+<div id="contentOverlay" class="content-overlay" hidden><section class="content-dialog" role="dialog" aria-modal="true" aria-labelledby="contentDialogTitle"><div class="content-dialog-head"><span id="contentDialogTitle"><span data-i18n="ui.049">INFORMATION</span></span><button id="closeContentInfo" type="button"><span data-i18n="ui.030">Close</span></button></div><div id="contentInfoBody"></div></section></div>
+<script>
+// Recupera un elemento HTML tramite il suo identificativo.
+const $ = id => document.getElementById(id);
+// Dizionario inglese di emergenza e traduzioni caricate dal modulo PHP.
+const englishFallback = {
+  "ui.001": "Settings",
+  "ui.002": "SETTINGS",
+  "ui.003": "Plex settings",
+  "ui.004": "Enable",
+  "ui.005": "Plex server URL",
+  "ui.006": "Enter the Plex server address",
+  "ui.007": "Plex token",
+  "ui.008": "Enter a valid Plex token",
+  "ui.009": "Connect",
+  "ui.010": "Plex libraries to include",
+  "ui.011": "Plex transcoding quality",
+  "ui.012": "Autoplay",
+  "ui.013": "Next episode countdown",
+  "ui.014": "Immediately (Default)",
+  "ui.015": "Disabled",
+  "ui.016": "Resume countdown",
+  "ui.017": "Maximum recently played items",
+  "ui.018": "Poster size",
+  "ui.019": "Small (100 px)",
+  "ui.020": "Normal (132 px - Default)",
+  "ui.021": "Large (160 px)",
+  "ui.022": "Extra large (190 px)",
+  "ui.023": "TV streaming settings",
+  "ui.024": "IPTV playlist URL (M3U)",
+  "ui.025": "M3U playlist address",
+  "ui.026": "Load playlist",
+  "ui.027": "Select channel from playlist",
+  "ui.028": "Search name or TVG-ID",
+  "ui.029": "Search channel",
+  "ui.030": "Close",
+  "ui.031": "Theme selection",
+  "ui.032": "Theme changes are previewed immediately. They are saved only when you select “Save and close”.",
+  "ui.033": "Save and close",
+  "ui.034": "Close without saving",
+  "ui.035": "Playback",
+  "ui.036": "Resume",
+  "ui.037": "Start over",
+  "ui.038": "Previous",
+  "ui.039": "Next",
+  "ui.040": "Playback settings",
+  "ui.041": "Close player",
+  "ui.042": "Track selection",
+  "ui.043": "Continue watching",
+  "ui.044": "Recently played",
+  "ui.045": "Content",
+  "ui.046": "Back",
+  "ui.047": "Search results",
+  "ui.048": "Connecting to Plex…",
+  "ui.049": "INFORMATION",
+  "ui.050": "Content selection",
+  "ui.051": "Search",
+  "ui.052": "Search Plex content",
+  "ui.053": "Channel name",
+  "ui.054": "Stream URL",
+  "ui.055": "Select from playlist",
+  "ui.056": "No channels found",
+  "ui.057": "UNSAVED CHANGES",
+  "ui.058": "TV shows",
+  "ui.059": "Movies",
+  "ui.060": "Episodes",
+  "ui.061": "Season",
+  "ui.062": "Poster",
+  "ui.063": "Options",
+  "ui.064": "Info",
+  "ui.065": "Mark as watched",
+  "ui.066": "Mark as unwatched",
+  "ui.067": "Go to TV show",
+  "ui.068": "Go to season",
+  "ui.069": "Loading information…",
+  "ui.070": "Watched",
+  "ui.071": "Critics",
+  "ui.072": "Audience",
+  "ui.073": "Subtitles",
+  "ui.074": "None",
+  "ui.075": "Director",
+  "ui.076": "No results.",
+  "ui.077": "Searching…",
+  "ui.078": "PLAYBACK SETTINGS",
+  "ui.079": "QUALITY SETTINGS",
+  "ui.080": "AUDIO SETTINGS",
+  "ui.081": "SUBTITLE SETTINGS",
+  "ui.082": "QUALITY",
+  "ui.083": "AUDIO TRACK",
+  "ui.084": "SUBTITLES",
+  "ui.085": "Unavailable",
+  "ui.086": "Off",
+  "ui.087": "Changing track…",
+  "ui.088": "Changing quality…",
+  "ui.089": "Connecting…",
+  "ui.090": "Plex and TV configuration",
+  "ui.091": "Language unavailable",
+  "ui.092": "Server unreachable",
+  "ui.093": "Configure the Plex server",
+  "ui.094": "Select Plex or a TV channel",
+  "ui.095": "Select a TV channel",
+  "ui.096": "Select Plex",
+  "ui.097": "Open settings to get started",
+  "ui.098": "Live streaming",
+  "ui.099": "Buffering…",
+  "ui.100": "Streaming paused",
+  "ui.101": "Streaming error",
+  "ui.102": "Streaming ended",
+  "ui.103": "Reconnecting…",
+  "ui.104": "Press Play to start",
+  "ui.105": "Connection timed out.",
+  "ui.106": "Enter a valid Plex URL and token.",
+  "ui.107": "Could not connect to Plex. Check the server address and token.",
+  "ui.108": "Invalid Plex server response.",
+  "ui.109": "Timed out; outcome not confirmed.",
+  "ui.110": "Connection failed; outcome not confirmed.",
+  "ui.111": "Connection error",
+  "ui.112": "Configuration loading timed out (5 seconds).",
+  "ui.113": "config.xml contains no valid themes.",
+  "ui.114": "Could not save configuration.",
+  "ui.115": "Identifier unavailable",
+  "ui.116": "Content not found",
+  "ui.117": "Metadata unavailable",
+  "ui.118": "Enter the Plex server address.",
+  "ui.119": "Enter the Plex token.",
+  "ui.120": "Loading history…",
+  "ui.121": "No recent playback found.",
+  "ui.122": "No content available.",
+  "ui.123": "Video stream not found for this item.",
+  "ui.124": "Invalid duration or resume position.",
+  "ui.125": "Invalid Plex item.",
+  "ui.126": "Starting Plex transcoding…",
+  "ui.127": "Could not start video. Try again.",
+  "ui.128": "Plex playback using transcoding.",
+  "ui.129": "Transcoding ready: press Play in the player.",
+  "ui.130": "This browser does not support HLS for Plex transcoding.",
+  "ui.131": "Stream did not start within 20 seconds.",
+  "ui.132": "Episode ended. Could not identify the show to find the next episode.",
+  "ui.133": "Episode ended. No further episodes available.",
+  "ui.134": "The next episode was already started.",
+  "ui.135": "Episode ended: starting the next episode…",
+  "ui.136": "No further episodes.",
+  "ui.137": "This is the first episode of the show.",
+  "ui.138": "Connection interrupted: attempting to restore streaming…",
+  "ui.139": "Recovering video stream…",
+  "ui.140": "Could not restore streaming. Reload the channel.",
+  "ui.141": "Loading HLS stream…",
+  "ui.142": "General settings",
+  "ui.143": "Language",
+  "ui.144": "Interface language",
+  "ui.145": "3 seconds",
+  "ui.146": "5 seconds",
+  "ui.147": "10 seconds",
+  "ui.148": "15 seconds",
+  "ui.149": "30 seconds",
+  "ui.150": "10 items",
+  "ui.151": "20 items",
+  "ui.152": "30 items",
+  "ui.153": "50 items",
+  "ui.154": "100 items",
+  "ui.155": "5 seconds (Default)",
+  "ui.156": "50 items (Default)",
+  "ui.157": "480p – 1.5 Mbps",
+  "ui.158": "Scan library {library}",
+  "ui.159": "Requesting scan: {library}…",
+  "ui.160": "Scan request accepted: {library}.",
+  "ui.161": "Plex connected · {count} libraries found",
+  "ui.162": "In progress · {percent}%",
+  "ui.163": "Resume from {time}",
+  "ui.164": "Resuming in {seconds} seconds",
+  "ui.165": "{count} episodes",
+  "ui.166": "Channel {number}",
+  "ui.167": "Enable slot {number}",
+  "ui.168": "Select channel slot {number}",
+  "ui.169": "Server connected · {count} libraries",
+  "ui.170": "Playlist loaded · {count} channels",
+  "ui.171": "Next episode in {seconds} seconds",
+  "ui.172": "{minutes} min remaining",
+  "ui.173": "Season {number}",
+  "ui.174": "Episode {number}",
+  "ui.175": "Untitled",
+  "ui.176": "Identifier unavailable",
+  "ui.177": "Search movies or shows…",
+  "ui.178": "Press Play to start streaming.",
+  "ui.179": "This browser does not support HLS playback on this device.",
+  "ui.180": "Channel URL not found. Check the playlist or enter an alternative URL.",
+  "ui.181": "Could not update watch status: {detail}",
+  "ui.182": "Could not open content: {detail}",
+  "ui.183": "Could not retrieve information: {detail}",
+  "ui.184": "Could not resume content: {detail}",
+  "ui.185": "Search error: {detail}",
+  "ui.186": "Quality change failed: {detail}",
+  "ui.187": "Could not open content: {detail}",
+  "ui.188": "Could not restart content: {detail}",
+  "ui.189": "Episode change error: {detail}",
+  "ui.190": "Could not start content: {detail}",
+  "ui.191": "Operation failed: {detail}",
+  "ui.192": "Configuration unavailable: {detail}",
+  "content.info": "Information",
+  "count.unfinished.one": "{count} unfinished item.",
+  "count.unfinished.other": "{count} unfinished items.",
+  "count.completed.one": "{count} completed item.",
+  "count.completed.other": "{count} completed items.",
+  "count.recent.one": "{count} recently played item.",
+  "count.recent.other": "{count} recently played items.",
+  "count.episodes.one": "{count} episode",
+  "track.unknown": "Track {id}",
+  "track.forced": "Forced",
+  "error.plex.http": "Plex returned HTTP {status}",
+  "error.connect": "Connection failed: {detail}. Check the Plex address and token.",
+  "error.track": "Track change failed: {detail}",
+  "error.next": "Episode ended, but the next episode could not start: {detail}",
+  "error.retry": "{detail} Retrying…",
+  "error.playlist.url": "Invalid playlist URL",
+  "error.playlist.format": "Invalid M3U playlist",
+  "error.config.http": "Could not read config.php (HTTP {status})",
+  "error.prepare": "Plex rejected preparation ({status}): {detail}",
+  "error.transcode": "Plex rejected transcoding ({status}): {detail}",
+  "error.paused": "Plex rejected PAUSED ({status}).",
+  "plex.missing": "To use Plex, enter the server address and token in Settings.",
+  "content.movie": "Movie",
+  "content.show": "TV show"
+};
+let languageCatalog = {English:{locale:'en',translations:englishFallback}};
+let languageLocale = 'en';
+let previewLanguage = 'English';
+// Restituisce la traduzione e sostituisce i parametri nominati.
+function t(id, params = {}){
+  const value = languageCatalog[previewLanguage]?.translations?.[id] || languageCatalog.English?.translations?.[id] || englishFallback[id] || id;
+  return value.replace(/\{([a-zA-Z0-9_]+)\}/g,(match,key)=>Object.prototype.hasOwnProperty.call(params,key)?String(params[key]):match);
+}
+// Carica le lingue disponibili senza bloccare l'app in caso di errore.
+async function loadLanguages(){
+  try{
+    const response = await fetch('languages.php',{cache:'no-store'});
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    const data = await response.json();
+    if(data.languages?.English) languageCatalog = data.languages;
+  }catch(error){ console.warn('Language catalog unavailable',error); }
+  const select = $('activeLanguage');
+  select.replaceChildren();
+  for(const name of Object.keys(languageCatalog).sort((a,b)=>a.localeCompare(b))){
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    select.append(option);
+  }
+}
+// Conserva il numero dei contenuti per aggiornare i contatori anche in anteprima.
+function formatSectionCount(kind,count){
+  const element = $(kind==='unfinished'?'continueCount':'recentCount');
+  element.dataset.count = String(count);
+  return t('count.'+kind+'.'+(count===1?'one':'other'),{count});
+}
+
+// Aggiorna i contatori senza ricaricare gli scaffali.
+function refreshLocalizedCounts(){
+  for(const [id,kind] of [['continueCount','unfinished'],['recentCount','completed']]){
+    const el = $(id);
+    if(el.dataset.count!==undefined) el.textContent = formatSectionCount(kind,Number(el.dataset.count));
+  }
+}
+
+let localizedMetadataSequence = 0;
+// Rilegge i titoli delle stagioni e le descrizioni delle piste senza alterare la riproduzione.
+async function refreshLocalizedMetadata(){
+  const sequence = ++localizedMetadataSequence;
+  const locale = languageLocale, server = base, secret = token;
+  const valid = ()=>sequence===localizedMetadataSequence && locale===languageLocale && server===base && secret===token;
+  account1Keys = null;
+  const cards = [...document.querySelectorAll('.item[data-watch-key]'),...browseStack.flatMap(view=>view.nodes)];
+  const requests = new Map();
+  const read = key=>{
+    key=String(key);
+    if(!requests.has(key)) requests.set(key,api('/library/metadata/'+encodeURIComponent(key)).then(data=>metadata(data)[0]).catch(()=>null));
+    return requests.get(key);
+  };
+  for(const card of cards){
+    const item = card.localizedItem;
+    if(item?.type!=='season') continue;
+    const sub = card.querySelector('.item-sub');
+    if(sub) sub.textContent = item.leafCount?t(Number(item.leafCount)===1?'count.episodes.one':'ui.165',{count:item.leafCount}):t('ui.061');
+  }
+  const headings = [...document.querySelectorAll('.search-group h3')];
+  for(const heading of headings){
+    if(heading.dataset.i18n) heading.textContent=t(heading.dataset.i18n);
+  }
+  const playback = currentPlaybackItem;
+  const jobs = cards.filter(card=>card.localizedItem?.type==='season').map(async card=>{
+    const item=card.localizedItem, fresh=await read(item.ratingKey);
+    if(!valid() || !fresh) return;
+    item.title=fresh.title || item.title;
+    const title=card.querySelector('.item-title');
+    if(title) title.textContent=itemTitle(item);
+  });
+  for(const view of browseStack){
+    if(view.ratingKey) jobs.push((async()=>{const fresh=await read(view.ratingKey);if(valid()&&fresh)view.title=itemTitle(fresh);})());
+  }
+  const browseKey=browseCurrentKey;
+  if(browseKey) jobs.push((async()=>{const fresh=await read(browseKey);if(valid()&&fresh&&browseCurrentKey===browseKey)$('browseTitle').textContent=itemTitle(fresh);})());
+  if(playback?.ratingKey) jobs.push((async()=>{
+    const fresh=await read(playback.ratingKey);
+    if(!valid() || !fresh || currentPlaybackItem!==playback || plexTrackBusy) return;
+    const streams=plexTrackPart(fresh)?.Stream || [];
+    for(const stream of plexTrackPart(playback)?.Stream || []){
+      const translated=streams.find(x=>String(x.id)===String(stream.id));
+      if(translated){stream.language=translated.language;stream.displayTitle=translated.displayTitle;}
+    }
+    updateHeaderStatus();
+    if(!$('plexTracksMenu').hidden) renderPlexTracksMenu(plexTrackPage);
+  })());
+  await Promise.all(jobs);
+}
+
+// Applica la lingua e aggiorna i metadati visualizzati senza ricreare il player.
+function applyLanguage(name){
+  const previousLocale = languageLocale;
+  previewLanguage = Object.prototype.hasOwnProperty.call(languageCatalog,name)?name:'English';
+  languageLocale = languageCatalog[previewLanguage].locale || 'en';
+  document.documentElement.lang = languageLocale;
+  $('activeLanguage').value = previewLanguage;
+  for(const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for(const attr of ['title','placeholder','aria-label']){
+    for(const el of document.querySelectorAll('[data-i18n-'+attr+']')) el.setAttribute(attr,t(el.getAttribute('data-i18n-'+attr)));
+  }
+  if($('resumeBtn').dataset.resumeTime) $('resumeBtn').textContent = t("ui.163",{time:$('resumeBtn').dataset.resumeTime});
+  updateHeaderDateTime();
+  updateHeaderStatus();
+  if(appConfig){
+    document.querySelectorAll(".item[data-watch-key]").forEach(renderWatchCard);
+    renderSlots();
+    if(verifiedPlex) renderLibraryChoices();
+    if(!$('plexTracksMenu').hidden) renderPlexTracksMenu(plexTrackPage);
+    updateSettingsDirty();
+    if(previousLocale !== languageLocale && plexConnected) refreshLocalizedMetadata();
+    refreshLocalizedCounts();
+  }
+}
+$('activeLanguage').addEventListener('change',()=>applyLanguage($('activeLanguage').value));
+
+// Aggiorna data e ora nell’intestazione.
+function updateHeaderDateTime(){
+  const now = new Date();
+
+  $('currentDate').textContent = now.toLocaleDateString(languageLocale,{
+    day:'2-digit',
+    month:'2-digit',
+    year:'numeric'
+  });
+
+  $('currentTime').textContent = now.toLocaleTimeString(languageLocale,{
+    hour:'2-digit',
+    minute:'2-digit'
+  });
+}
+
+updateHeaderDateTime();
+setInterval(updateHeaderDateTime,1000);
+// Recupera o genera l’identificativo persistente del client Plex.
+function getPlexClientId(){
+  const storageKey = 'plex-tv-client-id';
+
+  try{
+    let id = localStorage.getItem(storageKey);
+
+    if(!id){
+      id = 'plex-tv-' + Date.now().toString(36) +
+        '-' + Math.random().toString(36).slice(2,12);
+
+      localStorage.setItem(storageKey, id);
+    }
+
+    return id;
+  }catch(e){
+    return 'plex-tv-' + Date.now().toString(36) +
+      '-' + Math.random().toString(36).slice(2,12);
+  }
+}
+
+const clientId = getPlexClientId();
+// Identifica browser e dispositivo per le richieste Plex.
+function detectPlexDevice(){
+  const ua = navigator.userAgent;
+
+  let platform = 'Web';
+  let device = 'Browser';
+  let browser = 'Browser';
+
+  // Riconoscimento browser
+  if(/Silk/i.test(ua)){
+    browser = 'Silk';
+  }else if(/Edg/i.test(ua)){
+    browser = 'Edge';
+  }else if(/SamsungBrowser/i.test(ua)){
+    browser = 'Samsung Internet';
+  }else if(/Chrome|CriOS/i.test(ua)){
+    browser = 'Chrome';
+  }else if(/Firefox|FxiOS/i.test(ua)){
+    browser = 'Firefox';
+  }else if(/Safari/i.test(ua)){
+    browser = 'Safari';
+  }
+
+  // Riconoscimento dispositivo e piattaforma
+  if(/Silk/i.test(ua)){
+    platform = 'Android';
+    device = 'Amazon Silk';
+  }else if(/Android/i.test(ua)){
+    platform = 'Android';
+    device = /Mobile/i.test(ua)
+      ? 'Smartphone Android'
+      : 'Tablet Android';
+  }else if(/iPhone/i.test(ua)){
+    platform = 'iOS';
+    device = 'iPhone';
+  }else if(/iPad/i.test(ua)){
+    platform = 'iPadOS';
+    device = 'iPad';
+  }else if(/Windows/i.test(ua)){
+    platform = 'Windows';
+    device = 'PC Windows';
+  }else if(/Macintosh/i.test(ua)){
+    platform = 'macOS';
+    device = 'Mac';
+  }else if(/Linux/i.test(ua)){
+    platform = 'Linux';
+    device = 'PC Linux';
+  }
+
+  return {
+    'X-Plex-Product': 'Plex e TV',
+    'X-Plex-Version': '1.0',
+    'X-Plex-Platform': platform,
+    'X-Plex-Device': device,
+    'X-Plex-Device-Name': device + ' - ' + browser,
+    'X-Plex-Provides': 'player'
+  };
+}
+
+const plexClientInfo = detectPlexDevice();
+let appConfig = null;
+let previewThemeId = '';
+let settingsBaseline = null;
+let settingsSaving = false;
+const DEFAULT_TRANSCODE_QUALITY = '1080p-8';
+
+const TRANSCODE_PROFILES = {
+  '480p-1.5': {resolution:'720x480',   bitrate:1500,  quality:70},
+  '720p-3':   {resolution:'1280x720',  bitrate:3000,  quality:80},
+  '720p-4':   {resolution:'1280x720',  bitrate:4000,  quality:90},
+  '1080p-6':  {resolution:'1920x1080', bitrate:6000,  quality:85},
+  '1080p-8':  {resolution:'1920x1080', bitrate:8000,  quality:90},
+  '1080p-12': {resolution:'1920x1080', bitrate:12000, quality:100}
+};
+
+// Normalizza il valore della qualità di transcodifica.
+function normalizeTranscodeQuality(value){
+  return Object.prototype.hasOwnProperty.call(TRANSCODE_PROFILES, value)
+    ? value
+    : DEFAULT_TRANSCODE_QUALITY;
+}
+
+// Valori predefiniti delle impostazioni Plex
+const DEFAULT_PLEX_SETTINGS = {
+  autoPlayNext: 1,
+  resumeCountdown: 5,
+  nextEpisodeCountdown: 0,
+  posterSize: 132,
+  recentLimit: 50
+};
+
+// Valori ammessi per le impostazioni Plex
+const PLEX_SETTINGS_VALUES = {
+  autoPlayNext: [0,1],
+  resumeCountdown: [0,3,5,10,15,30],
+  nextEpisodeCountdown: [0,5,10,15,30],
+  posterSize: [100,132,160,190],
+  recentLimit: [10,20,30,50,100]
+};
+
+// Normalizza un valore delle impostazioni Plex.
+function normalizePlexSetting(key,value){
+  const number = value == null || value === ''
+    ? NaN
+    : Number(value);
+
+  return PLEX_SETTINGS_VALUES[key].includes(number)
+    ? number
+    : DEFAULT_PLEX_SETTINGS[key];
+}
+
+// Aggiorna lo stato dei controlli di riproduzione nelle impostazioni.
+function updatePlaybackSettings(){
+  $('nextEpisodeCountdown').disabled = !$('autoPlayNext').checked;
+}
+
+// Applica la dimensione delle locandine.
+function applyPosterSize(value){
+  const size = normalizePlexSetting('posterSize',value);
+
+  document.documentElement.style.setProperty(
+    '--poster-size',
+    size + 'px'
+  );
+}
+
+// Ripristina i valori dei controlli Plex dalla configurazione.
+function restorePlexSettings(){
+  if(!appConfig) return;
+
+  $('autoPlayNext').checked =
+    normalizePlexSetting('autoPlayNext',appConfig.autoPlayNext) === 1;
+
+  $('resumeCountdown').value =
+    normalizePlexSetting('resumeCountdown',appConfig.resumeCountdown);
+
+  $('nextEpisodeCountdown').value =
+    normalizePlexSetting('nextEpisodeCountdown',appConfig.nextEpisodeCountdown);
+
+  $('posterSize').value =
+    normalizePlexSetting('posterSize',appConfig.posterSize);
+
+  $('recentLimit').value =
+    normalizePlexSetting('recentLimit',appConfig.recentLimit);
+
+  updatePlaybackSettings();
+  applyPosterSize($('posterSize').value);
+}
+
+let TARGET_ACCOUNT_ID = null;
+const STREAMS = {};
+let draftSlots=[], draftLibraries=[], verifiedPlex=null, draftPlaylist=null, activePlaylist=null;
+let plexProbeGeneration=0;
+const libraryRefreshRequests = new Map();
+// Crea uno slot TV vuoto.
+const emptySlot=()=>({enabled:'0',tvgId:'',name:'',url:'',logo:''});
+// Restituisce gli identificativi delle librerie incluse.
+const includedIds=()=>appConfig?.includedLibraries || [];
+// Valida un indirizzo HTTP o HTTPS.
+function httpUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch(e){return '';}}
+// Ripristina la bozza delle impostazioni.
+function restoreDraft(){
+ $('plexEnabled').checked=!!Number(appConfig.plexEnabled);
+ draftSlots=Array.from({length:10},(_,i)=>({...emptySlot(),...appConfig.channels?.[i]}));
+ draftLibraries=[...includedIds()]; verifiedPlex=null; ++plexProbeGeneration; draftPlaylist=activePlaylist?.url===appConfig.playlistUrl?activePlaylist:null;
+ setPlexProbeStatus(''); setLibraryRefreshStatus(''); $('playlistStatus').textContent=''; $('saveStatus').textContent='';
+ updateProbeControls(); renderSlots();
+}
+// Aggiorna i controlli per la verifica della connessione Plex.
+function updateProbeControls(){
+ const enabled=$('plexEnabled').checked;
+ $('server').disabled=$('tokenInput').disabled=!enabled;
+ $('plexProbe').disabled=!enabled||!$('server').value.trim()||!$('tokenInput').value.trim();
+ // La disattivazione nasconde i risultati senza cancellare la verifica.
+ $('plexProbeStatus').hidden=!enabled;
+ $('plexDetails').hidden=!enabled||!verifiedPlex;
+ $('playlistProbe').disabled=!$('playlistUrl').value.trim();
+ updateLibraryRefreshButtons();
+}
+// Traduce i codici HTTP leggibili dal browser in messaggi diagnostici.
+function getPlexHttpError(status){
+ const messages={
+  400:'Richiesta non valida',
+  401:'Autenticazione fallita. Verifica il token Plex',
+  403:'Accesso al server Plex negato',
+  404:'Risorsa non trovata. Verifica l’URL del server',
+  408:'Tempo di richiesta scaduto',
+  429:'Troppe richieste. Riprova tra poco',
+  500:'Errore interno del server',
+  502:'Risposta non valida dal server a monte',
+  503:'Server temporaneamente non disponibile',
+  504:'Tempo di risposta del gateway scaduto'
+ };
+ return `${messages[status] || t("ui.111")} (HTTP ${status}).`;
+}
+// Aggiorna il messaggio di verifica, riutilizzando il colore degli errori esistente.
+function setPlexProbeStatus(message, isError=false){
+ const status=$('plexProbeStatus');
+ status.textContent=message;
+ status.classList.toggle('not-found',isError);
+}
+// Verifica la connessione Plex e recupera le librerie disponibili.
+async function probePlex(){
+ // Ignora risposte obsolete dopo una nuova verifica o modifica delle credenziali.
+ const generation=++plexProbeGeneration;
+ const server=cleanBase($('server').value), secret=$('tokenInput').value.trim();
+ const controller=new AbortController();
+ let timedOut=false;
+ // Limita la durata della verifica, inclusa la lettura della risposta.
+ const timeout=setTimeout(()=>{timedOut=true;controller.abort();},15000);
+ try{
+ setPlexProbeStatus(t("ui.089"));
+ if(!httpUrl(server)||!secret) throw Error(t("ui.106"));
+ const u=new URL(server+'/library/sections');
+ let r;
+ try{
+  r=await fetch(u,{signal:controller.signal,headers:{...plexLanguageHeaders(),'X-Plex-Token':secret,'X-Plex-Client-Identifier':clientId}});
+ }catch(e){
+  // CORS e problemi di rete possono impedire la lettura del codice HTTP.
+  throw Error(t("ui.107"));
+ }
+ if(!r.ok) throw Error(getPlexHttpError(r.status));
+ let data;
+ try{data=await r.json();}catch(e){throw Error(t("ui.108"));}
+ if(!data?.MediaContainer || typeof data.MediaContainer!=='object' || Array.isArray(data.MediaContainer) || (data.MediaContainer.Directory!=null && !Array.isArray(data.MediaContainer.Directory))) throw Error(t("ui.108"));
+ if(generation!==plexProbeGeneration||!$('setup').classList.contains('open')||server!==cleanBase($('server').value)||secret!==$('tokenInput').value.trim()) return;
+ verifiedPlex={server,secret,libs:data.MediaContainer.Directory||[]};
+ renderLibraryChoices();
+ setPlexProbeStatus(t("ui.161",{count:verifiedPlex.libs.length})); updateProbeControls();
+ }catch(e){
+  if(generation!==plexProbeGeneration||!$('setup').classList.contains('open'))return;
+  verifiedPlex=null; setPlexProbeStatus(timedOut?t("ui.105"):e.message,true); updateProbeControls();
+ }finally{
+  clearTimeout(timeout);
+ }
+}
+// Mostra l'esito della richiesta di scansione senza alterare lo stato della connessione.
+function setLibraryRefreshStatus(message, isError = false){
+  const status = $('libraryRefreshStatus');
+  status.textContent = message;
+  status.hidden = !message;
+  status.classList.toggle('not-found', isError);
+}
+
+// Aggiorna icona, accessibilità e disponibilità di ogni pulsante di scansione.
+function updateLibraryRefreshButtons(){
+  const icons = {
+    idle: '<path d="M20 7A9 9 0 0 0 4 9M20 3V7H16M4 17A9 9 0 0 0 20 15M4 21V17H8"/>',
+    pending: '<path d="M20 7A9 9 0 0 0 4 9M20 3V7H16M4 17A9 9 0 0 0 20 15M4 21V17H8"/>',
+    success: '<path d="m5 12 4 4L19 6"/>',
+    error: '<path d="M12 5v9M12 19h.01"/>'
+  };
+  for(const button of $('libraryChoices').querySelectorAll('.library-refresh')){
+    const request = libraryRefreshRequests.get(button.refreshKey);
+    const state = request?.state || 'idle';
+    const checked = button.parentElement.querySelector('input').checked;
+    button.disabled = !checked || !$('plexEnabled').checked || !verifiedPlex || state === 'pending';
+    button.dataset.state = state;
+    button.setAttribute('aria-busy', String(state === 'pending'));
+    button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[state]}</svg>`;
+  }
+}
+
+// Crea riquadri con checkbox e pulsante indipendente, evitando modifiche involontarie alla selezione.
+function renderLibraryChoices(){
+  const box = $('libraryChoices');
+  box.replaceChildren();
+  setLibraryRefreshStatus('');
+  for(const library of verifiedPlex.libs){
+    const key = String(library.key);
+    const name = library.title || key;
+    const row = document.createElement('div');
+    row.className = 'library-choice';
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.value = key;
+    checkbox.checked = draftLibraries.includes(key);
+    checkbox.onchange = () => {
+      draftLibraries = [...box.querySelectorAll('input:checked')].map(input => input.value);
+      updateLibraryRefreshButtons();
+      updateSettingsDirty();
+    };
+    label.append(checkbox, document.createTextNode(name));
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'library-refresh';
+    button.title = t("ui.158",{library:name});
+    button.setAttribute('aria-label', button.title);
+    button.refreshKey = JSON.stringify([verifiedPlex.server, key]);
+    button.onclick = () => refreshLibrary(key, name, button.refreshKey);
+    row.append(label, button);
+    box.append(row);
+  }
+  updateLibraryRefreshButtons();
+}
+
+// Invia una scansione al server verificato; Plex gestisce la coda delle librerie.
+// Il successo HTTP conferma la richiesta, non il completamento della scansione.
+async function refreshLibrary(key, name, requestKey){
+  const connection = verifiedPlex;
+  if(!connection || !$('plexEnabled').checked || !draftLibraries.includes(key) || libraryRefreshRequests.get(requestKey)?.state === 'pending') return;
+  const request = {state: 'pending'};
+  libraryRefreshRequests.set(requestKey, request);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  updateLibraryRefreshButtons();
+  setLibraryRefreshStatus(t("ui.159",{library:name}));
+  try{
+    const url = new URL(connection.server + '/library/sections/' + encodeURIComponent(key) + '/refresh');
+    const response = await fetch(url, {
+      cache: 'no-store',
+      signal: controller.signal,
+      headers: {'X-Plex-Token': connection.secret, 'X-Plex-Client-Identifier': clientId}
+    });
+    if(!response.ok) throw Error(getPlexHttpError(response.status));
+    request.state = 'success';
+    if(verifiedPlex === connection) setLibraryRefreshStatus(t("ui.160",{library:name}));
+  }catch(error){
+    request.state = 'error';
+    const message = error.name === 'AbortError' ? t("ui.109") : error instanceof TypeError ? t("ui.110") : error.message;
+    if(verifiedPlex === connection) setLibraryRefreshStatus(name + ': ' + message, true);
+  }finally{
+    clearTimeout(timeout);
+    updateLibraryRefreshButtons();
+    setTimeout(() => {
+      if(libraryRefreshRequests.get(requestKey) === request){
+        libraryRefreshRequests.delete(requestKey);
+        updateLibraryRefreshButtons();
+      }
+    }, 2500);
+  }
+}
+
+// Accept only static SVG geometry and safe presentation attributes.
+// Legge e valida un logo SVG integrato nella configurazione.
+function integratedLogo(id){
+ const logos=appConfig?.svgLogos;
+ id=String(id||'').trim();
+ if(!logos||!Object.prototype.hasOwnProperty.call(logos,id)||typeof logos[id]!=='string')return null;
+ const doc=new DOMParser().parseFromString(logos[id],'image/svg+xml');
+ const root=doc.documentElement, ns='http://www.w3.org/2000/svg';
+ if(doc.doctype||root.localName!=='svg'||root.namespaceURI!==ns||doc.querySelector('parsererror'))return null;
+ const tags=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','title','desc']);
+ const attrs=new Set(['viewBox','width','height','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','d','points','transform','fill','fill-rule','fill-opacity','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-miterlimit','stroke-dasharray','stroke-dashoffset','stroke-opacity','opacity','clip-rule','preserveAspectRatio','vector-effect']);
+ // Copia ricorsivamente soltanto gli elementi e attributi SVG consentiti.
+ function copy(node){
+  if(node.namespaceURI!==ns||!tags.has(node.localName))return null;
+  const out=document.createElementNS(ns,node.localName);
+  for(const a of node.attributes){
+   if(!a.namespaceURI&&attrs.has(a.name)&&!/url\s*\(|[\\]/i.test(a.value))out.setAttribute(a.name,a.value);
+  }
+  for(const child of node.children){const safe=copy(child);if(safe)out.append(safe);}
+  if(['title','desc'].includes(node.localName))out.textContent=node.textContent;
+  return out;
+ }
+ const svg=copy(root);
+ if(!svg||!svg.querySelector('path,rect,circle,ellipse,line,polyline,polygon'))return null;
+ svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+ return svg;
+}
+// Determina il logo da usare per uno slot TV.
+function slotLogo(slot,playlist){
+  const id=slot.tvgId.trim();
+  return {svg:integratedLogo(id)||(!httpUrl(slot.logo)&&integratedLogo(slot.logo)),url:playlist?.entries.get(id)?.logo||httpUrl(slot.logo)||playlist?.entries.get(slot.logo)?.logo||''};
+}
+// Costruisce le righe di configurazione dei canali TV.
+function renderSlots(){
+  const root=$('slotSettings');
+  root.replaceChildren();
+
+  const hasPlaylist = !!draftPlaylist?.entries.size;
+
+  const headings=document.createElement('div');
+  headings.className='slot-row slot-headings';
+  headings.classList.toggle('no-playlist', !hasPlaylist);
+
+  const titles=[t("ui.004"),'TVG-ID','Logo',t("ui.053"),t("ui.054")];
+
+  if(hasPlaylist) titles.push('');
+
+  for(const title of titles){
+    const label=document.createElement('label');label.textContent=title;headings.append(label);
+  }
+  root.append(headings);
+  draftSlots.forEach((slot,i)=>{
+    const row=document.createElement('div');
+    row.className='slot-row';
+    row.classList.toggle('no-playlist', !hasPlaylist);
+    const number=document.createElement('div');
+    number.className='slot-number';
+    number.textContent=t("ui.166",{number:i+1});
+    row.append(number);
+    const sw=document.createElement('div');sw.className='settings-switch';
+    const check=document.createElement('input');check.type='checkbox';check.setAttribute('role','switch');check.setAttribute('aria-label',t("ui.167",{number:i+1}));check.checked=slot.enabled==='1';sw.append(check);row.append(sw);
+    // Crea un campo di configurazione dello slot.
+    function field(key,title,cls){
+      const input=document.createElement('input');input.value=slot[key];input.placeholder=title;input.setAttribute('aria-label',title+' slot '+(i+1));input.className=cls||'';
+      input.oninput=()=>{slot[key]=input.value;if(key==='tvgId'){slot.logo='';refresh();}renderToolbarPreview();};row.append(input);return input;
+    }
+    const id=field('tvgId','TVG-ID','slot-id');
+    const logo=document.createElement('div');logo.className='slot-logo';row.append(logo);
+    const name=field('name',t("ui.053"),'slot-name');
+    const url=field('url',t("ui.054"),'slot-url');
+    const pick=document.createElement('button');pick.type='button';pick.className='slot-picker-btn';pick.title=t("ui.055");pick.setAttribute('aria-label',t("ui.168",{number:i+1}));
+    pick.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>';
+    pick.onclick=()=>openChannelPicker(i);
+
+    if(hasPlaylist){
+      row.append(pick);
+    }
+    // Aggiorna la rappresentazione dello slot.
+    function refresh(){
+      logo.replaceChildren();const l=slotLogo(slot,draftPlaylist);
+      if(l.svg)logo.append(l.svg);else if(l.url){const img=document.createElement('img');img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=l.url;logo.append(img);}
+    }
+    // Abilita o disabilita i controlli dello slot.
+    function controls(){for(const el of [id,name,url])el.disabled=!check.checked;pick.disabled=!check.checked||!draftPlaylist?.entries.size;}
+    check.onchange=()=>{slot.enabled=check.checked?'1':'0';controls();renderToolbarPreview();};
+    controls();refresh();root.append(row);
+  });
+  renderToolbarPreview();updateSettingsDirty();
+}
+// Apre il selettore dei canali della playlist.
+function openChannelPicker(i){
+  if(!draftPlaylist)return;
+  const dialog=$('channelPicker'), search=$('channelPickerSearch'), list=$('channelPickerList');
+  // Disegna le voci del selettore dei canali.
+  function draw(){
+    list.replaceChildren();const q=search.value.trim().toLowerCase();let count=0;
+    for(const entry of draftPlaylist.entries.values()){
+      if(!(`${entry.name} ${entry.id}`).toLowerCase().includes(q))continue;
+      const b=document.createElement('button');b.type='button';b.textContent=entry.name+(entry.id?' · '+entry.id:'');
+      b.onclick=()=>{Object.assign(draftSlots[i],{tvgId:entry.id,name:entry.name,url:entry.url,logo:entry.logo});dialog.close();renderSlots();};list.append(b);count++;
+    }
+    if(!count)list.textContent=t("ui.056");
+  }
+  search.value='';search.oninput=draw;draw();dialog.showModal();search.focus();
+}
+$('channelPickerClose').onclick=()=>$('channelPicker').close();
+let base = '';
+let token = '';
+let plexConnected = false;
+let searchTimer = null;
+let searchSequence = 0;
+let hlsInstance = null;
+let browseStack = [];
+let browseCurrentKey = null;
+let account1Keys = null;
+let pendingResumeSeconds = 0;
+let pendingResumeItem = null;
+let transcodeSessionId = null;
+let plexTimelineTimer = null;
+let resumePromptTimer = null;
+let currentPlaybackItem = null;
+let autoNextInProgress = false;
+let nextEpisodeTimer = null;
+let nextEpisodeResolve = null;
+let resumePreparation = null;
+let resumeStartInProgress = false;
+
+
+// Apre o chiude il pannello delle impostazioni.
+function toggleSetup(forceState){
+  const el = $('setup');
+  const next = typeof forceState === 'boolean' ? forceState : !el.classList.contains('open');
+  const wasOpen = el.classList.contains('open');
+  el.classList.toggle('open', next);
+  document.body.classList.toggle('setup-open', next);
+  // Scorre la pagina verso l'alto all'apertura delle impostazioni
+  if(next){
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  $('search').disabled=next;
+  if(appConfig && next && !wasOpen){
+    settingsBaseline = settingsSignature(readSettings());
+    if(activePlaylist?.url===$('playlistUrl').value.trim())draftPlaylist=activePlaylist;
+    renderSlots();
+  }else if(!next){
+    settingsBaseline = null;
+    renderToolbar();
+  }
+  updateSettingsDirty();
+  updateHeaderStatus();
+}
+
+// Carica la configurazione dal server e inizializza i relativi valori.
+async function loadConfig(){
+  const controller = new AbortController();
+
+  const timeoutId = setTimeout(()=>{
+    controller.abort();
+  }, 5000);
+
+  try{
+    const response = await fetch('config.php?t=' + Date.now(), {
+      cache:'no-store',
+      signal:controller.signal
+    });
+
+    if(!response.ok){
+      throw new Error(t('error.config.http',{status:response.status}));
+    }
+
+    appConfig = await response.json();
+
+  }catch(e){
+    if(e.name === 'AbortError'){
+      throw new Error(t("ui.112"));
+    }
+
+    throw e;
+
+  }finally{
+    clearTimeout(timeoutId);
+  }
+
+  if(!appConfig || !Array.isArray(appConfig.themes) || !appConfig.themes.length){
+    throw new Error(t("ui.113"));
+  }
+
+  base = appConfig.server || '';
+  token = appConfig.token || '';
+  updatePlexSearchVisibility();
+
+  // Campi Plex
+  $('server').value = appConfig.server || '';
+  $('tokenInput').value = appConfig.token || '';
+  appConfig.transcodeQuality = normalizeTranscodeQuality(appConfig.transcodeQuality);
+  $('transcodeQuality').value = appConfig.transcodeQuality;
+
+  // Impostazioni di riproduzione e visualizzazione Plex
+  restorePlexSettings();
+
+  // Playlist
+  $('playlistUrl').value = appConfig.playlistUrl || '';
+
+  restoreDraft();
+
+  // Genera i pulsanti dei temi disponibili
+  const container = $('themeButtons');
+  container.replaceChildren();
+
+  appConfig.themes.forEach(theme=>{
+    const button = document.createElement('button');
+    const colors = theme.colors || {};
+
+    button.type = 'button';
+    button.className = 'theme-btn';
+    button.dataset.theme = theme.id;
+    button.setAttribute('aria-pressed', 'false');
+
+    button.style.setProperty('--theme-btn-bg', colors.bg || '#FFFFFF');
+    button.style.setProperty('--theme-btn-text', colors.text || '#000000');
+    button.style.setProperty('--theme-btn-border', colors.border || '#CCCCCC');
+    button.style.setProperty('--theme-btn-accent', colors.accent || '#888888');
+    button.style.setProperty('--theme-btn-font', `"${theme.font || 'Arial'}", sans-serif`);
+
+    const dot = document.createElement('span');
+    dot.className = 'theme-dot';
+
+    const name = document.createElement('span');
+    name.textContent = theme.name;
+
+    button.append(dot, name);
+    button.addEventListener('click', ()=>applyTheme(theme.id));
+
+    container.appendChild(button);
+  });
+
+  previewThemeId = appConfig.activeTheme || appConfig.themes[0].id;
+
+  if(!appConfig.themes.some(t=>t.id === previewThemeId)){
+    previewThemeId = appConfig.themes[0].id;
+  }
+
+  applyTheme(previewThemeId);
+  applyLanguage(appConfig.activeLanguage || 'English');
+}
+
+// Annulla le modifiche di anteprima non salvate.
+function discardSettingsPreview(){
+  if(!appConfig) return;
+
+  // Ripristina i campi Plex
+  $('server').value = appConfig.server || '';
+  $('tokenInput').value = appConfig.token || '';
+  $('transcodeQuality').value = normalizeTranscodeQuality(appConfig.transcodeQuality);
+
+  // Ripristina le impostazioni di riproduzione e visualizzazione
+  restorePlexSettings();
+
+  // Ripristina la playlist
+  $('playlistUrl').value = appConfig.playlistUrl || '';
+
+  restoreDraft();
+
+  // Ripristina il tema salvato
+  applyTheme(appConfig.activeTheme || appConfig.themes[0].id);
+  applyLanguage(appConfig.activeLanguage || 'English');
+}
+
+// Applica le variabili CSS del tema selezionato.
+function applyTheme(themeId){
+  if(!appConfig) return;
+
+  const theme = appConfig.themes.find(t=>t.id === themeId);
+  if(!theme) return;
+
+  const root = document.documentElement;
+
+  root.style.setProperty(
+    '--theme-font',
+    `"${theme.font || 'Arial'}", Arial, Helvetica, sans-serif`
+  );
+
+  Object.entries(theme.colors || {}).forEach(([name,value])=>{
+    if(/^#[0-9a-fA-F]{6}$/.test(value)){
+      root.style.setProperty('--'+name, value);
+    }
+  });
+
+  root.style.colorScheme = theme.scheme || 'light';
+  previewThemeId = themeId;
+
+  // Evidenzia il pulsante del tema selezionato
+  document.querySelectorAll('.theme-btn').forEach(button=>{
+    const selected = button.dataset.theme === themeId;
+
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  updateSettingsDirty();
+}
+
+// Raccoglie i valori correnti dei controlli di configurazione.
+function readSettings(){
+  return {
+    server: $('server').value.trim(),
+    token: $('tokenInput').value.trim(),
+    transcodeQuality: normalizeTranscodeQuality($('transcodeQuality').value),
+    autoPlayNext: $('autoPlayNext').checked ? 1 : 0,
+    resumeCountdown: normalizePlexSetting('resumeCountdown',$('resumeCountdown').value),
+    nextEpisodeCountdown: normalizePlexSetting('nextEpisodeCountdown',$('nextEpisodeCountdown').value),
+    posterSize: normalizePlexSetting('posterSize',$('posterSize').value),
+    recentLimit: normalizePlexSetting('recentLimit',$('recentLimit').value),
+
+    playlistUrl: $('playlistUrl').value.trim(),
+
+    plexEnabled: $('plexEnabled').checked?1:0,
+    includedLibraries: [...draftLibraries].map(String).sort(),
+    channels: draftSlots.map(slot=>Object.fromEntries(Object.keys(emptySlot()).map(k=>[k,String(slot[k]||'').trim()]))),
+    activeLanguage: previewLanguage,
+    activeTheme: previewThemeId
+  };
+}
+// Serializza le impostazioni per confrontarne lo stato.
+function settingsSignature(value){return JSON.stringify(value);}
+// Rileva modifiche non salvate e aggiorna i controlli.
+function updateSettingsDirty(){
+  const dirty = !!settingsBaseline &&
+                !!appConfig &&
+                settingsSignature(readSettings()) !== settingsBaseline;
+
+  $('connect').hidden = !dirty;
+
+  $('unsavedMessage').textContent = dirty
+    ? t("ui.057")
+    : '';
+}
+// Invia la configurazione al servizio PHP di salvataggio.
+async function saveConfig(payload){
+  const response = await fetch('save-config.php',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json'
+    },
+    body:JSON.stringify(payload)
+  });
+
+  const result = await response.json().catch(()=>({}));
+
+  if(!response.ok || !result.success){
+    throw new Error(
+      result.error || t("ui.114")
+    );
+  }
+
+  return true;
+}
+
+// Normalizza l’indirizzo base del server Plex.
+function cleanBase(v){
+  return v.trim().replace(/\/+$/,'');
+}
+
+// Aggiorna la visibilità della ricerca Plex.
+function updatePlexSearchVisibility(){
+  const hasPlex = !!(appConfig?.plexEnabled && base && token && plexConnected && $('plexTabBtn').parentElement.classList.contains('active'));
+  if(!$('setup').classList.contains('open')) $('plexTabBtn').parentElement.hidden=!appConfig?.plexEnabled;
+
+  $('plexTabBtn').parentElement.classList.toggle('has-plex', hasPlex);
+
+  updateHeaderStatus();
+
+  // Barra di ricerca Plex
+  $('plexSearchRow').style.display = hasPlex ? '' : 'none';
+
+  // Sezioni principali Plex
+  $('continueSection').style.display = hasPlex ? '' : 'none';
+  $('recentSection').style.display = hasPlex ? '' : 'none';
+
+  if(!hasPlex){
+    $('browseSection').classList.add('hidden');
+    $('searchSection').classList.add('hidden');
+  }
+}
+
+// Costruisce un URL per le API Plex con i parametri necessari.
+function apiUrl(path, extra={}) {
+  const u = new URL(base + path);
+
+  u.searchParams.set('X-Plex-Token', token);
+  u.searchParams.set('X-Plex-Client-Identifier', clientId);
+
+  Object.entries(plexClientInfo).forEach(([k,v]) => {
+    u.searchParams.set(k, v);
+  });
+
+  Object.entries(extra).forEach(([k,v]) => {
+    u.searchParams.set(k, v);
+  });
+
+  return u.toString();
+}
+
+// Comunica la lingua del client nelle richieste di metadati, senza modificare la sessione video.
+function plexLanguageHeaders(){
+  return {Accept:'application/json','X-Plex-Language':languageLocale,'Accept-Language':languageLocale};
+}
+
+// Esegue una richiesta alle API Plex.
+async function api(path, extra={}) {
+  const r = await fetch(apiUrl(path, extra), {cache:'no-store', headers:plexLanguageHeaders()});
+  if (!r.ok) throw new Error(t("error.plex.http",{status:r.status}));
+  return r.json();
+}
+
+// Estrae i metadati dalla risposta Plex.
+function metadata(data){return data?.MediaContainer?.Metadata || []}
+
+// Costruisce l’indirizzo della locandina Plex.
+function thumbUrl(path){
+  if(!path) return '';
+  return apiUrl(path);
+}
+
+// Determina il titolo da visualizzare per un contenuto.
+function itemTitle(x){
+  if(x.type==='episode') return `${x.grandparentTitle || ''} · ${x.title || ''}`;
+  if(x.type==='season' && x.parentTitle) return `${x.parentTitle} · ${x.title || ''}`;
+  return x.title || t("ui.175");
+}
+
+// Crea la scheda grafica di un contenuto Plex.
+function makeCard(x, contextual=false, searchResult=false){
+  const el=document.createElement('div'); el.className='item';
+  rememberWatchState(x);
+  const poster=createPoster(x,contextual);
+  el.dataset.watchKey = String(x.ratingKey);
+  el.localizedItem = x;
+  el.append(poster);
+  renderWatchCard(el);
+
+  if(x.type === 'episode'){
+    const seriesTitle = document.createElement('div');
+    seriesTitle.className = 'item-title';
+    seriesTitle.textContent = x.grandparentTitle || t("ui.058");
+
+    const episodeTitle = document.createElement('div');
+    episodeTitle.className = 'item-sub';
+    episodeTitle.textContent = x.title || '';
+
+    const episodeNumber = document.createElement('div');
+    episodeNumber.className = 'item-sub';
+    episodeNumber.textContent = `S${x.parentIndex ?? ''} · E${x.index ?? ''}`;
+
+    el.append(seriesTitle, episodeTitle, episodeNumber);
+  } else {
+    const title = document.createElement('div');
+    title.className = 'item-title';
+    title.textContent = itemTitle(x);
+
+    const sub = document.createElement('div');
+    sub.className = 'item-sub';
+
+    if(x.type === 'season')
+      sub.textContent = x.leafCount ? t(Number(x.leafCount)===1?"count.episodes.one":"ui.165",{count:x.leafCount}) : t("ui.061");
+    else
+      sub.textContent = x.year || (searchResult ? '' : x.type==='movie'?t('content.movie'):x.type==='show'?t('content.show'):'') || '';
+
+    el.append(title);
+    if(sub.textContent) el.append(sub);
+  }
+
+  el.addEventListener('click',()=>openItem(x));
+  return el;
+}
+
+
+// Stato condiviso del menu contestuale delle locandine Plex e della scheda informativa.
+let contentMenuAnchor=null, contentInfoSequence=0, contentActionBusy=false;
+const contentIcons={info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',seen:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',unseen:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM7 12l4 4 6-7-1.5-1.3-4.6 5.4-2.5-2.5Z"/>',show:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="m7 2 5 5 5-5"/>',season:'<path d="M3 5h12M3 12h8M3 19h8m4-10 6 4-6 4Z"/>'};
+// Archivio in memoria: Plex resta la fonte autorevole dello stato di visione.
+const watchStates = new Map();
+const watchFields = ['viewCount', 'viewOffset', 'duration', 'leafCount', 'viewedLeafCount'];
+let watchScope = '';
+
+// Registra una fotografia dei dati di visione senza duplicare i metadati grafici.
+function rememberWatchState(item, replace=false){
+  if(!item?.ratingKey) return;
+  const key = String(item.ratingKey);
+  if(watchStates.has(key) && !replace) return;
+  const state = {type:item.type, ratingKey:key, parentRatingKey:item.parentRatingKey, grandparentRatingKey:item.grandparentRatingKey};
+  for(const field of watchFields) state[field] = Number(item[field] || 0);
+  watchStates.set(key, state);
+}
+
+// Calcola uno stato unico per film, episodi, stagioni e serie.
+function watchStatus(item){
+  const state = watchStates.get(String(item.ratingKey)) || item;
+  const offset = Number(state.viewOffset || 0);
+  const duration = Number(state.duration || 0);
+  if(state.type === 'show' || state.type === 'season'){
+    const total = Number(state.leafCount || 0);
+    const viewed = Number(state.viewedLeafCount || 0);
+    if(total > 0 && viewed >= total) return 'completed';
+    const started = [...watchStates.values()].some(child => child.type === 'episode' &&
+      [child.parentRatingKey, child.grandparentRatingKey].some(key => key != null && String(key) === String(state.ratingKey)) &&
+      watchStatus(child) !== 'unseen');
+    return viewed > 0 || offset > 0 || started ? 'started' : 'unseen';
+  }
+  if(offset > 5000 && (!duration || duration-offset > 30000)) return 'started';
+  return Number(state.viewCount || 0) > 0 ? 'completed' : 'unseen';
+}
+
+// Aggiorna triangolo e avanzamento di una scheda usando soltanto l'archivio condiviso.
+function renderWatchCard(card){
+  const state = watchStates.get(card.dataset.watchKey);
+  if(!state) return;
+  const status = watchStatus(state);
+  card.querySelector('.content-more')?.classList.toggle('is-watched', status === 'completed');
+  card.querySelector('.progress-info')?.remove();
+  card.querySelector('.progress-track')?.remove();
+  if(status !== 'started' || !state.duration || !['movie','episode'].includes(state.type)) return;
+  const percent = Math.max(1, Math.min(99, Math.round(state.viewOffset/state.duration*100)));
+  const info = document.createElement('div');
+  info.className = 'progress-info';
+  info.textContent = t("ui.162",{percent});
+  const track = document.createElement('div');
+  track.className = 'progress-track';
+  const fill = document.createElement('div');
+  fill.className = 'progress-fill';
+  fill.style.width = percent + '%';
+  track.append(fill);
+  card.querySelector('.poster-wrap').after(info, track);
+}
+
+// Ridisegna le schede montate; quelle nello storico si aggiornano al ritorno.
+function renderWatchViews(){
+  document.querySelectorAll('[data-watch-key]').forEach(renderWatchCard);
+}
+
+// Legge tutti gli episodi di una serie o stagione, anche oltre la prima pagina.
+async function readWatchLeaves(item){
+  const path = '/library/metadata/' + encodeURIComponent(item.ratingKey) + (item.type === 'show' ? '/allLeaves' : '/children');
+  const size = 200;
+  for(let start=0;;start+=size){
+    const data = await api(path, {'X-Plex-Container-Start':start,'X-Plex-Container-Size':size});
+    const entries = metadata(data);
+    entries.filter(x => x.type === 'episode').forEach(x => rememberWatchState(x,true));
+    if(entries.length < size || start+entries.length >= Number(data.MediaContainer?.totalSize || Infinity)) break;
+  }
+}
+
+// Rilegge il contenuto e i suoi genitori dopo una modifica confermata da Plex.
+async function synchronizeWatchState(item){
+  if(!item?.ratingKey) return;
+  const keys = [...new Set([item.ratingKey,item.parentRatingKey,item.grandparentRatingKey].filter(Boolean).map(String))];
+  await Promise.all(keys.map(async key => {
+    try{
+      const fresh = metadata(await api('/library/metadata/'+encodeURIComponent(key)))[0];
+      if(fresh) rememberWatchState(fresh,true);
+    }catch(e){ console.warn('Sincronizzazione visione Plex:',e); }
+  }));
+  if(['show','season'].includes(item.type)){
+    try{
+      await readWatchLeaves(item);
+      const descendants = [...watchStates.values()].filter(x => x.type === 'season' && String(x.parentRatingKey) === String(item.ratingKey));
+      await Promise.all(descendants.map(async x => {
+        const fresh = metadata(await api('/library/metadata/'+encodeURIComponent(x.ratingKey)))[0];
+        if(fresh) rememberWatchState(fresh,true);
+      }));
+    }catch(e){ console.warn('Sincronizzazione episodi Plex:',e); }
+  }
+  renderWatchViews();
+}
+
+let posterSequence=0;
+// Crea la locandina con caricamento lazy e, se richiesto, il menu contestuale; mostra il pulsante dopo il caricamento o il fallback e impedisce al click di avviare il contenuto.
+function createPoster(item,contextual){
+  const wrap=document.createElement('div');wrap.className='poster-wrap';
+  const img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt=t("ui.062");wrap.append(img);
+  const ready=()=>wrap.classList.add('poster-ready');
+  const fallback=()=>{img.removeAttribute('src');img.alt='';ready();};
+  img.addEventListener('load',ready,{once:true});img.addEventListener('error',fallback,{once:true});
+  if(contextual){
+    const b=document.createElement('button');b.type='button';b.className='content-more';b.classList.toggle('is-watched',watchStatus(item) === 'completed');b.setAttribute('aria-label','Opzioni '+itemTitle(item));b.setAttribute('aria-expanded','false');
+    const gradient='poster-gradient-'+(++posterSequence);
+    // Arco concavo da 100x100 px con gradiente radiale inverso:
+    // opacità del 100% nel vertice inferiore destro e dello 0%
+    // lungo l'intero arco. Tre lineette bianche a dimensione fissa.
+    b.innerHTML=`
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="${gradient}"
+            gradientUnits="userSpaceOnUse"
+            cx="0" cy="0" r="141.421356">
+            <stop offset="70.710678%" stop-color="var(--menu-fill)" stop-opacity="0"/>
+            <stop offset="100%" stop-color="var(--menu-fill)" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <path d="M100 0V100H0 A100 100 0 0 0 100 0Z"
+          fill="url(#${gradient})"/>
+        <path d="M87 81H94M82 87H94M77 93H94"
+          fill="none" stroke="#fff" stroke-width="2"
+          stroke-linecap="round"/>
+      </svg>`;
+    b.contentItem=item;
+    b.addEventListener('click',e=>{e.stopPropagation();if(contentMenuAnchor===b){closeContentMenu();return;}openContentMenu(b,item);});wrap.append(b);
+  }
+  const path=item.thumb||item.parentThumb||item.grandparentThumb;
+  if(path){img.src=thumbUrl(path);if(img.complete){if(img.naturalWidth)ready();else fallback();}}else fallback();
+  return wrap;
+}
+// Nasconde il menu, ripristina aria-expanded sul pulsante e libera il riferimento.
+function closeContentMenu(){ $('contentMenu').hidden=true;contentMenuAnchor?.setAttribute('aria-expanded','false');contentMenuAnchor=null; }
+// Costruisce le azioni in base allo stato di visione e alla navigazione corrente; posiziona il menu entro il viewport.
+async function openContentMenu(anchor,item){
+  closeContentMenu();const menu=$('contentMenu');menu.replaceChildren();contentMenuAnchor=anchor;anchor.setAttribute('aria-expanded','true');
+  const options=[['info',t('content.info'),()=>showContentInfo(item)]];
+  // Mostra solo le azioni utili per lo stato e il livello di navigazione corrente.
+  if(['show','season'].includes(item.type)){
+    try{ await readWatchLeaves(item); }
+    catch(e){ console.warn('Verifica episodi Plex:',e); }
+    if(contentMenuAnchor !== anchor) return;
+  }
+  const status = watchStatus(item);
+  const watched = status === 'completed';
+  const started = status === 'started';
+  if(!watched)options.push(['seen',t("ui.065"),()=>markContent(item,true)]);
+  if(watched||started)options.push(['unseen',t("ui.066"),()=>markContent(item,false)]);
+  const currentKey=$('browseSection').classList.contains('hidden')?null:browseCurrentKey;
+  const showKey=item.type==='season'?item.parentRatingKey:item.grandparentRatingKey;
+  if((item.type==='episode'||item.type==='season')&&(!showKey||String(showKey)!==currentKey))options.push(['show',t("ui.067"),()=>browseFromContent(item,false)]);
+  if(item.type==='episode'&&(!item.parentRatingKey||String(item.parentRatingKey)!==currentKey))options.push(['season',t("ui.068"),()=>browseFromContent(item,true)]);
+  for(const [icon,label,action] of options){const b=document.createElement('button');b.type='button';b.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+contentIcons[icon]+'</svg>';b.append(document.createTextNode(label));b.onclick=e=>{e.stopPropagation();closeContentMenu();action();};menu.append(b);}
+  menu.hidden=false;const r=anchor.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(innerWidth-menu.offsetWidth-8,r.right-menu.offsetWidth))+'px';menu.style.top=Math.max(8,Math.min(innerHeight-menu.offsetHeight-8,r.top-menu.offsetHeight-5))+'px';
+}
+// Aggiorna lo stato di visione su Plex, le locandine e le barre senza cambiare vista; non cancella la cronologia storica.
+async function markContent(item,seen){
+  if(contentActionBusy)return;
+  contentActionBusy=true;
+  try{const r=await fetch(apiUrl(seen?'/:/scrobble':'/:/unscrobble',{key:item.ratingKey,identifier:'com.plexapp.plugins.library'}));if(!r.ok)throw Error('HTTP '+r.status);account1Keys=null;await synchronizeWatchState(item);await loadRecent();}catch(e){alert(t("ui.181",{detail:e.message}));}finally{contentActionBusy=false;}
+}
+// Apre serie o stagione nella navigazione esistente senza avviare il player.
+async function browseFromContent(item,season){
+  try{const full=metadata(await api('/library/metadata/'+encodeURIComponent(item.ratingKey)))[0]||item;const key=season?full.parentRatingKey:(full.type==='season'?full.parentRatingKey:full.grandparentRatingKey);if(!key)throw Error(t("ui.115"));const parent=metadata(await api('/library/metadata/'+encodeURIComponent(key)))[0];if(!parent)throw Error(t("ui.116"));browseStack=[];$('search').value='';await openItem(parent);}catch(e){alert(t("ui.182",{detail:e.message}));}
+}
+// Chiude la scheda, invalida le richieste pendenti e rimuove lo sfondo.
+function closeContentInfo(){contentInfoSequence++;$('contentOverlay').hidden=true;const art=$('contentOverlay').querySelector('.content-art');art?.remove();}
+// Apre la scheda, carica i metadati su richiesta e ignora risposte obsolete dopo chiusura o cambio contenuto.
+async function showContentInfo(item){
+  const seq=++contentInfoSequence, body=$('contentInfoBody');$('contentOverlay').hidden=false;body.textContent=t("ui.069");$('closeContentInfo').focus();
+  try{const x=metadata(await api('/library/metadata/'+encodeURIComponent(item.ratingKey)))[0];if(seq!==contentInfoSequence)return;if(!x)throw Error(t("ui.117"));body.replaceChildren();
+    const add=(parent,tag,value,cls)=>{if(value===undefined||value===null||value==='')return null;const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value;parent.append(el);return el;};
+    const detail=document.createElement('div');detail.className='content-detail';body.append(detail);const left=document.createElement('div'),right=document.createElement('div');detail.append(left,right);
+    if(x.thumb||x.grandparentThumb){const img=document.createElement('img');img.src=thumbUrl(x.thumb||x.grandparentThumb);img.alt=t("ui.062");left.append(img);}
+    const dur=Number(x.duration||0),off=Number(x.viewOffset||0);if(dur>0&&off>0&&off<dur){const track=document.createElement('div');track.className='progress-track';const fill=document.createElement('div');fill.className='progress-fill';fill.style.width=Math.min(100,off/dur*100)+'%';track.append(fill);left.append(track);add(left,'div',t("ui.172",{minutes:Math.ceil((dur-off)/60000)}),'content-meta');}else if(Number(x.viewCount)>0)add(left,'div',t("ui.070"),'content-meta');
+    add(right,'h2',x.type==='episode'?x.grandparentTitle||item.grandparentTitle:x.title);if(x.type==='episode'){add(right,'h3',x.title);add(right,'div',[x.parentIndex!=null?t("ui.173",{number:x.parentIndex}):'',x.index!=null?t("ui.174",{number:x.index}):''].filter(Boolean).join(' · '),'content-meta');}
+    add(right,'div',[x.contentRating,x.originallyAvailableAt||x.year,dur?Math.round(dur/60000)+' min':''].filter(Boolean).join(' · '),'content-meta');
+    const ratingLabel=(source,fallback)=>/imdb/i.test(source||'')?'IMDb':/rottentomatoes/i.test(source||'')?'Rotten Tomatoes':/themoviedb/i.test(source||'')?'TMDB':fallback;
+    const ratings=[];for(const [v,source,label] of [[x.rating,x.ratingImage,t("ui.071")],[x.audienceRating,x.audienceRatingImage,t("ui.072")]])if(v!=null&&v!=='')ratings.push(ratingLabel(source,label)+' '+(/rottentomatoes/i.test(source||'')?Math.round(Number(v)*10)+'%':v+'/10'));add(right,'div',ratings.join(' · '),'content-meta');
+    add(right,'div',(x.Genre||[]).map(g=>g.tag).filter(Boolean).join(' · '),'content-meta');add(right,'p',x.summary,'content-summary');
+    const tech=document.createElement('div');tech.className='content-tech';const media=x.Media?.[0],streams=media?.Part?.[0]?.Stream||[];const audio=streams.filter(t=>Number(t.streamType)===2),subs=streams.filter(t=>Number(t.streamType)===3);const label=plexTrackLabel;
+    for(const [k,v] of [['Video',[media?.videoResolution?media.videoResolution+'p':'',media?.videoCodec?.toUpperCase()].filter(Boolean).join(' · ').replace('4kp','4K')],['Audio',audio.map(label).filter(Boolean).join(' · ')],[t("ui.073"),subs.length?subs.map(label).filter(Boolean).join(' · '):media?.Part?.[0]?t("ui.074"):''],[t("ui.075"),(x.Director||[]).map(d=>d.tag).filter(Boolean).join(', ')]]){if(!v)continue;const cell=document.createElement('div');add(cell,'small',k);add(cell,'div',v);tech.append(cell);}if(tech.children.length)body.append(tech);
+    if(x.art||x.grandparentArt){const art=document.createElement('img');art.className='content-art';art.alt='';art.src=thumbUrl(x.art||x.grandparentArt);$('contentOverlay').querySelector('.content-dialog').prepend(art);}
+  }catch(e){if(seq===contentInfoSequence)body.textContent=t("ui.183",{detail:e.message});}
+}
+$('closeContentInfo').addEventListener('click',closeContentInfo);
+$('contentOverlay').addEventListener('click',e=>{if(e.target===$('contentOverlay'))closeContentInfo();});
+document.addEventListener('click',e=>{if(!$('contentMenu').contains(e.target)&&!contentMenuAnchor?.contains(e.target))closeContentMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeContentMenu();closeContentInfo();}});
+window.addEventListener('resize',closeContentMenu);window.addEventListener('scroll',closeContentMenu,true);
+
+// Aggiorna il testo di stato dell’applicazione.
+function setStatus(s){
+  $('status').textContent = s;
+  $('status').style.display = '';
+}
+
+// Converte i millisecondi in un orario leggibile.
+function formatTimeMs(ms){
+  const totalSec = Math.max(0, Math.floor((ms || 0) / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  if(h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  return `${m}:${String(s).padStart(2,'0')}`;
+}
+
+// Nasconde i controlli di ripresa e annulla il timer.
+function hideResumePrompt(){
+  if(resumePromptTimer){
+    clearInterval(resumePromptTimer);
+    resumePromptTimer = null;
+  }
+
+  pendingResumeSeconds = 0;
+  $('playerBar').classList.remove('resume-open');
+  $('resumeText').textContent = '';
+}
+
+// Mostra le opzioni di ripresa e gestisce il conto alla rovescia.
+function showResumePrompt(formattedTime, seconds, autoResume=false){
+  hideResumePrompt();
+  pendingResumeSeconds = seconds;
+
+  let countdown = normalizePlexSetting(
+    'resumeCountdown',
+    appConfig?.resumeCountdown
+  );
+
+  let preparation = null;
+
+  $('resumeText').textContent = autoResume && countdown > 0
+    ? t("ui.164",{seconds:countdown})
+    : '';
+
+  $('resumeBtn').textContent = t("ui.163",{time:formattedTime});
+  $('resumeBtn').dataset.resumeTime = formattedTime;
+  $('playerBar').classList.add('resume-open');
+
+  if(autoResume){
+    const item = pendingResumeItem;
+    const offset = pendingResumeSeconds;
+
+    // Prepara subito la sessione Plex e invia PAUSED
+    resumePreparation = preparePlexResume(item, offset);
+    preparation = resumePreparation;
+
+    // Se il countdown è disattivato, attende la scelta manuale
+    if(countdown === 0) return;
+
+    resumePromptTimer = setInterval(async ()=>{
+      if(!$('playerBar').classList.contains('resume-open')){
+        hideResumePrompt();
+        return;
+      }
+
+      countdown--;
+
+      if(countdown > 0){
+        $('resumeText').textContent = t("ui.164",{seconds:countdown});
+        return;
+      }
+
+      if(resumeStartInProgress) return;
+
+      resumeStartInProgress = true;
+
+      clearInterval(resumePromptTimer);
+      resumePromptTimer = null;
+
+      try{
+        const session = await preparation;
+
+        if(!$('playerBar').classList.contains('resume-open')){
+          if(session && transcodeSessionId === session){
+            await stopPlexTranscode();
+          }
+          return;
+        }
+
+        if(!session) return;
+
+        hideResumePrompt();
+
+        await startPlexTranscode(item, offset, 0, session);
+
+      }catch(e){
+        hideResumePrompt();
+        setStatus(t("ui.184",{detail:e.message}));
+      }finally{
+        resumePreparation = null;
+        resumeStartInProgress = false;
+      }
+    }, 1000);
+  }
+}
+
+// Verifica se il contenuto appartiene a una libreria non inclusa.
+function isExcludedLibraryItem(item){
+ const id=String(item.librarySectionID ?? item.librarySectionId ?? item.key?.match(/\/library\/sections\/(\d+)/)?.[1] ?? '');
+ return !includedIds().includes(id);
+}
+// Recupera l’identificativo della libreria se manca nei metadati.
+async function resolveLibrary(item){
+ if(item.librarySectionID!=null||item.librarySectionId!=null)return item;
+ try{const detail=metadata(await api('/library/metadata/'+encodeURIComponent(item.ratingKey)))[0];return {...item,librarySectionID:detail?.librarySectionID??detail?.librarySectionId};}catch(e){return item;}
+}
+// Recupera e conserva la cronologia dei film ed episodi dell’account selezionato, limitata alle librerie incluse; forceRefresh forza una nuova richiesta.
+async function getAccount1History(forceRefresh=false){
+  if(account1Keys && !forceRefresh) return account1Keys;
+  const data = await api('/status/sessions/history/all', {
+      sort:'viewedAt:desc','X-Plex-Container-Start':0,'X-Plex-Container-Size':200
+    }).catch(()=>({}));
+  const historyItems = (await Promise.all(metadata(data).map(resolveLibrary))).filter(
+    x => (x.type==='movie' || x.type==='episode') &&
+      TARGET_ACCOUNT_ID !== null && String(x.accountID) === TARGET_ACCOUNT_ID &&
+      !isExcludedLibraryItem(x)
+  );
+  account1Keys = { historyItems };
+  return account1Keys;
+}
+
+// Mostra le stagioni nello scaffale orizzontale e gli episodi nella griglia; conserva nodi, layout e scorrimento orizzontale del livello precedente.
+function showBrowseView(title, items, pushCurrent=true, ratingKey=null, horizontal=false){
+  if(pushCurrent && !$('browseSection').classList.contains('hidden')){
+    browseStack.push({
+      title: $('browseTitle').textContent,
+      ratingKey: browseCurrentKey,
+      nodes: Array.from($('browseGrid').children),
+      horizontal: $('browseGrid').classList.contains('shelf'),
+      scrollLeft: $('browseGrid').scrollLeft
+    });
+  }
+  $('recentSection').classList.add('hidden');
+  $('continueSection').classList.add('hidden');
+  $('searchSection').classList.add('hidden');
+  $('browseSection').classList.remove('hidden');
+  browseCurrentKey = ratingKey==null?null:String(ratingKey);
+  $('browseTitle').textContent = title;
+  $('browseGrid').className = horizontal ? 'shelf' : 'results';
+  $('browseGrid').replaceChildren(...items.map(item => makeCard(item, true)));
+  $('browseGrid').scrollLeft = 0;
+}
+
+// Ripristina nodi aggiornati, layout e scorrimento del livello precedente; in assenza di storico torna alla ricerca o alle barre principali.
+function goBackBrowse(){
+  if(browseStack.length > 0){
+    const prev = browseStack.pop();
+    browseCurrentKey = prev.ratingKey;
+    $('browseTitle').textContent = prev.title;
+    $('browseGrid').className = prev.horizontal ? 'shelf' : 'results';
+    $('browseGrid').replaceChildren(...prev.nodes);
+    renderWatchViews();
+    $('browseGrid').scrollLeft = prev.scrollLeft;
+    return;
+  }
+  $('browseSection').classList.add('hidden');
+  if($('search').value.trim()){
+    $('searchSection').classList.remove('hidden');
+  } else {
+    syncPlexHomeVisibility();
+  }
+}
+
+// Inizializza la connessione Plex e carica i contenuti.
+async function connect(){
+  if(!appConfig?.plexEnabled)return;
+  base=cleanBase(appConfig.server);
+  token=appConfig.token;
+  const scope = base + '|' + token;
+  if(watchScope !== scope){
+    watchStates.clear();
+    watchScope = scope;
+  }
+  plexConnected = false;
+  headerPlexConnecting = !!(base && token);
+  updatePlexSearchVisibility();  
+  if(!base){setStatus(t("ui.118"));return;}
+  if(!token){setStatus(t("ui.119"));return;}
+  $('connect').disabled=true;
+  try{
+    const identity=await api('/');
+    TARGET_ACCOUNT_ID=null;
+    try{const accounts=await api('/accounts');const list=accounts.MediaContainer?.Account||[];const owner=list.find(a=>a.name===identity.MediaContainer?.myPlexUsername);if(owner)TARGET_ACCOUNT_ID=String(owner.id);}catch(e){}
+    const libs = await api('/library/sections');
+    headerLibraryKeys=(libs.MediaContainer.Directory || []).map(l=>String(l.key));
+    headerPlexConnecting=false;
+    plexConnected = true;
+    updatePlexSearchVisibility();	
+    console.table(
+      (libs.MediaContainer.Directory || []).map(l => ({
+        id: l.key,
+        nome: l.title,
+        tipo: l.type
+      }))
+    );
+    account1Keys = null;
+    browseStack = [];
+    $('browseSection').classList.add('hidden');
+    syncPlexHomeVisibility();
+    await loadRecent();
+  }catch(e){
+    setStatus(t('error.connect',{detail:e.message}));
+  }finally{headerPlexConnecting=false;$('connect').disabled=false;updateHeaderStatus();}
+}
+
+// Mostra le barre principali solo nella vista Plex iniziale, se contengono elementi.
+// Controlla la vista corrente a ogni aggiornamento, anche dopo richieste asincrone.
+function syncPlexHomeVisibility(){
+  const home = !!(appConfig?.plexEnabled && plexConnected &&
+    $('plexTabBtn').parentElement.classList.contains('active') &&
+    $('browseSection').classList.contains('hidden') &&
+    $('searchSection').classList.contains('hidden'));
+  $('continueSection').classList.toggle('hidden', !home || !$('continueWatching').children.length);
+  $('recentSection').classList.toggle('hidden', !home || !$('recent').children.length);
+}
+
+// Carica e filtra cronologia e contenuti da continuare, rispettando la vista corrente.
+async function loadRecent(){
+  if(!appConfig?.plexEnabled||!plexConnected)return;
+  setStatus(t("ui.120"));
+
+  const recentLimit = normalizePlexSetting(
+    'recentLimit',
+    appConfig?.recentLimit
+  );
+
+  // Recupera lo storico dell’account Plex selezionato
+  const acc1 = await getAccount1History(true);
+  const historyItems = acc1.historyItems || [];
+
+  // Recupera separatamente i contenuti di Continua a guardare
+  $('continueWatching').replaceChildren();
+
+  try{
+    const onDeckData = await api('/library/onDeck');
+    const onDeckItems = await Promise.all(metadata(onDeckData).map(resolveLibrary));
+
+    const continueItems = await Promise.all(
+      onDeckItems
+        .filter(item =>
+          ['movie', 'episode'].includes(item.type) &&
+          item.ratingKey &&
+          !isExcludedLibraryItem(item)
+        )
+        .map(async item => {
+          try{
+            const detail = await api(
+              `/library/metadata/${item.ratingKey}`
+            );
+
+            const current = metadata(detail)[0] || {};
+
+            return {
+              ...item,
+              ...current,
+              librarySectionID:
+                item.librarySectionID ?? current.librarySectionID
+            };
+          }catch(e){
+            return item;
+          }
+        })
+    );
+
+    const uniqueContinue = [
+      ...new Map(
+        continueItems
+          .filter(item => {
+            const offset = Number(item.viewOffset || 0);
+            const duration = Number(item.duration || 0);
+
+            return (
+              offset > 5000 &&
+              (!duration || offset < duration - 30000) &&
+              !isExcludedLibraryItem(item)
+            );
+          })
+          .map(item => [String(item.ratingKey), item])
+      ).values()
+    ];
+
+    uniqueContinue
+      .sort((a, b) =>
+        Number(b.lastViewedAt || b.viewedAt || 0) -
+        Number(a.lastViewedAt || a.viewedAt || 0)
+      )
+      .slice(0, 50)
+      .forEach(item => {
+        const cardItem = item.type === 'episode'
+          ? {
+              ...item,
+              thumb: item.grandparentThumb || item.thumb
+            }
+          : item;
+
+        $('continueWatching').appendChild(makeCard(cardItem,true));
+      });
+
+    $('continueCount').textContent =
+      formatSectionCount("unfinished",Math.min(uniqueContinue.length, 50));
+
+    syncPlexHomeVisibility();
+
+  }catch(e){
+    console.warn('Errore caricamento Continua a guardare:', e);
+    $('continueWatching').replaceChildren();
+    syncPlexHomeVisibility();
+  }
+
+  // Recupera i contenuti recenti delle 4 librerie
+  const recentItems = [];
+
+  for(const sectionId of includedIds()){
+    try{
+      const result = await api(
+        `/library/sections/${sectionId}/recentlyViewed`
+      );
+
+      const sectionItems = metadata(result) || [];
+
+      sectionItems.forEach(item => {
+        recentItems.push({
+          ...item,
+          librarySectionID: sectionId,
+          _source: 'RecentlyViewed'
+        });
+      });
+    }catch(e){
+      console.warn(`Errore RecentlyViewed libreria ${sectionId}:`, e);
+    }
+  }
+
+  // Unisce le due fonti, escludendo sempre la libreria 7
+  const merged = new Map();
+
+  // Prima inserisce RecentlyViewed
+  recentItems.forEach(item => {
+    const ratingKey = String(item.ratingKey || '');
+    const libraryId = String(
+      item.librarySectionID ?? item.librarySectionId ?? ''
+    );
+
+    if(!ratingKey || !includedIds().includes(libraryId)) return;
+
+    merged.set(ratingKey, item);
+  });
+
+  // Poi integra lo storico, che ha priorità sui dati duplicati
+  historyItems.forEach(item => {
+    const ratingKey = String(item.ratingKey || '');
+    const libraryId = String(
+      item.librarySectionID ?? item.librarySectionId ?? ''
+    );
+
+    if(!ratingKey || !includedIds().includes(libraryId)) return;
+
+    const previous = merged.get(ratingKey);
+
+    merged.set(ratingKey, {
+      ...(previous || {}),
+      ...item,
+      ratingKey,
+      _source: previous ? 'Entrambe' : 'History',
+      lastViewedAt:
+        item.lastViewedAt ||
+        item.viewedAt ||
+        previous?.lastViewedAt ||
+        previous?.viewedAt
+    });
+  });
+
+  // Ordina per data dell'ultima visualizzazione
+
+  const items = [...merged.values()]
+    .filter(item =>
+      !isExcludedLibraryItem(item)
+    )
+    .sort((a, b) => {
+      // Prima gli episodi presenti in Continua a guardare
+      if(a._isOnDeck && !b._isOnDeck) return -1;
+      if(!a._isOnDeck && b._isOnDeck) return 1;
+
+      // All'interno di ciascun gruppo, dal più recente
+      const dateA = Number(a.lastViewedAt || a.viewedAt || 0);
+      const dateB = Number(b.lastViewedAt || b.viewedAt || 0);
+      return dateB - dateA;
+    })
+    .slice(0, Math.max(50, recentLimit));
+
+  $('recent').replaceChildren();
+
+  if(!items.length){
+    setStatus(t("ui.121"));
+    return;
+  }
+
+  // Recupera i metadati aggiornati e l'avanzamento reale
+  const enriched = new Array(items.length);
+  let nextIndex = 0;
+
+  const workers = Array.from({length:6}, async () => {
+    while(true){
+      const index = nextIndex++;
+      if(index >= items.length) return;
+
+      const item = items[index];
+
+      try{
+        const detail = await api(
+          `/library/metadata/${item.ratingKey}`
+        );
+
+        const current = metadata(detail)[0] || {};
+
+        enriched[index] = {
+          ...item,
+          ...current,
+          // Mantiene la data di onDeck se non presente nei metadati
+          lastViewedAt: item.lastViewedAt || current.lastViewedAt,
+          // Mantiene la provenienza e la libreria originarie
+          _source: item._source,
+          librarySectionID: item.librarySectionID
+        };
+
+      }catch(e){
+        enriched[index] = item;
+      }
+    }
+  });
+
+  await Promise.all(workers);
+
+  // Visualizza i risultati
+  const completedItems = enriched.filter(item => {
+    if(isExcludedLibraryItem(item)) return false;
+    // Un contenuto segnato come non visto non appartiene ai completati.
+    if(Number(item.viewCount || 0) === 0) return false;
+
+    const offset = Number(item.viewOffset || 0);
+    const duration = Number(item.duration || 0);
+    const remaining = duration - offset;
+
+    // Esclude i contenuti ancora in riproduzione
+    return !(
+      offset > 5000 &&
+      duration > 0 &&
+      remaining > 30000
+    );
+  }).slice(0, recentLimit);
+
+  completedItems.forEach(item => {
+    const cardItem = item.type === 'episode'
+      ? {
+          ...item,
+          thumb: item.grandparentThumb || item.thumb
+        }
+      : item;
+
+    $('recent').appendChild(makeCard(cardItem,true));
+  });
+
+  $('recentCount').textContent =
+    formatSectionCount("completed",completedItems.length);
+
+  syncPlexHomeVisibility();
+
+  setStatus(t("count.recent."+(completedItems.length===1?"one":"other"),{count:completedItems.length}));
+}
+
+// Ordina i risultati per titolo effettivo, con numeri in ordine naturale.
+const searchCollator = new Intl.Collator('en', {
+  numeric: true,
+  sensitivity: 'base'
+});
+
+// Crea soltanto le sezioni non vuote, riutilizzando le schede Plex condivise.
+function renderSearchGroups(items){
+  const results = $('results');
+  results.replaceChildren();
+  for(const [type, label] of [['movie', t('ui.059')], ['show', t("ui.058")], ['episode', t("ui.060")]]){
+    const group = items.filter(item => item.type === type).sort((a,b) =>
+      searchCollator.compare(a.title || '', b.title || '') ||
+      searchCollator.compare(a.grandparentTitle || '', b.grandparentTitle || '') ||
+      Number(a.parentIndex || 0) - Number(b.parentIndex || 0) ||
+      Number(a.index || 0) - Number(b.index || 0)
+    );
+    if(!group.length) continue;
+    const section = document.createElement('section');
+    section.className = 'search-group';
+    const heading = document.createElement('h3');
+    heading.dataset.i18n = {movie:'ui.059',show:'ui.058',episode:'ui.060'}[type];
+    heading.textContent = label;
+    const grid = document.createElement('div');
+    grid.className = 'results';
+    for(const item of group){
+      const cardItem = type === 'episode'
+        ? {...item, thumb: item.grandparentThumb || item.thumb}
+        : item;
+      grid.append(makeCard(cardItem, true, true));
+    }
+    section.append(heading, grid);
+    results.append(section);
+  }
+  if(!results.children.length) results.textContent = t("ui.076");
+}
+
+// Cerca contenuti Plex, azzera la navigazione e mostra i risultati oppure la vista iniziale a ricerca vuota.
+async function search(q){
+  const sequence = ++searchSequence;
+  if(!appConfig?.plexEnabled||!plexConnected||!$('plexTabBtn').parentElement.classList.contains('active'))return;
+  browseStack = [];
+  $('browseSection').classList.add('hidden');
+
+  if(!q.trim()){
+    $('searchSection').classList.add('hidden');
+    syncPlexHomeVisibility();
+    return;
+  }
+
+  $('continueSection').classList.add('hidden');
+  $('recentSection').classList.add('hidden');
+  $('searchSection').classList.remove('hidden');
+  $('results').textContent = t("ui.077");
+
+  try{
+    // Rimuove le parentesi dalla richiesta a Plex
+    const cleanQuery = q
+      .replace(/[()]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if(!cleanQuery){
+      $('results').textContent = t("ui.076");
+      return;
+    }
+
+    const data = await api('/hubs/search',{
+      query:cleanQuery,
+      limit:200
+    });
+
+    // Raccoglie i risultati da tutti gli Hub Plex
+    let items = [];
+
+    (data?.MediaContainer?.Hub || []).forEach(hub => {
+      const hubItems = [
+        ...(hub.Metadata || []),
+        ...(hub.Directory || [])
+      ];
+
+      hubItems.forEach(item => {
+        const ratingKey = item.ratingKey ||
+          item.key?.match(/\/library\/metadata\/(\d+)/)?.[1];
+
+        if(!ratingKey) return;
+
+        items.push({
+          ...item,
+          ratingKey,
+          type: item.type || hub.type
+        });
+      });
+    });
+
+    // Elimina i duplicati
+    const uniqueItems = [
+      ...new Map(
+        items.map(x => [String(x.ratingKey), x])
+      ).values()
+    ];
+
+    // Normalizza il testo per confrontare i risultati della ricerca.
+    const normalizeText = value =>
+      String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+
+    // Divide il testo digitato in singole parole
+    const searchTerms = normalizeText(cleanQuery)
+      .split(/\s+/)
+      .filter(Boolean);
+
+    // Filtra i risultati esclusivamente per titolo e anno
+    const filteredItems = (await Promise.all(uniqueItems.map(resolveLibrary)))
+      .filter(x => ['movie','show','episode'].includes(x.type))
+      .filter(x => {
+        const searchableText = normalizeText([
+          x.title,
+          x.type === 'episode' ? null : x.year
+        ].filter(Boolean).join(' '));
+
+        return searchTerms.every(term =>
+          searchableText.includes(term)
+        );
+      })
+      .filter(x => !isExcludedLibraryItem(x));
+
+    if(sequence !== searchSequence) return;
+    renderSearchGroups(filteredItems);
+
+  }catch(e){
+    if(sequence !== searchSequence) return;
+    $('results').textContent = t("ui.185",{detail:e.message});
+    console.error('Errore ricerca Plex:', e);
+  }
+}
+
+// Selezione delle tracce Plex: i flussi HLS sono rigenerati dal server.
+let plexTrackBusy = false;
+let playbackQualityOverride = null;
+// Restituisce la qualità temporanea o quella predefinita.
+function playbackQuality(){return normalizeTranscodeQuality(playbackQualityOverride || appConfig?.transcodeQuality);}
+// Restituisce l’etichetta leggibile della qualità video.
+function playbackQualityLabel(q){return Array.from($('transcodeQuality').options).find(o=>o.value===q)?.textContent.replace(' (Default)','') || q;}
+let plexTrackPage = 'main';
+let plexTrackNoticeTimer;
+// Estrae la prima parte multimediale del contenuto.
+function plexTrackPart(item){return item?.Media?.[0]?.Part?.[0];}
+// Filtra le tracce multimediali per tipo.
+function plexTracks(item,type){return (plexTrackPart(item)?.Stream || []).filter(s=>Number(s.streamType)===type);}
+// Verifica se Plex indica una traccia come selezionata.
+function plexTrackSelected(stream){return stream.selected===true || stream.selected===1 || stream.selected==='1';}
+// Usa solo descrizioni generate da Plex, ignorando i nomi personalizzati delle piste.
+function plexTrackLabel(stream){
+  let label = stream.displayTitle || stream.language || stream.languageCode || t('track.unknown',{id:stream.id ?? ''});
+  const codec = String(stream.codec || '').toUpperCase();
+  if(Number(stream.streamType)===3 && codec && !label.toUpperCase().includes(codec)) label += ` (${codec})`;
+  if(Number(stream.streamType)===3 && (stream.forced===true || Number(stream.forced)===1) && !label.toLowerCase().includes(t('track.forced').toLowerCase())) label += ' · '+t('track.forced');
+  return label;
+}
+// Chiude il menu delle impostazioni di riproduzione.
+function closePlexTracksMenu(){
+  $('plexTracksMenu').hidden=true;
+  $('plexTracksBtn').setAttribute('aria-expanded','false');
+}
+// Aggiorna i controlli delle tracce per il contenuto corrente.
+function updatePlexTracks(item){
+  closePlexTracksMenu();
+  $('plexTracksBtn').hidden=!item;
+}
+// Mostra un messaggio di stato relativo alle tracce.
+function plexTrackNotice(message,temporary=false){
+  clearTimeout(plexTrackNoticeTimer);
+  $('plexTracksStatus').textContent=message;
+  $('plexTracksStatus').hidden=!message;
+  if(temporary) plexTrackNoticeTimer=setTimeout(()=>plexTrackNotice(''),5000);
+}
+// Costruisce il menu di qualità, audio e sottotitoli.
+function renderPlexTracksMenu(page='main'){
+  const item=currentPlaybackItem;
+  if(!item || plexTrackBusy) return;
+  const audio=plexTracks(item,2), subs=plexTracks(item,3);
+  const menu=$('plexTracksMenu');
+  menu.replaceChildren();
+  plexTrackPage=page;
+  const heading=document.createElement('h3');heading.textContent=({main:t("ui.078"),quality:t("ui.079"),audio:t("ui.080"),sub:t("ui.081")})[page];menu.appendChild(heading);
+  // Aggiunge una voce al menu di riproduzione con la relativa azione.
+  function add(label,action,selected=null,value=null,back=false){
+    const b=document.createElement('button');b.type='button';
+    if(selected!==null || back){
+      const marker=document.createElement('span');marker.className='track-marker';marker.setAttribute('aria-hidden','true');
+      if(back){
+        marker.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 3L4 12l14 9V3z"/></svg>';
+      }else{
+        marker.textContent=selected?'◉':'';
+      }
+      b.appendChild(marker);
+    }
+    const title=document.createElement('span');title.className='track-label';title.textContent=label;b.appendChild(title);
+    if(value!==null){
+      const current=document.createElement('span');current.className='track-value';current.textContent=value;b.appendChild(current);
+      const arrow=document.createElement('span');arrow.className='track-arrow';arrow.textContent=action?'▾':'';arrow.setAttribute('aria-hidden','true');b.appendChild(arrow);
+    }
+    if(selected!==null)b.setAttribute('aria-pressed',String(selected));
+    b.disabled=!action;
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      action?.();
+    });
+    menu.appendChild(b);
+  }
+  if(page==='main'){
+    add(t("ui.082"),()=>renderPlexTracksMenu('quality'),null,playbackQualityLabel(playbackQuality()));
+    const selectedAudio=audio.find(plexTrackSelected) || audio[0];
+    add(t("ui.083"),audio.length>1?()=>renderPlexTracksMenu('audio'):null,null,selectedAudio?plexTrackLabel(selectedAudio):t("ui.085"));
+    add(t("ui.084"),subs.length?()=>renderPlexTracksMenu('sub'):null,null,!subs.length?t("ui.074"):subs.find(plexTrackSelected)?plexTrackLabel(subs.find(plexTrackSelected)):t("ui.086"));
+  }else if(page==='quality'){
+    add(t("ui.046"),()=>renderPlexTracksMenu(),null,null,true);
+    Object.keys(TRANSCODE_PROFILES).forEach(q=>add(playbackQualityLabel(q),()=>changePlaybackQuality(q),q===playbackQuality()));
+  }else{
+    add(t("ui.046"),()=>renderPlexTracksMenu(),null,null,true);
+    const tracks=page==='audio'?audio:subs;
+    if(page==='sub')add(t("ui.086"),()=>changePlexTrack(3,0),!subs.some(plexTrackSelected));
+    tracks.forEach(t=>add(plexTrackLabel(t),()=>changePlexTrack(page==='audio'?2:3,t.id),plexTrackSelected(t)));
+  }
+  menu.hidden=false;$('plexTracksBtn').setAttribute('aria-expanded','true');
+}
+// Comunica a Plex la scelta della traccia e aggiorna la riproduzione.
+async function changePlexTrack(type,id){
+  const item=currentPlaybackItem, video=$('video'), part=plexTrackPart(item);
+  if(plexTrackBusy || !part?.id || !transcodeSessionId || video.readyState<1 || video.ended || autoNextInProgress || $('playerBar').classList.contains('resume-open')) return;
+  const selected=plexTracks(item,type).find(plexTrackSelected);
+  closePlexTracksMenu();
+  if(String(selected?.id || 0)===String(id))return;
+  const generation=window.plexStartGeneration;
+  const session=transcodeSessionId;
+  // Verifica che la sessione di riproduzione sia ancora quella corrente.
+  const valid=()=>currentPlaybackItem===item && window.plexStartGeneration===generation && transcodeSessionId===session;
+  plexTrackBusy=true;
+  $('plexTracksBtn').disabled=true;
+  plexTrackNotice(t("ui.087"));
+  try{
+    const response=await fetch(apiUrl('/library/parts/'+encodeURIComponent(part.id),{[type===2?'audioStreamID':'subtitleStreamID']:id}),{method:'PUT'});
+    if(!response.ok)throw new Error('Plex: HTTP '+response.status);
+    if(!valid())return;
+    const detail=await api('/library/metadata/'+item.ratingKey);
+    if(!valid())return;
+    const full=metadata(detail)[0];
+    if(!full)throw new Error(t("ui.117"));
+    const offset=Math.max(0,video.currentTime || 0), paused=video.paused;
+    video.onended=null;
+    video.onpause=null;
+    video.pause();
+    pendingResumeItem=full;
+    await startPlexTranscode(full,offset,0,null,paused);
+  }catch(e){if(currentPlaybackItem?.ratingKey===item.ratingKey)plexTrackNotice(t('error.track',{detail:e.message}),true);}
+  finally{
+    plexTrackBusy=false;$('plexTracksBtn').disabled=false;
+    if($('plexTracksStatus').textContent===t("ui.087"))plexTrackNotice('');
+  }
+}
+// Cambia la qualità temporanea e riavvia il flusso alla posizione corrente.
+async function changePlaybackQuality(q){
+  const item=currentPlaybackItem, video=$('video');
+  if(plexTrackBusy || !item || !transcodeSessionId || video.readyState<1 || video.ended || autoNextInProgress || $('playerBar').classList.contains('resume-open')) return;
+  closePlexTracksMenu();
+  if(q===playbackQuality())return;
+  const previous=playbackQualityOverride;
+  const offset=Math.max(0,video.currentTime || 0), paused=video.paused;
+  plexTrackBusy=true;$('plexTracksBtn').disabled=true;
+  plexTrackNotice(t("ui.088"));
+  try{
+    playbackQualityOverride=q;
+    video.onended=null;video.onpause=null;video.pause();
+    await startPlexTranscode(item,offset,0,null,paused);
+  }catch(e){
+    if(currentPlaybackItem===item){playbackQualityOverride=previous;plexTrackNotice(t("ui.186",{detail:e.message}),true);}
+  }finally{
+    plexTrackBusy=false;$('plexTracksBtn').disabled=false;
+    if($('plexTracksStatus').textContent===t("ui.088"))plexTrackNotice('');
+    updateHeaderStatus();
+  }
+}
+$('plexTracksBtn').addEventListener('click',()=>{
+  if(!$('plexTracksMenu').hidden){closePlexTracksMenu();return;}
+  renderPlexTracksMenu();
+});
+document.addEventListener('click',e=>{if(!$('plexTracksMenu').contains(e.target) && !$('plexTracksBtn').contains(e.target))closePlexTracksMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlexTracksMenu();});
+
+// Apre le stagioni di una serie nello scaffale, gli episodi nella griglia oppure prepara la riproduzione di film ed episodi.
+async function openItem(x){
+  try{
+    if(x.type==='show' || x.type==='season'){
+      const data=await api(`/library/metadata/${x.ratingKey}/children`,{'X-Plex-Container-Start':0,'X-Plex-Container-Size':200});
+      const children=metadata(data);
+      children.forEach(item => rememberWatchState(item,true));
+      if(!children.length){setStatus(t("ui.122"));return;}
+      showBrowseView(itemTitle(x), children, true, x.ratingKey, x.type==='show');
+      $('browseSection').scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+
+    // Chiude correttamente l'eventuale contenuto precedente
+    if(currentPlaybackItem || transcodeSessionId){
+      await closePlexPlayer(true, false);
+    }
+
+    const detail=await api(`/library/metadata/${x.ratingKey}`);
+	const full=metadata(detail)[0] || x;
+    const part=full.Media?.[0]?.Part?.[0];
+    if(!part?.key){setStatus(t("ui.123"));return;}
+    const viewOffsetMs = Number(full.viewOffset || 0);
+    const durationMs = Number(full.duration || 0);
+    const isPartiallyWatched = viewOffsetMs > 5000 && (!durationMs || viewOffsetMs < durationMs - 30000);
+
+    if($('streamPlayer').style.display==='block')stopStream();
+    document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b.dataset.view==='plex'));
+    updatePlexSearchVisibility();
+    playbackQualityOverride = null;
+    updatePlexTracks(null);
+    pendingResumeItem = full;
+    currentPlaybackItem = full;
+
+    episodeBarTitle(full);
+    await updateEpisodeButtons(full);
+
+    $('player').style.display='block';
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    if(isPartiallyWatched){
+      $('video').pause();
+      $('video').removeAttribute('src');
+      $('video').load();
+	  
+	  showResumePrompt(formatTimeMs(viewOffsetMs), Math.floor(viewOffsetMs / 1000), true);
+
+    } else {
+      hideResumePrompt();
+      await startPlexTranscode(full, 0);
+    }
+  }catch(e){setStatus(t("ui.187",{detail:e.message}));}
+}
+
+// Genera un identificativo per la sessione di transcodifica.
+function createSessionId(){
+  if(window.crypto && typeof window.crypto.randomUUID === 'function'){
+    return window.crypto.randomUUID();
+  }
+  return 'plex-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+}
+
+// Gestisce gli aggiornamenti della posizione di riproduzione verso Plex.
+async function startPlexTimeline(item, session, offsetSeconds, video){
+  if(plexTimelineTimer){
+    clearInterval(plexTimelineTimer);
+    plexTimelineTimer = null;
+  }
+
+  let playbackElapsed = 0;
+  let lastVideoTime = video.currentTime;
+  let timelineBusy = false;
+
+  plexTimelineTimer = setInterval(async ()=>{
+    if(transcodeSessionId !== session) return;
+
+    if(video.paused || video.ended || video.seeking || video.readyState < 2){
+      console.log('Timeline sospesa:', {
+        paused: video.paused,
+        ended: video.ended,
+        seeking: video.seeking,
+        readyState: video.readyState
+      });
+      lastVideoTime = video.currentTime;
+      return;
+    }
+
+    const videoTime = video.currentTime;
+    const delta = videoTime - lastVideoTime;
+    lastVideoTime = videoTime;
+
+    // Accumula soltanto il tempo effettivamente riprodotto
+    if(delta > 0 && delta <= 2.5){
+      playbackElapsed += delta;
+    }
+
+    if(playbackElapsed < 10 || timelineBusy) return;
+
+    playbackElapsed -= 10;
+    timelineBusy = true;
+
+    try{
+      if(transcodeSessionId !== session) return;
+
+      const duration = Number(item.duration || 0);
+      const offset = Number(offsetSeconds || 0);
+
+      const playbackSeconds = videoTime;
+      const currentTime = Math.floor(playbackSeconds * 1000);
+
+      if(!duration || currentTime > duration){
+        console.warn('Timeline fuori intervallo:', {
+          currentTime,
+          duration,
+          offset,
+          videoTime
+        });
+        return;
+      }
+
+      const params = {
+        ratingKey: item.ratingKey,
+        key: `/library/metadata/${item.ratingKey}`,
+        state: 'playing',
+        time: currentTime,
+        duration: duration
+      };
+
+      const url = new URL(apiUrl('/:/timeline', params));
+      url.searchParams.delete('X-Plex-Client-Identifier');
+
+      const response = await fetch(url.toString(), {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'X-Plex-Client-Identifier': clientId,
+          'X-Plex-Session-Identifier': session
+        }
+      });
+
+      if(!response.ok){
+        console.warn(
+          'Aggiornamento posizione Plex non riuscito:',
+          response.status,
+          await response.text()
+        );
+      }else{
+        console.log(
+          'Posizione Plex aggiornata:',
+          Math.floor(currentTime / 1000),
+          'secondi'
+        );
+      }
+
+    }catch(e){
+      console.warn('Errore aggiornamento Plex:', e);
+    }finally{
+      timelineBusy = false;
+    }
+
+  }, 1000);
+}
+
+// Arresta la sessione di transcodifica Plex.
+async function stopPlexTranscode(){
+
+  if(window.plexStartTimer){
+    clearTimeout(window.plexStartTimer);
+    window.plexStartTimer = null;
+  }
+
+  const video = $('video');
+  video.onplaying = null;
+  video.onpause = null;
+
+  if(plexTimelineTimer){
+    clearInterval(plexTimelineTimer);
+    plexTimelineTimer = null;
+  }
+
+  const oldSession = transcodeSessionId;
+  transcodeSessionId = null;
+  destroyHls();
+
+  if(oldSession && token){
+    try{
+      await fetch(apiUrl('/video/:/transcode/universal/stop', {session:oldSession}), {method:'GET'});
+    }catch(e){
+      console.warn('Chiusura sessione transcoder non riuscita:', e);
+    }
+  }
+}
+
+// Costruisce i parametri della richiesta di transcodifica.
+function createPlexTranscodeParams(item, offsetSeconds, session){
+  const quality = playbackQuality();
+  const profile = TRANSCODE_PROFILES[quality];
+
+  return {
+    path: `/library/metadata/${item.ratingKey}`,
+    protocol: 'hls',
+	secondsPerSegment: 5,
+    mediaIndex: 0,
+    partIndex: 0,
+    directPlay: 0,
+    directStream: 0,
+    directStreamAudio: 0,
+    ...(plexTracks(item,3).some(plexTrackSelected) ? {subtitles:'burn',subtitleSize:100} : {}),
+    videoResolution: profile.resolution,
+    maxVideoBitrate: profile.bitrate,
+    videoQuality: profile.quality,
+    audioChannelCount: 2,
+    fastSeek: 1,
+	copyts: 1,
+    offset: Math.max(0, Number(offsetSeconds) || 0),
+    session,
+    'X-Plex-Session-Identifier': session,
+    'X-Plex-Client-Profile-Name': 'Chrome',
+    'X-Plex-Client-Profile-Extra': 'add-transcode-target(type=videoProfile&context=streaming&protocol=hls&container=mpegts&videoCodec=h264&audioCodec=aac)'
+  };
+}
+
+// Prepara la sessione Plex per riprendere dalla posizione richiesta.
+async function preparePlexResume(item, offsetSeconds){
+  const prepareGeneration = (window.plexStartGeneration || 0) + 1;
+  window.plexStartGeneration = prepareGeneration;
+
+  await stopPlexTranscode();
+
+  if(prepareGeneration !== window.plexStartGeneration) return null;
+
+  const session = createSessionId();
+  transcodeSessionId = session;
+  currentPlaybackItem = item;
+
+  const params = createPlexTranscodeParams(item, offsetSeconds, session);
+  const decisionUrl = apiUrl('/video/:/transcode/universal/decision', params);
+
+  const decisionResponse = await fetch(decisionUrl, {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json'
+    }
+  });
+
+  if(!decisionResponse.ok){
+    const errorText = await decisionResponse.text();
+    throw new Error(
+      t('error.prepare',{status:decisionResponse.status,detail:errorText})
+    );
+  }
+
+  if(prepareGeneration !== window.plexStartGeneration) return null;
+
+  const duration = Number(item.duration || 0);
+  const currentTime = Math.floor(
+    Math.max(0, Number(offsetSeconds) || 0) * 1000
+  );
+
+  if(!duration || currentTime > duration){
+    throw new Error(t("ui.124"));
+  }
+
+  const timelineParams = {
+    ratingKey: item.ratingKey,
+    key: `/library/metadata/${item.ratingKey}`,
+    state: 'paused',
+    time: currentTime,
+    duration: duration
+  };
+
+  const timelineUrl = new URL(apiUrl('/:/timeline', timelineParams));
+  timelineUrl.searchParams.delete('X-Plex-Client-Identifier');
+
+  const response = await fetch(timelineUrl.toString(), {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'X-Plex-Client-Identifier': clientId,
+      'X-Plex-Session-Identifier': session
+    }
+  });
+
+  if(!response.ok){
+    throw new Error(t('error.paused',{status:response.status}));
+  }
+
+  console.log('Plex: sessione preparata e PAUSED inviato.');
+
+  return session;
+}
+
+// Avvia il flusso HLS transcodificato da Plex e gestisce gli errori.
+async function startPlexTranscode(item, offsetSeconds=0, retryAttempt=0, preparedSession=null, keepPaused=false){
+  if(!item?.ratingKey) throw new Error(t("ui.125"));
+
+  const startGeneration = (window.plexStartGeneration || 0) + 1;
+  window.plexStartGeneration = startGeneration;
+
+  currentPlaybackItem = item;
+  updatePlexTracks(item);
+  updateHeaderStatus();
+  autoNextInProgress = false;
+
+  // Annulla il controllo del precedente avvio
+  if(window.plexStartTimer) clearTimeout(window.plexStartTimer);
+  
+  if(!preparedSession){
+    await stopPlexTranscode();
+
+    if(startGeneration !== window.plexStartGeneration) return;
+  }
+
+  destroyHls();
+
+  const session = preparedSession || createSessionId();
+  transcodeSessionId = session;
+
+  const params = createPlexTranscodeParams(item, offsetSeconds, session);
+
+  // Richiede la decisione solo se la sessione non è già stata preparata
+  if(!preparedSession){
+    const decisionUrl = apiUrl('/video/:/transcode/universal/decision', params);
+
+    const decisionResponse = await fetch(decisionUrl, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+
+    if(!decisionResponse.ok){
+      const errorText = await decisionResponse.text();
+      throw new Error(
+        t('error.transcode',{status:decisionResponse.status,detail:errorText})
+      );
+    }
+  }
+
+  if(startGeneration !== window.plexStartGeneration) return;
+
+  // Solo dopo la decisione si avvia il flusso HLS
+  const url = apiUrl('/video/:/transcode/universal/start.m3u8', params);
+  const video = $('video');
+
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+
+  setStatus(t("ui.126"));
+
+  let started = false;
+  let retrying = false;
+
+  // Annulla i timer associati all’avvio del flusso.
+  function clearTimers(){
+    if(window.plexStartTimer) clearTimeout(window.plexStartTimer);
+    window.plexStartTimer = null;
+  }
+
+  // Tenta nuovamente l’avvio della riproduzione dopo un errore.
+  async function retryPlayback(reason){
+    if(retrying || started || transcodeSessionId !== session) return;
+    retrying = true;
+    clearTimers();
+
+    if(retryAttempt >= 1){
+      setStatus(t("ui.127"));
+      return;
+    }
+
+    setStatus(t('error.retry',{detail:reason}));
+
+    try{
+      await startPlexTranscode(item, offsetSeconds, retryAttempt + 1, null, keepPaused);
+    }catch(e){
+      setStatus(t("ui.188",{detail:e.message}));
+    }
+  }
+
+  // Registra l’avvio effettivo della riproduzione.
+  function markStarted(){
+    if(transcodeSessionId !== session) return;
+    started = true;
+    clearTimers();
+
+    startPlexTimeline(item, session, offsetSeconds, video);
+
+    setStatus(t("ui.128"));
+  }
+
+  video.onplaying = async ()=>{
+    markStarted();
+
+    if(transcodeSessionId !== session) return;
+
+    const duration = Number(item.duration || 0);
+    const currentTime = Math.floor(video.currentTime * 1000);
+
+    if(!duration || currentTime > duration) return;
+
+    const params = {
+      ratingKey: item.ratingKey,
+      key: `/library/metadata/${item.ratingKey}`,
+      state: 'playing',
+      time: currentTime,
+      duration: duration
+    };
+
+    const url = new URL(apiUrl('/:/timeline', params));
+    url.searchParams.delete('X-Plex-Client-Identifier');
+
+    try{
+      const response = await fetch(url.toString(), {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'X-Plex-Client-Identifier': clientId,
+          'X-Plex-Session-Identifier': session
+        }
+      });
+
+      if(!response.ok){
+        console.warn('Invio PLAYING a Plex non riuscito:', response.status);
+      }else{
+        console.log('Plex: PLAYING immediato');
+      }
+    }catch(e){
+      console.warn('Errore invio PLAYING a Plex:', e);
+    }
+  };
+
+  video.onpause = async ()=>{
+    if(transcodeSessionId !== session) return;
+
+    if(plexTimelineTimer){
+      clearInterval(plexTimelineTimer);
+      plexTimelineTimer = null;
+    }
+
+    // Non inviare PAUSED durante la chiusura o a fine video
+    if(!currentPlaybackItem || video.ended) return;
+
+    const duration = Number(item.duration || 0);
+    const currentTime = Math.floor(video.currentTime * 1000);
+
+    if(!duration || currentTime > duration) return;
+
+    const params = {
+      ratingKey: item.ratingKey,
+      key: `/library/metadata/${item.ratingKey}`,
+      state: 'paused',
+      time: currentTime,
+      duration: duration
+    };
+
+    const url = new URL(apiUrl('/:/timeline', params));
+    url.searchParams.delete('X-Plex-Client-Identifier');
+
+    try{
+      const response = await fetch(url.toString(), {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'X-Plex-Client-Identifier': clientId,
+          'X-Plex-Session-Identifier': session
+        }
+      });
+
+      if(!response.ok){
+        console.warn('Invio PAUSED a Plex non riuscito:', response.status);
+      }else{
+        console.log('Plex: PAUSED a', Math.floor(currentTime / 1000), 'secondi');
+      }
+    }catch(e){
+      console.warn('Errore invio PAUSED a Plex:', e);
+    }
+  };
+
+  video.onended = async ()=>{
+    if(transcodeSessionId !== session) return;
+
+    const autoPlay = normalizePlexSetting(
+      'autoPlayNext',
+      appConfig?.autoPlayNext
+    ) === 1;
+
+    if(currentPlaybackItem?.type === 'episode' && autoPlay){
+      await playNextEpisode();
+
+      // Se non è partita una nuova puntata, chiudi il player
+      if(transcodeSessionId === session){
+        await closePlexPlayer(true);
+      }
+
+      return;
+    }
+
+    // Film terminato oppure riproduzione automatica disattivata
+    await closePlexPlayer(true);
+  };
+
+  window.plexStartTimer = setTimeout(()=>{
+    if(!started && transcodeSessionId === session){
+      retryPlayback(t("ui.131"));
+    }
+  }, 20000);
+
+  if(window.Hls && window.Hls.isSupported()){
+    const hls = new window.Hls({
+      enableWorker: true,
+      lowLatencyMode: false,
+      backBufferLength: 30,
+      maxBufferLength: 45,
+      maxMaxBufferLength: 90,
+      fragLoadPolicy: {
+        default: {
+          maxTimeToFirstByteMs: 5000,
+          maxLoadTimeMs: 10000,
+          timeoutRetry: {
+            maxNumRetry: 1,
+            retryDelayMs: 0,
+            maxRetryDelayMs: 0
+          },
+          errorRetry: {
+            maxNumRetry: 2,
+            retryDelayMs: 1000,
+            maxRetryDelayMs: 2000
+          }
+        }
+      }
+    });
+
+    hlsInstance = hls;
+    hls.loadSource(url);
+    hls.attachMedia(video);
+
+    hls.on(window.Hls.Events.MANIFEST_PARSED, ()=>{
+      if(transcodeSessionId !== session) return;
+
+      if(keepPaused){clearTimers();return;}
+      video.play().catch(()=>{
+        setStatus(t("ui.129"));
+      });
+    });
+
+    hls.on(window.Hls.Events.ERROR, (_event, data)=>{
+      console.warn('[HLS] Errore rilevato:', {
+        type: data.type,
+        details: data.details,
+        fatal: data.fatal,
+        error: data.error?.message
+      });
+    });
+
+    return;
+  }
+
+  if(video.canPlayType('application/vnd.apple.mpegurl')){
+    video.src = url;
+    video.load();
+
+    if(keepPaused){clearTimers();return;}
+    video.play().catch(()=>{
+      setStatus(t("ui.129"));
+    });
+
+    return;
+  }
+
+  clearTimers();
+  throw new Error(t("ui.130"));
+}
+
+// Annulla il conto alla rovescia del prossimo episodio.
+function cancelNextEpisodeCountdown(){
+  if(nextEpisodeTimer !== null){
+    clearInterval(nextEpisodeTimer);
+    nextEpisodeTimer = null;
+  }
+
+  if(nextEpisodeResolve){
+    const resolve = nextEpisodeResolve;
+    nextEpisodeResolve = null;
+    $('resumeText').textContent = '';
+    resolve(false);
+  }
+}
+
+// Attende il conto alla rovescia prima del prossimo episodio.
+function waitNextEpisodeCountdown(seconds){
+  cancelNextEpisodeCountdown();
+
+  if(seconds <= 0){
+    return Promise.resolve(true);
+  }
+
+  return new Promise(resolve=>{
+    nextEpisodeResolve = resolve;
+
+    let countdown = seconds;
+
+    $('resumeText').textContent =
+      t("ui.171",{seconds:countdown});
+
+    nextEpisodeTimer = setInterval(()=>{
+      countdown--;
+
+      if(countdown > 0){
+        $('resumeText').textContent =
+          t("ui.171",{seconds:countdown});
+        return;
+      }
+
+      clearInterval(nextEpisodeTimer);
+      nextEpisodeTimer = null;
+      nextEpisodeResolve = null;
+
+      $('resumeText').textContent = '';
+
+      resolve(true);
+    },1000);
+  });
+}
+
+// Individua e avvia automaticamente l’episodio successivo.
+async function playNextEpisode(){
+  if(autoNextInProgress) return;
+  const current = currentPlaybackItem;
+  if(!current || current.type !== 'episode') return;
+
+  autoNextInProgress = true;
+
+  try{
+    const showKey = current.grandparentRatingKey;
+
+    if(!showKey){
+      setStatus(t("ui.132"));
+      return;
+    }
+
+    // Recupera tutti gli episodi della serie
+    const data = await api(`/library/metadata/${showKey}/allLeaves`, {
+      'X-Plex-Container-Start':0,
+      'X-Plex-Container-Size':2000
+    });
+
+    const episodes = metadata(data)
+      .filter(ep => ep.type === 'episode' && ep.ratingKey)
+      .sort((a,b) =>
+        (Number(a.parentIndex || 0) - Number(b.parentIndex || 0)) ||
+        (Number(a.index || 0) - Number(b.index || 0))
+      );
+
+    const currentSeason = Number(current.parentIndex || 0);
+    const currentEpisode = Number(current.index || 0);
+
+    const next = episodes.find(ep =>
+      Number(ep.parentIndex || 0) > currentSeason ||
+      (Number(ep.parentIndex || 0) === currentSeason &&
+       Number(ep.index || 0) > currentEpisode)
+    );
+
+    if(!next){
+      setStatus(t("ui.133"));
+      return;
+    }
+
+    // Recupera i metadati aggiornati del prossimo episodio
+    const detail = await api(`/library/metadata/${next.ratingKey}`);
+    const fullNext = metadata(detail)[0] || next;
+
+    if(currentPlaybackItem !== current) return;
+
+    const generation = window.plexStartGeneration || 0;
+
+    // Chiude la sessione Plex dell'episodio appena terminato
+    await stopCurrentEpisodeForNavigation();
+
+    if(currentPlaybackItem !== current ||
+       (window.plexStartGeneration || 0) !== generation){
+      return;
+    }
+
+    // Attende il countdown configurato nelle impostazioni
+    const countdown = normalizePlexSetting(
+      'nextEpisodeCountdown',
+      appConfig?.nextEpisodeCountdown
+    );
+
+    const proceed = await waitNextEpisodeCountdown(countdown);
+
+    if(!proceed ||
+       currentPlaybackItem !== current ||
+       (window.plexStartGeneration || 0) !== generation){
+      return;
+    }
+
+    playbackQualityOverride = null;
+    updatePlexTracks(null);
+    pendingResumeItem = fullNext;
+    currentPlaybackItem = fullNext;
+	
+    episodeBarTitle(fullNext);
+    $('player').style.display = 'block';
+    await updateEpisodeButtons(fullNext);
+
+    const viewOffsetMs = Number(fullNext.viewOffset || 0);
+    const durationMs = Number(fullNext.duration || 0);
+
+    const isPartiallyWatched =
+      viewOffsetMs > 5000 &&
+      (!durationMs || viewOffsetMs < durationMs - 30000);
+
+    if(isPartiallyWatched){
+      $('video').pause();
+      $('video').removeAttribute('src');
+      $('video').load();
+
+      setStatus(t("ui.134"));
+      showResumePrompt(
+        formatTimeMs(viewOffsetMs),
+        Math.floor(viewOffsetMs / 1000),
+        true
+      );
+    }else{
+      hideResumePrompt();
+      setStatus(t("ui.135"));
+      await startPlexTranscode(fullNext, 0);
+    }
+
+  }catch(e){
+    setStatus(t('error.next',{detail:e.message}));
+  }finally{
+    autoNextInProgress = false;
+  }
+}
+
+// Conclude la sessione di visione, attende STOP e aggiorna l'archivio condiviso.
+async function finishWatchSession(item, session, seconds, sendStopped=true){
+  if(!item || !session) return;
+  const duration = Number(item.duration || 0);
+  const time = Math.min(duration || Infinity, Math.floor(Math.max(0,Number(seconds)||0)*1000));
+  if(sendStopped && duration){
+    const url = new URL(apiUrl('/:/timeline', {ratingKey:item.ratingKey,key:`/library/metadata/${item.ratingKey}`,state:'stopped',time,duration}));
+    url.searchParams.delete('X-Plex-Client-Identifier');
+    try{
+      const response = await fetch(url.toString(), {method:'POST',headers:{'Accept':'application/json','X-Plex-Client-Identifier':clientId,'X-Plex-Session-Identifier':session}});
+      if(!response.ok) console.warn('Invio STOP a Plex non riuscito:',response.status);
+    }catch(e){ console.warn('Invio STOP a Plex:',e); }
+  }
+  await synchronizeWatchState(item);
+}
+
+// Arresta l'episodio prima della navigazione usando la conclusione condivisa.
+async function stopCurrentEpisodeForNavigation(){
+  updatePlexTracks(null);
+  const video = $('video');
+  const item = currentPlaybackItem;
+  const session = transcodeSessionId;
+  if(!item || !session) return;
+  video.onpause = null;
+  video.onplaying = null;
+  if(plexTimelineTimer){
+    clearInterval(plexTimelineTimer);
+    plexTimelineTimer = null;
+  }
+  video.pause();
+  await finishWatchSession(item,session,video.currentTime);
+  await stopPlexTranscode();
+}
+
+// Passa all’episodio precedente o successivo.
+async function navigateEpisode(direction){
+  cancelNextEpisodeCountdown();
+
+  const current = currentPlaybackItem;
+
+  if(!current || current.type !== 'episode') return;
+
+  try{
+    const showKey = current.grandparentRatingKey;
+    if(!showKey) return;
+
+    const data = await api(`/library/metadata/${showKey}/allLeaves`, {
+      'X-Plex-Container-Start':0,
+      'X-Plex-Container-Size':2000
+    });
+
+    const episodes = metadata(data)
+      .filter(ep => ep.type === 'episode' && ep.ratingKey)
+      .sort((a,b) =>
+        (Number(a.parentIndex || 0) - Number(b.parentIndex || 0)) ||
+        (Number(a.index || 0) - Number(b.index || 0))
+      );
+
+    const currentIndex = episodes.findIndex(ep =>
+      String(ep.ratingKey) === String(current.ratingKey)
+    );
+
+    const target = episodes[currentIndex + direction];
+
+    if(!target){
+      setStatus(direction > 0
+        ? t("ui.136")
+        : t("ui.137"));
+      return;
+    }
+
+    await stopCurrentEpisodeForNavigation();
+    await openItem(target);
+
+  }catch(e){
+    setStatus(t("ui.189",{detail:e.message}));
+  }
+}
+
+// Aggiorna la disponibilità dei pulsanti di navigazione episodi.
+async function updateEpisodeButtons(item){
+  const prev = $('prevEpisodeBtn');
+  const next = $('nextEpisodeBtn');
+
+  prev.style.display = 'none';
+  next.style.display = 'none';
+
+  if(!item || item.type !== 'episode') return;
+
+  try{
+    const data = await api(`/library/metadata/${item.grandparentRatingKey}/allLeaves`, {
+      'X-Plex-Container-Start':0,
+      'X-Plex-Container-Size':2000
+    });
+
+    const episodes = metadata(data)
+      .filter(ep => ep.type === 'episode' && ep.ratingKey)
+      .sort((a,b) =>
+        (Number(a.parentIndex || 0) - Number(b.parentIndex || 0)) ||
+        (Number(a.index || 0) - Number(b.index || 0))
+      );
+
+    const index = episodes.findIndex(ep =>
+      String(ep.ratingKey) === String(item.ratingKey)
+    );
+
+    if(index < 0) return;
+
+    prev.style.display = index > 0 ? '' : 'none';
+    next.style.display = index < episodes.length - 1 ? '' : 'none';
+
+  }catch(e){
+    console.warn('Impossibile aggiornare i pulsanti episodio:', e);
+  }
+}
+
+// Costruisce il titolo del film o della serie nella barra del player.
+function episodeBarTitle(item){
+  const container = $('playingTitle');
+  container.replaceChildren();
+
+  if(item?.type !== 'episode'){
+    container.textContent = itemTitle(item);
+    return;
+  }
+
+  const serie = document.createElement('span');
+  serie.className = 'episode-heading';
+  serie.textContent = item.grandparentTitle || '';
+
+  const numero = document.createElement('span');
+  numero.className = 'episode-number';
+  numero.textContent = `S${Number(item.parentIndex || 0)} E${Number(item.index || 0)}`;
+
+  const titolo = document.createElement('span');
+  titolo.className = 'episode-name';
+  titolo.textContent = item.title || itemTitle(item);
+
+  serie.append(document.createTextNode(' · '), numero);
+  container.append(serie, titolo);
+}
+
+// Distrugge l’istanza HLS corrente.
+function destroyHls(){
+  if(hlsInstance){
+    hlsInstance.destroy();
+    hlsInstance = null;
+  }
+}
+
+// Aggiorna o cancella il messaggio del player TV.
+const streamMessageKeys = {"Premi Play per avviare lo streaming.": "ui.178", "Il browser non supporta la riproduzione HLS su questo dispositivo.": "ui.179", "URL del canale non trovato. Verifica che sia presente nella playlist oppure inserisci un URL alternativo.": "ui.180", "Connessione interrotta: tento di ripristinare lo streaming…": "ui.138", "Recupero del flusso video…": "ui.139", "Impossibile ripristinare lo streaming. Ricarica il canale.": "ui.140", "Caricamento flusso HLS…": "ui.141"};
+function setStreamMessage(message){
+  // Mantiene il dettaglio nel player e sintetizza gli errori nell’header.
+  if(message){
+    const state=message.startsWith('Caricamento')?t("ui.089"):/ripristinare lo streaming…|Recupero/.test(message)?t("ui.103"):message.startsWith('Premi Play')?t("ui.104"): t("ui.101");
+    setHeaderTvStatus(state);
+  }
+  $('streamMessage').textContent = message
+    ? (streamMessageKeys[message] ? t(streamMessageKeys[message]) : message)
+    : '';
+}
+
+// Arresta lo streaming TV e nasconde il relativo player.
+function stopStream(){
+  destroyHls();
+  const v=$('streamVideo');
+  $('streamPlayer').style.display='none';
+  v.pause();
+  v.removeAttribute('src');
+  v.load();
+  setStreamMessage('');
+}
+
+// Collega il flusso HLS TV al video e gestisce il recupero degli errori.
+function attachHlsStream(videoEl, url){
+  destroyHls();
+
+  if(window.Hls && window.Hls.isSupported()){
+
+    const hls = new window.Hls({
+      enableWorker: true,
+
+      // Privilegia la stabilità rispetto alla bassa latenza
+      lowLatencyMode: false,
+
+      // Buffer di riproduzione
+      maxBufferLength: 90,
+      maxMaxBufferLength: 120,
+      backBufferLength: 30,
+
+      // Recupero errori di rete
+      manifestLoadingMaxRetry: 6,
+      levelLoadingMaxRetry: 6,
+      fragLoadingMaxRetry: 10,
+
+      manifestLoadingRetryDelay: 1000,
+      levelLoadingRetryDelay: 1000,
+      fragLoadingRetryDelay: 1000,
+
+      // Timeout caricamento segmenti
+      fragLoadingTimeOut: 20000,
+      manifestLoadingTimeOut: 20000,
+      levelLoadingTimeOut: 20000
+    });
+
+    hlsInstance = hls;
+
+    hls.loadSource(url);
+    hls.attachMedia(videoEl);
+
+    hls.on(window.Hls.Events.MANIFEST_PARSED, ()=>{
+      videoEl.play()
+        .then(()=>{
+          setStreamMessage('');
+        })
+        .catch(()=>{
+          setStreamMessage('Premi Play per avviare lo streaming.');
+        });
+    });
+
+    hls.on(window.Hls.Events.ERROR, (_event, data)=>{
+
+      if(!data.fatal) return;
+
+      if(data.type === window.Hls.ErrorTypes.NETWORK_ERROR){
+        setStreamMessage('Connessione interrotta: tento di ripristinare lo streaming…');
+        hls.startLoad();
+        return;
+      }
+
+      if(data.type === window.Hls.ErrorTypes.MEDIA_ERROR){
+        setStreamMessage('Recupero del flusso video…');
+        hls.recoverMediaError();
+        return;
+      }
+
+      setStreamMessage('Impossibile ripristinare lo streaming. Ricarica il canale.');
+    });
+
+    return;
+  }
+
+  if(videoEl.canPlayType('application/vnd.apple.mpegurl')){
+    videoEl.src = url;
+    videoEl.load();
+
+    videoEl.play()
+      .then(()=>{
+        setStreamMessage('');
+      })
+      .catch(()=>{
+        setStreamMessage('Premi Play per avviare lo streaming.');
+      });
+
+    return;
+  }
+
+  setStreamMessage('Il browser non supporta la riproduzione HLS su questo dispositivo.');
+}
+
+// Normalizza l’indirizzo della playlist M3U.
+function normalizePlaylistUrl(url){
+  url = (url || '').trim();
+
+  // Converte automaticamente i link GitHub "blob" in link raw
+  url = url.replace(
+    /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/,
+    'https://raw.githubusercontent.com/$1/$2/$3/$4'
+  );
+
+  return url;
+}
+
+// Scarica e interpreta la playlist dei canali TV.
+async function fetchPlaylist(input){
+ const url=normalizePlaylistUrl(input);if(!httpUrl(url))throw Error(t('error.playlist.url'));
+ const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+ const text=await r.text();if(!/^\s*#EXTM3U/m.test(text))throw Error(t('error.playlist.format'));
+ const entries=new Map();let info='';
+ for(const line of text.split(/\r?\n/)){const v=line.trim();if(v.startsWith('#EXTINF:')){info=v;continue;}if(!v||v.startsWith('#'))continue;if(!info)continue;
+ // Estrae un attributo dalla riga informativa M3U.
+ const attr=k=>info.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1]||'';
+ const id=attr('tvg-id').trim();let stream='',logo='';try{stream=httpUrl(new URL(v,r.url||url).href);const l=attr('tvg-logo');if(l)logo=httpUrl(new URL(l,r.url||url).href);}catch(e){}
+ if(stream){const key=id||'__noid_'+entries.size;if(!entries.has(key))entries.set(key,{id,name:attr('tvg-name')||info.slice(info.lastIndexOf(',')+1).trim()||id||stream,url:stream,logo});}info='';}
+ return {url:input.trim(),entries};
+}
+// Carica la playlist e aggiorna i flussi disponibili.
+async function loadPlaylistStreams(){
+ activePlaylist=null;const url=appConfig.playlistUrl||'';
+ if(url)try{activePlaylist=await fetchPlaylist(url);}catch(e){console.warn('Playlist:',e.message);}
+ // Conversione dei vecchi slot Playlist dopo il caricamento M3U.
+ for(const slot of appConfig.channels){
+   if(slot.legacyPlaylist){
+     const entry=activePlaylist?.entries.get(slot.tvgId);
+     if(entry){slot.name=entry.name;slot.url=entry.url;slot.logo=entry.logo;}
+     if(entry)delete slot.legacyPlaylist;
+   }
+ }
+ restoreDraft();
+ renderToolbar();
+}
+// Aggiorna l’anteprima della barra dei canali.
+function renderToolbarPreview(){
+ if(appConfig && $('setup').classList.contains('open')) renderToolbar(true);
+ updateSettingsDirty();
+}
+// Costruisce i pulsanti Plex e TV nella barra superiore.
+function renderToolbar(preview=false){
+ if(!appConfig)return;
+ const nav=document.querySelector('.channels');let count=0;
+ const enabled=preview?$('plexEnabled').checked:!!appConfig.plexEnabled;
+ const slots=preview?draftSlots:appConfig.channels;
+ const playlist=preview?draftPlaylist:activePlaylist;
+ const plexTab=$('plexTabBtn').parentElement;
+ plexTab.hidden=!enabled;
+ nav.classList.toggle('plex-visible',enabled);
+ for(let i=0;i<10;i++){const slot=slots[i]||emptySlot(),key='slot'+(i+1),b=nav.querySelector('[data-view="'+key+'"]');let entry=null;
+ if(slot.enabled==='1'&&slot.name.trim()&&httpUrl(slot.url))entry={name:slot.name.trim(),url:httpUrl(slot.url),logo:slotLogo(slot,playlist).url};
+ b.hidden=!entry;b.replaceChildren();if(!preview)delete STREAMS[key];if(!entry)continue;count++;if(!preview)STREAMS[key]={title:entry.name,url:entry.url,logo:entry.logo||''};b.title=entry.name;b.setAttribute('aria-label',entry.name);
+ const svg=slotLogo(slot,playlist).svg;if(svg){b.append(svg);}else if(entry.logo){const img=document.createElement('img');img.src=entry.logo;img.alt=entry.name;img.referrerPolicy='no-referrer';img.onerror=()=>{if(img.parentNode===b)b.textContent=entry.name};b.append(img);}else b.textContent=entry.name;
+ }
+ // Distribuzione mobile: righe bilanciate, senza modificare il layout desktop.
+ const patternsOn=[[],[1],[2],[3],[4],[2,3],[3,3],[3,4],[4,4],[3,3,3],[3,3,4]];
+ const patternsOff=[[0],[1],[2],[1,2],[2,2],[2,3],[3,3],[2,2,3],[2,3,3],[3,3,3],[3,3,4]];
+ const pattern=(enabled?patternsOn:patternsOff)[count];
+ const visibleSlots=Array.from(nav.querySelectorAll('.slot-button:not([hidden])'));
+ let offset=0;
+ pattern.forEach((size,row)=>{
+   const withSettings=!enabled && row===pattern.length-1;
+   if(!size)return;
+   const reserved=8*(size-1)+(withSettings?54:0);
+   for(const button of visibleSlots.slice(offset,offset+size)){
+     button.style.setProperty('--mobile-order',String(row+2));
+     button.style.setProperty('--mobile-width',`calc((100% - ${reserved}px) / ${size} - 0.02px)`);
+   }
+   offset+=size;
+ });
+ $('toggleSetup').style.setProperty('--mobile-order',enabled?'1':'99');
+ nav.classList.toggle('no-tv',!count);
+ if(!preview)updatePlexSearchVisibility();
+}
+// Mostra la vista Plex e aggiorna i contenuti.
+async function showPlex(){
+  if(!appConfig?.plexEnabled)return;
+  // Chiude l'eventuale riproduzione Plex in corso
+  if(currentPlaybackItem || transcodeSessionId){
+    await closePlexPlayer(true, false);
+  }
+
+  stopStream();
+
+  $('player').style.display='none';
+  hideResumePrompt();
+
+  const hasPlex = !!(base && token);
+
+  document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b.dataset.view==='plex'));
+  // Aggiorna la visibilità delle sezioni Plex
+  updatePlexSearchVisibility();
+
+  // Senza server e token non mostra le sezioni Plex
+  if(!hasPlex){
+    document.querySelectorAll('.channel').forEach(b=>
+      b.classList.toggle('active',b.dataset.view==='plex')
+    );
+
+    $('status').style.display = '';
+    setStatus(t('plex.missing'));
+
+    return;
+  }
+
+  if(!$('browseSection').classList.contains('hidden')){
+    $('continueSection').classList.add('hidden');
+    $('recentSection').classList.add('hidden');
+  } else if($('search').value.trim()){
+    $('continueSection').classList.add('hidden');
+    $('recentSection').classList.add('hidden');
+    $('searchSection').classList.remove('hidden');
+  } else {
+    $('searchSection').classList.add('hidden');
+    syncPlexHomeVisibility();
+  }
+
+  document.querySelectorAll('.channel').forEach(b=>
+    b.classList.toggle('active',b.dataset.view==='plex')
+  );
+
+  if($('recent').children.length===0) connect();
+}
+
+// Apre il canale TV selezionato e avvia il relativo flusso.
+async function showStream(key){
+  const stream = STREAMS[key];
+  if(!stream) return;
+
+  // Chiude la sessione Plex prima di avviare il canale TV
+  if(currentPlaybackItem || transcodeSessionId){
+    await closePlexPlayer(true, false);
+  }
+
+  document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b.dataset.view===key));
+  toggleSetup(false);
+  $('player').style.display = 'none';
+  $('plexSearchRow').style.display='none';
+  $('plexTabBtn').parentElement.classList.remove('has-plex');
+  $('continueSection').classList.add('hidden');
+  $('recentSection').classList.add('hidden');
+  $('browseSection').classList.add('hidden');
+  $('searchSection').classList.add('hidden');
+  $('status').style.display = 'none';
+  $('streamTitle').textContent=stream.title.toUpperCase();
+  setStreamMessage('Caricamento flusso HLS…');
+  $('streamPlayer').style.display='block';
+  updateHeaderStatus();
+
+  if(!stream.url){
+    setStreamMessage('URL del canale non trovato. Verifica che sia presente nella playlist oppure inserisci un URL alternativo.');
+    document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b.dataset.view===key));
+    return;
+  }
+
+  attachHlsStream($('streamVideo'), stream.url);
+  document.querySelectorAll('.channel').forEach(b=>b.classList.toggle('active',b.dataset.view===key));
+}
+// Autorizza la navigazione dall'header solo se non ci sono modifiche da salvare.
+function allowHeaderNavigation(){
+  if(settingsSaving)return false;
+  if(!$('setup').classList.contains('open'))return true;
+  updateSettingsDirty();
+  if(!$('connect').hidden){
+    $('connect').scrollIntoView({behavior:'smooth',block:'center'});
+    return false;
+  }
+  discardSettingsPreview();
+  toggleSetup(false);
+  return true;
+}
+
+$('plexTabBtn').addEventListener('click', async ()=>{
+  if(!allowHeaderNavigation())return;
+  await showPlex();
+
+  if(!plexConnected){
+    toggleSetup(true);
+  }
+
+  $('status').style.display = '';
+});
+
+$('toggleSetup').addEventListener('click', async e=>{
+ e.stopPropagation();const wasOpen=$('setup').classList.contains('open');
+ if(settingsSaving)return;
+ if(wasOpen){
+   allowHeaderNavigation();
+   return;
+ }
+ toggleSetup(true);if($('plexEnabled').checked&&$('server').value&&$('tokenInput').value)await probePlex();
+ if(activePlaylist&&activePlaylist.url===$('playlistUrl').value.trim()){draftPlaylist=activePlaylist;renderSlots();}
+});
+// Attiva/disattiva Plex senza perdere le librerie già verificate.
+$('plexEnabled').addEventListener('change',()=>{updateProbeControls();renderToolbarPreview();});
+for(const id of ['server','tokenInput'])$(id).addEventListener('input',()=>{++plexProbeGeneration;verifiedPlex=null;draftLibraries=cleanBase($('server').value)===cleanBase(appConfig.server||'')&&$('tokenInput').value.trim()===appConfig.token?[...includedIds()]:[];setPlexProbeStatus('');updateProbeControls();});
+$('plexProbe').onclick=probePlex;
+$('playlistUrl').oninput=()=>{draftPlaylist=null;$('playlistStatus').textContent='';updateProbeControls();renderSlots();};
+$('playlistProbe').onclick=async()=>{const url=$('playlistUrl').value.trim();try{const result=await fetchPlaylist(url);if(url!==$('playlistUrl').value.trim())return;draftPlaylist=result;for(const slot of draftSlots){if(slot.legacyPlaylist&&!slot.url){const entry=result.entries.get(slot.tvgId);if(entry){slot.name=entry.name;slot.url=entry.url;slot.logo=entry.logo;delete slot.legacyPlaylist;}}}$('playlistStatus').textContent=t("ui.170",{count:result.entries.size});}catch(e){draftPlaylist=null;$('playlistStatus').textContent=e.message;}renderSlots();};
+$('closeSetup').addEventListener('click', ()=>{if(!settingsSaving){discardSettingsPreview(); toggleSetup(false);}});
+$('setup').addEventListener('input',updateSettingsDirty);
+$('setup').addEventListener('change',updateSettingsDirty);
+
+// Abilita o disabilita il countdown dell'episodio successivo
+$('autoPlayNext').addEventListener('change',updatePlaybackSettings);
+
+// Anteprima immediata della dimensione delle locandine
+$('posterSize').addEventListener('change',()=>{
+  applyPosterSize($('posterSize').value);
+});
+
+$('backBrowse').addEventListener('click', goBackBrowse);
+
+document.querySelectorAll('.channel[data-view]').forEach(el=>{
+  if(el.dataset.view === 'plex') return;
+  el.addEventListener('click', ()=>{if(allowHeaderNavigation())showStream(el.dataset.view)});
+});
+
+$('resumeBtn').addEventListener('click', async ()=>{
+  if(resumeStartInProgress) return;
+
+  resumeStartInProgress = true;
+
+  const item = pendingResumeItem;
+  const sec = pendingResumeSeconds;
+
+  hideResumePrompt();
+
+  try{
+    const session = await resumePreparation;
+
+    if(!session) return;
+
+    await startPlexTranscode(item, sec, 0, session);
+
+  }catch(e){
+    setStatus(t("ui.184",{detail:e.message}));
+  }finally{
+    resumePreparation = null;
+    resumeStartInProgress = false;
+  }
+});
+
+$('restartBtn').addEventListener('click', async ()=>{
+  if(resumeStartInProgress) return;
+
+  resumeStartInProgress = true;
+
+  const item = pendingResumeItem;
+  hideResumePrompt();
+
+  try{
+    // Attende la preparazione, se ancora in corso
+    await resumePreparation;
+
+    resumePreparation = null;
+
+    // Avvia una nuova sessione dall'inizio
+    await startPlexTranscode(item, 0);
+  }
+  catch(e){
+    setStatus(t("ui.190",{detail:e.message}));
+  }
+  finally{
+    resumePreparation = null;
+    resumeStartInProgress = false;
+  }
+});
+
+$('closeStream').addEventListener('click',()=>{stopStream();clearSelection();});
+// Azzera la selezione dei canali e nasconde le sezioni Plex.
+function clearSelection(){
+  document.querySelectorAll('.channel').forEach(b=>b.classList.remove('active'));
+  updatePlexSearchVisibility();
+  for(const id of ['continueSection','recentSection','browseSection','searchSection'])$(id).classList.add('hidden');
+}
+$('connect').addEventListener('click',async ()=>{
+  if(settingsSaving || !settingsBaseline)return;
+  settingsSaving=true;
+  $('connect').disabled=true;
+  $('closeSetup').disabled=true;
+  try{
+    const old=appConfig;
+    const next=readSettings();
+    const connectionChanged=Number(old.plexEnabled)!==next.plexEnabled || cleanBase(old.server||'')!==cleanBase(next.server) || old.token!==next.token;
+    const librariesChanged=JSON.stringify((old.includedLibraries||[]).map(String).sort())!==JSON.stringify(next.includedLibraries);
+    if(next.plexEnabled && (connectionChanged || !plexConnected))await probePlex();
+    const payload=readSettings();
+    const previousView=document.querySelector('.channel.active')?.dataset.view;
+    const tvKey=$('streamPlayer').style.display==='block' && previousView?.startsWith('slot')?previousView:null;
+    const previousStream=tvKey?STREAMS[tvKey]:null;
+    const slotIndex=tvKey?Number(tvKey.slice(4))-1:-1;
+    const slotChanged=slotIndex>=0 && JSON.stringify(Object.fromEntries(Object.keys(emptySlot()).map(k=>[k,String(old.channels[slotIndex]?.[k]||'').trim()])))!==JSON.stringify(payload.channels[slotIndex]);
+    const playlistChanged=old.playlistUrl!==payload.playlistUrl;
+    let playlist=activePlaylist;
+    if(draftPlaylist?.url===payload.playlistUrl)playlist=draftPlaylist;
+    else if(playlistChanged){
+      playlist=null;
+      if(payload.playlistUrl)playlist=await fetchPlaylist(payload.playlistUrl);
+    }
+    await saveConfig(payload);
+
+    // Verifica se la libreria del contenuto in play
+    // è ancora inclusa nella nuova configurazione.
+    let playingLibraryExcluded = false;
+
+    if(librariesChanged && !connectionChanged && currentPlaybackItem){
+      const item = await resolveLibrary(currentPlaybackItem);
+
+      const libraryId = String(
+        item.librarySectionID ??
+        item.librarySectionId ??
+        item.key?.match(/\/library\/sections\/(\d+)/)?.[1] ??
+        ''
+      );
+
+      playingLibraryExcluded =
+        !payload.includedLibraries.includes(libraryId);
+    }
+
+    // STOP deve utilizzare ancora server e token precedenti.
+    if(
+      (connectionChanged || playingLibraryExcluded) &&
+      (currentPlaybackItem || transcodeSessionId)
+    ){
+      await closePlexPlayer(true,false);
+    }
+    appConfig={...old,...payload};
+    base=cleanBase(payload.server); token=payload.token;
+    if(connectionChanged){plexConnected=false;account1Keys=null;}
+    activePlaylist=playlist;
+    if(connectionChanged && previousView==='plex' && !payload.plexEnabled)clearSelection();
+    toggleSetup(false);
+    if(tvKey){
+      const stream=STREAMS[tvKey];
+      if(!stream){stopStream();clearSelection();}
+      else if(slotChanged || previousStream?.url!==stream.url || previousStream?.title!==stream.title || previousStream?.logo!==stream.logo){stopStream();await showStream(tvKey);}
+    }
+    if(connectionChanged || librariesChanged){
+      account1Keys=null;browseStack=[];
+      for(const id of ['continueWatching','recent','results','browseGrid'])$(id).replaceChildren();
+      $('search').value='';
+      for(const id of ['continueSection','recentSection','browseSection','searchSection'])$(id).classList.add('hidden');
+    }
+    if(payload.plexEnabled){
+      if(connectionChanged || !plexConnected)await connect();
+      else if(librariesChanged || Number(old.recentLimit)!==payload.recentLimit)await loadRecent();
+    }
+    updatePlexSearchVisibility();
+  }catch(e){
+    $('saveStatus').textContent=t("ui.191",{detail:e.message});
+    setStatus(e.message);
+  }finally{
+    settingsSaving=false;
+    $('connect').disabled=false;
+    $('closeSetup').disabled=false;
+    updateSettingsDirty();
+  }
+});
+$('search').addEventListener('input',e=>{
+  if($('setup').classList.contains('open'))return;
+  clearTimeout(searchTimer);
+  ++searchSequence;
+
+  const q = e.target.value.trim();
+
+  if(q.length === 1){
+    search('');
+    return;
+  }
+
+  searchTimer = setTimeout(()=>search(q),350);
+});
+
+// Chiude la ricerca Plex e ripristina la vista precedente.
+async function closePlexSearch(){
+  clearTimeout(searchTimer);
+
+  $('search').value='';
+  await search('');
+
+  await loadRecent();
+}
+
+$('closeSearchResults').addEventListener('click', closePlexSearch);
+
+$('closeSearchBrowse').addEventListener('click', closePlexSearch);
+
+// Chiude il player e arresta la sessione Plex; aggiorna le barre senza alterare ricerca o navigazione.
+async function closePlexPlayer(sendStopped=true, refreshRecent=true){
+  playbackQualityOverride = null;
+  updatePlexTracks(null);
+  plexTrackNotice('');
+  cancelNextEpisodeCountdown();
+
+  const resumeOffset = pendingResumeSeconds;
+
+  hideResumePrompt();
+
+  // Annulla eventuali avvii ancora in preparazione
+  window.plexStartGeneration = (window.plexStartGeneration || 0) + 1;
+
+  // Disattiva gli eventi del player prima di inviare STOPPED
+  const plexVideo = $('video');
+
+  plexVideo.onpause = null;
+  plexVideo.onplaying = null;
+  plexVideo.onended = null;
+
+  if(plexTimelineTimer){
+    clearInterval(plexTimelineTimer);
+    plexTimelineTimer = null;
+  }
+
+  plexVideo.pause();
+
+  // La stessa conclusione vale per chiusura, cambio contenuto e fine naturale.
+  await finishWatchSession(currentPlaybackItem,transcodeSessionId,plexVideo.currentTime || resumeOffset || 0,sendStopped);
+
+  currentPlaybackItem = null;
+  pendingResumeItem = null;
+  resumePreparation = null;
+
+  $('prevEpisodeBtn').style.display='none';
+  $('nextEpisodeBtn').style.display='none';
+
+  $('video').pause();
+  $('video').removeAttribute('src');
+  $('video').load();
+
+  window.plexStartGeneration = (window.plexStartGeneration || 0) + 1;
+
+  await stopPlexTranscode();
+
+  $('player').style.display='none';
+  updateHeaderStatus();
+
+  // Aggiorna i dati anche nelle viste di ricerca e navigazione, senza mostrarne le barre.
+  if(refreshRecent){
+    await loadRecent();
+  }
+}
+
+$('closePlayer').addEventListener('click', ()=>closePlexPlayer());
+
+$('prevEpisodeBtn').addEventListener('click',()=>{
+  navigateEpisode(-1);
+});
+
+$('nextEpisodeBtn').addEventListener('click',()=>{
+  navigateEpisode(1);
+});
+
+// --- Barra di stato contestuale: icone SVG inline e stato dei servizi ---
+const headerIcons={
+  idle:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  plex:'<path transform="translate(-5.14 -5.14) scale(.857)" fill="currentColor" stroke="none" d="M20,34h0A14,14,0,0,1,6,20H6A14,14,0,0,1,20,6h0A14,14,0,0,1,34,20h0A14,14,0,0,1,20,34Zm0-23.06H15.06L20,20l-4.94,9.06H20L25.76,20Z"/>',
+  tv:'<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m7 2 5 5 5-5"/>',
+  setup:'<path d="m9 3 1-2h4l1 2 3 2 2-.2 2 3.5-1.5 2v3l1.5 2-2 3.5-2-.2-3 2-1 2h-4l-1-2-3-2-2 .2-2-3.5 1.5-2v-3L2 8.3l2-3.5 2 .2z"/><circle cx="12" cy="12" r="3"/>'
+};
+let headerTvStatus=t("ui.089");
+let headerPlexConnecting=false;
+let headerLibraryKeys=[];
+// Deriva titolo e messaggio dalla vista attiva, senza modificare il player.
+function updateHeaderStatus(){
+  const view=document.querySelector('.channel.active')?.dataset.view;
+  let icon='idle', title='', message='';
+  if($('setup').classList.contains('open')){
+    icon='setup';title=t("ui.002");message=t("ui.090");
+  }else if(view==='plex' && appConfig?.plexEnabled){
+    icon='plex';title='PLEX';
+    if(currentPlaybackItem && $('player').style.display==='block' && !$('playerBar').classList.contains('resume-open')){
+      const q=playbackQuality();
+      const audio=plexTracks(currentPlaybackItem,2);
+      const track=audio.find(plexTrackSelected)||audio[0];
+      message=[q.split('-')[0],(TRANSCODE_PROFILES[q].bitrate/1000).toLocaleString(languageLocale)+' Mbps',track?.language||track?.languageCode||t("ui.091")].join(' · ');
+    }else if(headerPlexConnecting)message=t("ui.089");
+    else if(plexConnected){const n=headerLibraryKeys.filter(k=>includedIds().map(String).includes(k)).length;message=t("ui.169",{count:n});}
+    else message=base&&token?t("ui.092"):t("ui.093");
+  }else if(view && STREAMS[view]){
+    icon='tv';title=STREAMS[view].title.toUpperCase();message=headerTvStatus;
+  }else{
+    const plex=!!appConfig?.plexEnabled, tv=Object.keys(STREAMS).length>0;
+    message=plex&&tv?t("ui.094"):tv?t("ui.095"):plex?t("ui.096"):t("ui.097");
+  }
+  const svg=$('brandIcon');
+  if(svg.dataset.icon!==icon){svg.dataset.icon=icon;svg.innerHTML='<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+headerIcons[icon]+'</g>';}
+  if($('brandTitle').textContent!==title)$('brandTitle').textContent=title;
+  if($('headerStatus').textContent!==message){$('headerStatus').textContent=message;$('headerStatus').title=message;}
+}
+// Gli eventi del video TV distinguono caricamento, buffering e riproduzione.
+function setHeaderTvStatus(message){headerTvStatus=message;updateHeaderStatus();}
+for(const [event,message] of Object.entries({playing:"ui.098",waiting:"ui.099",stalled:"ui.099",pause:"ui.100",error:"ui.101",ended:"ui.102"})){
+  $('streamVideo').addEventListener(event,()=>{if($('streamPlayer').style.display==='block' && $('streamVideo').currentSrc)setHeaderTvStatus(t(message));});
+}
+
+// Sincronizza anche le variazioni di vista e del countdown già gestite dal player.
+const headerObserver=new MutationObserver(updateHeaderStatus);
+for(const el of [$('player'),$('playerBar'),$('setup'),...document.querySelectorAll('.channel')])headerObserver.observe(el,{attributes:true,attributeFilter:['class','style','hidden']});
+$('video').addEventListener('playing',updateHeaderStatus);
+// Inizializza l’applicazione al caricamento della pagina.
+async function initializeApp(){
+  try{
+    await loadLanguages();
+    await loadConfig();
+
+    // Mostra la pagina dopo l'applicazione del tema
+    document.documentElement.classList.add('theme-ready');
+    clearTimeout(themeSafetyTimer);
+
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        document.documentElement.classList.add('transitions-ready');
+      });
+    });    
+
+    await loadPlaylistStreams();
+    if(appConfig.plexEnabled&&base&&token)await connect();
+    else { document.querySelectorAll('.channel').forEach(b=>b.classList.remove('active')); updatePlexSearchVisibility(); }
+    if(!plexConnected&&!Object.keys(STREAMS).length)toggleSetup(true);
+
+  }catch(e){
+    // Ripristina la visibilità anche in caso di errore
+    document.documentElement.classList.add('theme-ready');
+    clearTimeout(themeSafetyTimer);
+
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        document.documentElement.classList.add('transitions-ready');
+      });
+    });
+
+    console.error('Errore inizializzazione:', e.message);
+    setStatus(t("ui.192",{detail:e.message}));
+    toggleSetup(true);
+  }
+}
+
+initializeApp();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/config.xml
+/config.xml.*
+*.log
+.env
+.DS_Store
+Thumbs.db

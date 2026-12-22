@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plexConfig>
+  <plexEnabled>0</plexEnabled>
+  <server></server>
+  <token></token>
+  <includedLibraries></includedLibraries>
+  <transcodeQuality>1080p-8</transcodeQuality>
+  <autoPlayNext>1</autoPlayNext>
+  <nextEpisodeCountdown>0</nextEpisodeCountdown>
+  <resumeCountdown>5</resumeCountdown>
+  <recentLimit>50</recentLimit>
+  <posterSize>132</posterSize>
+  <playlistUrl></playlistUrl>
+  <channels>
+    <channel slot="1">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="2">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="3">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="4">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="5">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="6">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="7">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="8">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="9">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+    <channel slot="10">
+      <enabled>0</enabled>
+      <tvgId></tvgId>
+      <name></name>
+      <url></url>
+      <logo></logo>
+    </channel>
+  </channels>
+
+  <svgLogos>
+
+    <!-- Custom SVG logos identified by TVG-ID.
+         Use currentColor to match the active theme.
+         Add new logo elements using the example below. -->
+
+    <logo tvg-id="logo.test"><![CDATA[
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 76">
+        <g fill="currentColor">
+          <path d="M2 2H10V26H28V34H2Z"/>
+          <path fill-rule="evenodd" d="M46 1C25 1 25 35 46 35C67 35 67 1 46 1ZM46 9C36 9 36 27 46 27C56 27 56 9 46 9Z"/>
+          <path d="M91 5L86 11C72 2 65 19 74 25C77 28 82 28 85 26V22H77V15H93V30C80 41 63 33 63 18C63 3 79 -4 91 5Z"/>
+          <path fill-rule="evenodd" d="M108 1C87 1 87 35 108 35C129 35 129 1 108 1ZM108 9C98 9 98 27 108 27C118 27 118 9 108 9Z"/>
+          <path d="M2 42H29V50H19.5V74H11.5V50H2Z"/>
+          <path d="M34 42H59V50H42V54H57V61H42V66H59V74H34Z"/>
+          <path d="M91 46L86 52C77 45 68 51 77 54L83 56C101 62 91 82 72 73L64 68L69 62C80 71 89 65 81 63L73 60C55 53 73 33 91 46Z"/>
+          <path d="M95 42H122V50H112.5V74H104.5V50H95Z"/>
+        </g>
+      </svg>
+    ]]></logo>
+
+  </svgLogos>
+
+  <activeLanguage>English</activeLanguage>
+  <activeTheme>plex-dark</activeTheme>
+
+  <themes>
+
+   <theme id="plex-dark" name="Plex (Default)" scheme="dark" font="IBM Plex Sans">
+      <colors>
+        <color name="bg" value="#101114" />
+        <color name="panel" value="#1B1D22" />
+        <color name="surface-soft" value="#292C33" />
+        <color name="text" value="#F5F5F5" />
+        <color name="muted" value="#AEB3BD" />
+        <color name="accent" value="#E5A00D" />
+        <color name="accent-hover" value="#F0B323" />
+        <color name="border" value="#2F333D" />
+        <color name="track" value="#393D47" />
+        <color name="input-bg" value="#252830" />
+        <color name="white" value="#FFFFFF" />
+        <color name="channel-bg" value="#252830" />
+        <color name="channel-text" value="#F5F5F5" />
+        <color name="channel-border" value="#393D47" />
+        <color name="channel-hover" value="#30343E" />
+        <color name="channel-hover-border" value="#4A5060" />
+        <color name="playerbar-bg" value="#1B1D22" />
+        <color name="small-bg" value="#343943" />
+        <color name="small-text" value="#FFFFFF" />
+        <color name="small-border" value="#444B57" />
+        <color name="small-hover" value="#414855" />
+        <color name="episode-bg" value="#343943" />
+        <color name="episode-text" value="#F5F5F5" />
+        <color name="episode-border" value="#515967" />
+        <color name="episode-hover" value="#414855" />
+        <color name="close-bg" value="#343943" />
+        <color name="close-text" value="#F5F5F5" />
+        <color name="close-border" value="#515967" />
+        <color name="close-hover" value="#414855" />
+      </colors>
+    </theme>
+
+    <theme id="azure" name="Azure" scheme="light" font="Manrope">
+      <colors>
+        <color name="bg" value="#F3F7FA" />
+        <color name="panel" value="#FFFFFF" />
+        <color name="surface-soft" value="#EAF2F7" />
+        <color name="text" value="#17324A" />
+        <color name="muted" value="#607789" />
+        <color name="accent" value="#00A8E0" />
+        <color name="accent-hover" value="#008FC2" />
+        <color name="border" value="#D5E3EC" />
+        <color name="track" value="#DCE7EE" />
+        <color name="input-bg" value="#F7FAFC" />
+        <color name="white" value="#FFFFFF" />
+        <color name="channel-bg" value="#EAF2F7" />
+        <color name="channel-text" value="#24445B" />
+        <color name="channel-border" value="#D5E3EC" />
+        <color name="channel-hover" value="#DCECF5" />
+        <color name="channel-hover-border" value="#B9D7E7" />
+        <color name="playerbar-bg" value="#FFFFFF" />
+        <color name="small-bg" value="#DCE7ED" />
+        <color name="small-text" value="#24445B" />
+        <color name="small-border" value="#B9CBD6" />
+        <color name="small-hover" value="#CCDCE5" />
+        <color name="episode-bg" value="#C7D8E2" />
+        <color name="episode-text" value="#23465C" />
+        <color name="episode-border" value="#A9C0CE" />
+        <color name="episode-hover" value="#B6CCD9" />
+        <color name="close-bg" value="#C7D8E2" />
+        <color name="close-text" value="#23465C" />
+        <color name="close-border" value="#A9C0CE" />
+        <color name="close-hover" value="#B6CCD9" />
+      </colors>
+    </theme>
+	
+    <theme id="netflix" name="Netflix" scheme="dark" font="Inter">
+        <colors>
+            <color name="bg" value="#141414" />
+            <color name="panel" value="#181818" />
+            <color name="surface-soft" value="#303030" />
+            <color name="text" value="#FFFFFF" />
+            <color name="muted" value="#B3B3B3" />
+            <color name="accent" value="#E50914" />
+            <color name="accent-hover" value="#B20710" />
+            <color name="border" value="#383838" />
+            <color name="track" value="#454545" />
+            <color name="input-bg" value="#292929" />
+            <color name="white" value="#FFFFFF" />
+            <color name="channel-bg" value="#292929" />
+            <color name="channel-text" value="#FFFFFF" />
+            <color name="channel-border" value="#454545" />
+            <color name="channel-hover" value="#383838" />
+            <color name="channel-hover-border" value="#666666" />
+            <color name="playerbar-bg" value="#181818" />
+            <color name="small-bg" value="#383838" />
+            <color name="small-text" value="#FFFFFF" />
+            <color name="small-border" value="#555555" />
+            <color name="small-hover" value="#4A4A4A" />
+            <color name="episode-bg" value="#383838" />
+            <color name="episode-text" value="#FFFFFF" />
+            <color name="episode-border" value="#666666" />
+            <color name="episode-hover" value="#4A4A4A" />
+            <color name="close-bg" value="#383838" />
+            <color name="close-text" value="#FFFFFF" />
+            <color name="close-border" value="#666666" />
+            <color name="close-hover" value="#4A4A4A" />
+        </colors>
+    </theme>
+	
+    <theme id="google" name="Google" scheme="light" font="Roboto">
+        <colors>
+            <color name="bg" value="#F8F9FA" />
+            <color name="panel" value="#FFFFFF" />
+            <color name="surface-soft" value="#F1F3F4" />
+            <color name="text" value="#202124" />
+            <color name="muted" value="#5F6368" />
+            <color name="accent" value="#4285F4" />
+            <color name="accent-hover" value="#3367D6" />
+            <color name="border" value="#DADCE0" />
+            <color name="track" value="#E8EAED" />
+            <color name="input-bg" value="#FFFFFF" />
+            <color name="white" value="#FFFFFF" />
+            <color name="channel-bg" value="#F1F3F4" />
+            <color name="channel-text" value="#202124" />
+            <color name="channel-border" value="#DADCE0" />
+            <color name="channel-hover" value="#E8EAED" />
+            <color name="channel-hover-border" value="#BDC1C6" />
+            <color name="playerbar-bg" value="#FFFFFF" />
+            <color name="small-bg" value="#E8EAED" />
+            <color name="small-text" value="#3C4043" />
+            <color name="small-border" value="#DADCE0" />
+            <color name="small-hover" value="#D2E3FC" />
+            <color name="episode-bg" value="#D2E3FC" />
+            <color name="episode-text" value="#174EA6" />
+            <color name="episode-border" value="#AECBFA" />
+            <color name="episode-hover" value="#AECBFA" />
+            <color name="close-bg" value="#D2E3FC" />
+            <color name="close-text" value="#174EA6" />
+            <color name="close-border" value="#AECBFA" />
+            <color name="close-hover" value="#AECBFA" />
+        </colors>
+    </theme>
+
+    <theme id="home-assistant" name="Home Assistant" scheme="dark" font="Roboto">
+        <colors>
+            <color name="bg" value="#111820" />
+            <color name="panel" value="#1C252D" />
+            <color name="surface-soft" value="#263640" />
+            <color name="text" value="#FFFFFF" />
+            <color name="muted" value="#B0BEC5" />
+            <color name="accent" value="#03A9F4" />
+            <color name="accent-hover" value="#039BE5" />
+            <color name="border" value="#37474F" />
+            <color name="track" value="#37474F" />
+            <color name="input-bg" value="#263238" />
+            <color name="white" value="#FFFFFF" />
+            <color name="channel-bg" value="#263238" />
+            <color name="channel-text" value="#ECEFF1" />
+            <color name="channel-border" value="#455A64" />
+            <color name="channel-hover" value="#37474F" />
+            <color name="channel-hover-border" value="#546E7A" />
+            <color name="playerbar-bg" value="#1C252D" />
+            <color name="small-bg" value="#37474F" />
+            <color name="small-text" value="#FFFFFF" />
+            <color name="small-border" value="#546E7A" />
+            <color name="small-hover" value="#455A64" />
+            <color name="episode-bg" value="#34566A" />
+            <color name="episode-text" value="#FFFFFF" />
+            <color name="episode-border" value="#03A9F4" />
+            <color name="episode-hover" value="#28718F" />
+            <color name="close-bg" value="#34566A" />
+            <color name="close-text" value="#FFFFFF" />
+            <color name="close-border" value="#03A9F4" />
+            <color name="close-hover" value="#28718F" />
+        </colors>
+    </theme>
+
+    <theme id="emerald" name="Emerald" scheme="dark" font="Manrope">
+      <colors>
+        <color name="bg" value="#081C16" />
+        <color name="panel" value="#123A2B" />
+        <color name="surface-soft" value="#1B4938" />
+        <color name="text" value="#F0FFF6" />
+        <color name="muted" value="#A8CDB9" />
+        <color name="accent" value="#20B779" />
+        <color name="accent-hover" value="#35D493" />
+        <color name="border" value="#285A45" />
+        <color name="track" value="#345F4B" />
+        <color name="input-bg" value="#102D21" />
+        <color name="white" value="#FFFFFF" />
+        <color name="channel-bg" value="#193D2D" />
+        <color name="channel-text" value="#F0FFF6" />
+        <color name="channel-border" value="#32664D" />
+        <color name="channel-hover" value="#24513B" />
+        <color name="channel-hover-border" value="#20B779" />
+        <color name="playerbar-bg" value="#123A2B" />
+        <color name="small-bg" value="#285A45" />
+        <color name="small-text" value="#FFFFFF" />
+        <color name="small-border" value="#3D795B" />
+        <color name="small-hover" value="#347052" />
+        <color name="episode-bg" value="#285A45" />
+        <color name="episode-text" value="#F0FFF6" />
+        <color name="episode-border" value="#3D795B" />
+        <color name="episode-hover" value="#347052" />
+        <color name="close-bg" value="#285A45" />
+        <color name="close-text" value="#F0FFF6" />
+        <color name="close-border" value="#3D795B" />
+        <color name="close-hover" value="#347052" />
+      </colors>
+    </theme>
+
+    <theme id="burgundy" name="Burgundy" scheme="dark" font="Viga">
+      <colors>
+        <color name="bg" value="#1B0B12" />
+        <color name="panel" value="#351522" />
+        <color name="surface-soft" value="#48202F" />
+        <color name="text" value="#FFF2F5" />
+        <color name="muted" value="#D0AAB5" />
+        <color name="accent" value="#B83250" />
+        <color name="accent-hover" value="#D74767" />
+        <color name="border" value="#603044" />
+        <color name="track" value="#684052" />
+        <color name="input-bg" value="#29101A" />
+        <color name="white" value="#FFFFFF" />
+        <color name="channel-bg" value="#401C2A" />
+        <color name="channel-text" value="#FFF2F5" />
+        <color name="channel-border" value="#683447" />
+        <color name="channel-hover" value="#542538" />
+        <color name="channel-hover-border" value="#B83250" />
+        <color name="playerbar-bg" value="#351522" />
+        <color name="small-bg" value="#603044" />
+        <color name="small-text" value="#FFFFFF" />
+        <color name="small-border" value="#80445A" />
+        <color name="small-hover" value="#744052" />
+        <color name="episode-bg" value="#603044" />
+        <color name="episode-text" value="#FFF2F5" />
+        <color name="episode-border" value="#80445A" />
+        <color name="episode-hover" value="#744052" />
+        <color name="close-bg" value="#603044" />
+        <color name="close-text" value="#FFF2F5" />
+        <color name="close-border" value="#80445A" />
+        <color name="close-hover" value="#744052" />
+      </colors>
+    </theme>
+
+    <theme id="copper" name="Copper" scheme="dark" font="Barlow">
+      <colors>
+        <color name="bg" value="#171513" />
+        <color name="panel" value="#302720" />
+        <color name="surface-soft" value="#40342A" />
+        <color name="text" value="#FFF7EE" />
+        <color name="muted" value="#C5B09B" />
+        <color name="accent" value="#C47A42" />
+        <color name="accent-hover" value="#DB9258" />
+        <color name="border" value="#594638" />
+        <color name="track" value="#655344" />
+        <color name="input-bg" value="#241E19" />
+        <color name="white" value="#FFFFFF" />
+        <color name="channel-bg" value="#392D23" />
+        <color name="channel-text" value="#FFF7EE" />
+        <color name="channel-border" value="#66503D" />
+        <color name="channel-hover" value="#4A392B" />
+        <color name="channel-hover-border" value="#C47A42" />
+        <color name="playerbar-bg" value="#302720" />
+        <color name="small-bg" value="#594638" />
+        <color name="small-text" value="#FFFFFF" />
+        <color name="small-border" value="#80634A" />
+        <color name="small-hover" value="#70543E" />
+        <color name="episode-bg" value="#594638" />
+        <color name="episode-text" value="#FFF7EE" />
+        <color name="episode-border" value="#80634A" />
+        <color name="episode-hover" value="#70543E" />
+        <color name="close-bg" value="#594638" />
+        <color name="close-text" value="#FFF7EE" />
+        <color name="close-border" value="#80634A" />
+        <color name="close-hover" value="#70543E" />
+      </colors>
+    </theme>
+
+    <theme id="neon-violet" name="Neon Violet" scheme="dark" font="Space Grotesk">
+      <colors>
+        <color name="bg" value="#130D20" />
+        <color name="panel" value="#251638" />
+        <color name="surface-soft" value="#35204D" />
+        <color name="text" value="#F8F0FF" />
+        <color name="muted" value="#C0AED6" />
+        <color name="accent" value="#9B59FF" />
+        <color name="accent-hover" value="#B47AFF" />
+        <color name="border" value="#51366E" />
+        <color name="track" value="#59456F" />
+        <color name="input-bg" value="#1D1230" />
+        <color name="white" value="#FFFFFF" />
+        <color name="channel-bg" value="#302044" />
+        <color name="channel-text" value="#F8F0FF" />
+        <color name="channel-border" value="#5A3D78" />
+        <color name="channel-hover" value="#402B59" />
+        <color name="channel-hover-border" value="#9B59FF" />
+        <color name="playerbar-bg" value="#251638" />
+        <color name="small-bg" value="#51366E" />
+        <color name="small-text" value="#FFFFFF" />
+        <color name="small-border" value="#76529B" />
+        <color name="small-hover" value="#654487" />
+        <color name="episode-bg" value="#51366E" />
+        <color name="episode-text" value="#F8F0FF" />
+        <color name="episode-border" value="#76529B" />
+        <color name="episode-hover" value="#654487" />
+        <color name="close-bg" value="#51366E" />
+        <color name="close-text" value="#F8F0FF" />
+        <color name="close-border" value="#76529B" />
+        <color name="close-hover" value="#654487" />
+      </colors>
+    </theme>
+	
+  </themes>
+</plexConfig>

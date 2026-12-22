@@ -1,0 +1,867 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plexTvLanguage version="1" locale="">
+  <entry id="ui.001">
+    <source>Settings</source>
+    <translation />
+  </entry>
+  <entry id="ui.002">
+    <source>SETTINGS</source>
+    <translation />
+  </entry>
+  <entry id="ui.003">
+    <source>Plex settings</source>
+    <translation />
+  </entry>
+  <entry id="ui.004">
+    <source>Enable</source>
+    <translation />
+  </entry>
+  <entry id="ui.005">
+    <source>Plex server URL</source>
+    <translation />
+  </entry>
+  <entry id="ui.006">
+    <source>Enter the Plex server address</source>
+    <translation />
+  </entry>
+  <entry id="ui.007">
+    <source>Plex token</source>
+    <translation />
+  </entry>
+  <entry id="ui.008">
+    <source>Enter a valid Plex token</source>
+    <translation />
+  </entry>
+  <entry id="ui.009">
+    <source>Connect</source>
+    <translation />
+  </entry>
+  <entry id="ui.010">
+    <source>Plex libraries to include</source>
+    <translation />
+  </entry>
+  <entry id="ui.011">
+    <source>Plex transcoding quality</source>
+    <translation />
+  </entry>
+  <entry id="ui.012">
+    <source>Autoplay</source>
+    <translation />
+  </entry>
+  <entry id="ui.013">
+    <source>Next episode countdown</source>
+    <translation />
+  </entry>
+  <entry id="ui.014">
+    <source>Immediately (Default)</source>
+    <translation />
+  </entry>
+  <entry id="ui.015">
+    <source>Disabled</source>
+    <translation />
+  </entry>
+  <entry id="ui.016">
+    <source>Resume countdown</source>
+    <translation />
+  </entry>
+  <entry id="ui.017">
+    <source>Maximum recently played items</source>
+    <translation />
+  </entry>
+  <entry id="ui.018">
+    <source>Poster size</source>
+    <translation />
+  </entry>
+  <entry id="ui.019">
+    <source>Small (100 px)</source>
+    <translation />
+  </entry>
+  <entry id="ui.020">
+    <source>Normal (132 px - Default)</source>
+    <translation />
+  </entry>
+  <entry id="ui.021">
+    <source>Large (160 px)</source>
+    <translation />
+  </entry>
+  <entry id="ui.022">
+    <source>Extra large (190 px)</source>
+    <translation />
+  </entry>
+  <entry id="ui.023">
+    <source>TV streaming settings</source>
+    <translation />
+  </entry>
+  <entry id="ui.024">
+    <source>IPTV playlist URL (M3U)</source>
+    <translation />
+  </entry>
+  <entry id="ui.025">
+    <source>M3U playlist address</source>
+    <translation />
+  </entry>
+  <entry id="ui.026">
+    <source>Load playlist</source>
+    <translation />
+  </entry>
+  <entry id="ui.027">
+    <source>Select channel from playlist</source>
+    <translation />
+  </entry>
+  <entry id="ui.028">
+    <source>Search name or TVG-ID</source>
+    <translation />
+  </entry>
+  <entry id="ui.029">
+    <source>Search channel</source>
+    <translation />
+  </entry>
+  <entry id="ui.030">
+    <source>Close</source>
+    <translation />
+  </entry>
+  <entry id="ui.031">
+    <source>Theme selection</source>
+    <translation />
+  </entry>
+  <entry id="ui.032">
+    <source>Theme changes are previewed immediately. They are saved only when you select “Save and close”.</source>
+    <translation />
+  </entry>
+  <entry id="ui.033">
+    <source>Save and close</source>
+    <translation />
+  </entry>
+  <entry id="ui.034">
+    <source>Close without saving</source>
+    <translation />
+  </entry>
+  <entry id="ui.035">
+    <source>Playback</source>
+    <translation />
+  </entry>
+  <entry id="ui.036">
+    <source>Resume</source>
+    <translation />
+  </entry>
+  <entry id="ui.037">
+    <source>Start over</source>
+    <translation />
+  </entry>
+  <entry id="ui.038">
+    <source>Previous</source>
+    <translation />
+  </entry>
+  <entry id="ui.039">
+    <source>Next</source>
+    <translation />
+  </entry>
+  <entry id="ui.040">
+    <source>Playback settings</source>
+    <translation />
+  </entry>
+  <entry id="ui.041">
+    <source>Close player</source>
+    <translation />
+  </entry>
+  <entry id="ui.042">
+    <source>Track selection</source>
+    <translation />
+  </entry>
+  <entry id="ui.043">
+    <source>Continue watching</source>
+    <translation />
+  </entry>
+  <entry id="ui.044">
+    <source>Recently played</source>
+    <translation />
+  </entry>
+  <entry id="ui.045">
+    <source>Content</source>
+    <translation />
+  </entry>
+  <entry id="ui.046">
+    <source>Back</source>
+    <translation />
+  </entry>
+  <entry id="ui.047">
+    <source>Search results</source>
+    <translation />
+  </entry>
+  <entry id="ui.048">
+    <source>Connecting to Plex…</source>
+    <translation />
+  </entry>
+  <entry id="ui.049">
+    <source>INFORMATION</source>
+    <translation />
+  </entry>
+  <entry id="ui.050">
+    <source>Content selection</source>
+    <translation />
+  </entry>
+  <entry id="ui.051">
+    <source>Search</source>
+    <translation />
+  </entry>
+  <entry id="ui.052">
+    <source>Search Plex content</source>
+    <translation />
+  </entry>
+  <entry id="ui.053">
+    <source>Channel name</source>
+    <translation />
+  </entry>
+  <entry id="ui.054">
+    <source>Stream URL</source>
+    <translation />
+  </entry>
+  <entry id="ui.055">
+    <source>Select from playlist</source>
+    <translation />
+  </entry>
+  <entry id="ui.056">
+    <source>No channels found</source>
+    <translation />
+  </entry>
+  <entry id="ui.057">
+    <source>UNSAVED CHANGES</source>
+    <translation />
+  </entry>
+  <entry id="ui.058">
+    <source>TV shows</source>
+    <translation />
+  </entry>
+  <entry id="ui.059">
+    <source>Movies</source>
+    <translation />
+  </entry>
+  <entry id="ui.060">
+    <source>Episodes</source>
+    <translation />
+  </entry>
+  <entry id="ui.061">
+    <source>Season</source>
+    <translation />
+  </entry>
+  <entry id="ui.062">
+    <source>Poster</source>
+    <translation />
+  </entry>
+  <entry id="ui.063">
+    <source>Options</source>
+    <translation />
+  </entry>
+  <entry id="ui.064">
+    <source>Info</source>
+    <translation />
+  </entry>
+  <entry id="ui.065">
+    <source>Mark as watched</source>
+    <translation />
+  </entry>
+  <entry id="ui.066">
+    <source>Mark as unwatched</source>
+    <translation />
+  </entry>
+  <entry id="ui.067">
+    <source>Go to TV show</source>
+    <translation />
+  </entry>
+  <entry id="ui.068">
+    <source>Go to season</source>
+    <translation />
+  </entry>
+  <entry id="ui.069">
+    <source>Loading information…</source>
+    <translation />
+  </entry>
+  <entry id="ui.070">
+    <source>Watched</source>
+    <translation />
+  </entry>
+  <entry id="ui.071">
+    <source>Critics</source>
+    <translation />
+  </entry>
+  <entry id="ui.072">
+    <source>Audience</source>
+    <translation />
+  </entry>
+  <entry id="ui.073">
+    <source>Subtitles</source>
+    <translation />
+  </entry>
+  <entry id="ui.074">
+    <source>None</source>
+    <translation />
+  </entry>
+  <entry id="ui.075">
+    <source>Director</source>
+    <translation />
+  </entry>
+  <entry id="ui.076">
+    <source>No results.</source>
+    <translation />
+  </entry>
+  <entry id="ui.077">
+    <source>Searching…</source>
+    <translation />
+  </entry>
+  <entry id="ui.078">
+    <source>PLAYBACK SETTINGS</source>
+    <translation />
+  </entry>
+  <entry id="ui.079">
+    <source>QUALITY SETTINGS</source>
+    <translation />
+  </entry>
+  <entry id="ui.080">
+    <source>AUDIO SETTINGS</source>
+    <translation />
+  </entry>
+  <entry id="ui.081">
+    <source>SUBTITLE SETTINGS</source>
+    <translation />
+  </entry>
+  <entry id="ui.082">
+    <source>QUALITY</source>
+    <translation />
+  </entry>
+  <entry id="ui.083">
+    <source>AUDIO TRACK</source>
+    <translation />
+  </entry>
+  <entry id="ui.084">
+    <source>SUBTITLES</source>
+    <translation />
+  </entry>
+  <entry id="ui.085">
+    <source>Unavailable</source>
+    <translation />
+  </entry>
+  <entry id="ui.086">
+    <source>Off</source>
+    <translation />
+  </entry>
+  <entry id="ui.087">
+    <source>Changing track…</source>
+    <translation />
+  </entry>
+  <entry id="ui.088">
+    <source>Changing quality…</source>
+    <translation />
+  </entry>
+  <entry id="ui.089">
+    <source>Connecting…</source>
+    <translation />
+  </entry>
+  <entry id="ui.090">
+    <source>Plex and TV configuration</source>
+    <translation />
+  </entry>
+  <entry id="ui.091">
+    <source>Language unavailable</source>
+    <translation />
+  </entry>
+  <entry id="ui.092">
+    <source>Server unreachable</source>
+    <translation />
+  </entry>
+  <entry id="ui.093">
+    <source>Configure the Plex server</source>
+    <translation />
+  </entry>
+  <entry id="ui.094">
+    <source>Select Plex or a TV channel</source>
+    <translation />
+  </entry>
+  <entry id="ui.095">
+    <source>Select a TV channel</source>
+    <translation />
+  </entry>
+  <entry id="ui.096">
+    <source>Select Plex</source>
+    <translation />
+  </entry>
+  <entry id="ui.097">
+    <source>Open settings to get started</source>
+    <translation />
+  </entry>
+  <entry id="ui.098">
+    <source>Live streaming</source>
+    <translation />
+  </entry>
+  <entry id="ui.099">
+    <source>Buffering…</source>
+    <translation />
+  </entry>
+  <entry id="ui.100">
+    <source>Streaming paused</source>
+    <translation />
+  </entry>
+  <entry id="ui.101">
+    <source>Streaming error</source>
+    <translation />
+  </entry>
+  <entry id="ui.102">
+    <source>Streaming ended</source>
+    <translation />
+  </entry>
+  <entry id="ui.103">
+    <source>Reconnecting…</source>
+    <translation />
+  </entry>
+  <entry id="ui.104">
+    <source>Press Play to start</source>
+    <translation />
+  </entry>
+  <entry id="ui.105">
+    <source>Connection timed out.</source>
+    <translation />
+  </entry>
+  <entry id="ui.106">
+    <source>Enter a valid Plex URL and token.</source>
+    <translation />
+  </entry>
+  <entry id="ui.107">
+    <source>Could not connect to Plex. Check the server address and token.</source>
+    <translation />
+  </entry>
+  <entry id="ui.108">
+    <source>Invalid Plex server response.</source>
+    <translation />
+  </entry>
+  <entry id="ui.109">
+    <source>Timed out; outcome not confirmed.</source>
+    <translation />
+  </entry>
+  <entry id="ui.110">
+    <source>Connection failed; outcome not confirmed.</source>
+    <translation />
+  </entry>
+  <entry id="ui.111">
+    <source>Connection error</source>
+    <translation />
+  </entry>
+  <entry id="ui.112">
+    <source>Configuration loading timed out (5 seconds).</source>
+    <translation />
+  </entry>
+  <entry id="ui.113">
+    <source>config.xml contains no valid themes.</source>
+    <translation />
+  </entry>
+  <entry id="ui.114">
+    <source>Could not save configuration.</source>
+    <translation />
+  </entry>
+  <entry id="ui.115">
+    <source>Identifier unavailable</source>
+    <translation />
+  </entry>
+  <entry id="ui.116">
+    <source>Content not found</source>
+    <translation />
+  </entry>
+  <entry id="ui.117">
+    <source>Metadata unavailable</source>
+    <translation />
+  </entry>
+  <entry id="ui.118">
+    <source>Enter the Plex server address.</source>
+    <translation />
+  </entry>
+  <entry id="ui.119">
+    <source>Enter the Plex token.</source>
+    <translation />
+  </entry>
+  <entry id="ui.120">
+    <source>Loading history…</source>
+    <translation />
+  </entry>
+  <entry id="ui.121">
+    <source>No recent playback found.</source>
+    <translation />
+  </entry>
+  <entry id="ui.122">
+    <source>No content available.</source>
+    <translation />
+  </entry>
+  <entry id="ui.123">
+    <source>Video stream not found for this item.</source>
+    <translation />
+  </entry>
+  <entry id="ui.124">
+    <source>Invalid duration or resume position.</source>
+    <translation />
+  </entry>
+  <entry id="ui.125">
+    <source>Invalid Plex item.</source>
+    <translation />
+  </entry>
+  <entry id="ui.126">
+    <source>Starting Plex transcoding…</source>
+    <translation />
+  </entry>
+  <entry id="ui.127">
+    <source>Could not start video. Try again.</source>
+    <translation />
+  </entry>
+  <entry id="ui.128">
+    <source>Plex playback using transcoding.</source>
+    <translation />
+  </entry>
+  <entry id="ui.129">
+    <source>Transcoding ready: press Play in the player.</source>
+    <translation />
+  </entry>
+  <entry id="ui.130">
+    <source>This browser does not support HLS for Plex transcoding.</source>
+    <translation />
+  </entry>
+  <entry id="ui.131">
+    <source>Stream did not start within 20 seconds.</source>
+    <translation />
+  </entry>
+  <entry id="ui.132">
+    <source>Episode ended. Could not identify the show to find the next episode.</source>
+    <translation />
+  </entry>
+  <entry id="ui.133">
+    <source>Episode ended. No further episodes available.</source>
+    <translation />
+  </entry>
+  <entry id="ui.134">
+    <source>The next episode was already started.</source>
+    <translation />
+  </entry>
+  <entry id="ui.135">
+    <source>Episode ended: starting the next episode…</source>
+    <translation />
+  </entry>
+  <entry id="ui.136">
+    <source>No further episodes.</source>
+    <translation />
+  </entry>
+  <entry id="ui.137">
+    <source>This is the first episode of the show.</source>
+    <translation />
+  </entry>
+  <entry id="ui.138">
+    <source>Connection interrupted: attempting to restore streaming…</source>
+    <translation />
+  </entry>
+  <entry id="ui.139">
+    <source>Recovering video stream…</source>
+    <translation />
+  </entry>
+  <entry id="ui.140">
+    <source>Could not restore streaming. Reload the channel.</source>
+    <translation />
+  </entry>
+  <entry id="ui.141">
+    <source>Loading HLS stream…</source>
+    <translation />
+  </entry>
+  <entry id="ui.142">
+    <source>General settings</source>
+    <translation />
+  </entry>
+  <entry id="ui.143">
+    <source>Language</source>
+    <translation />
+  </entry>
+  <entry id="ui.144">
+    <source>Interface language</source>
+    <translation />
+  </entry>
+  <entry id="ui.145">
+    <source>3 seconds</source>
+    <translation />
+  </entry>
+  <entry id="ui.146">
+    <source>5 seconds</source>
+    <translation />
+  </entry>
+  <entry id="ui.147">
+    <source>10 seconds</source>
+    <translation />
+  </entry>
+  <entry id="ui.148">
+    <source>15 seconds</source>
+    <translation />
+  </entry>
+  <entry id="ui.149">
+    <source>30 seconds</source>
+    <translation />
+  </entry>
+  <entry id="ui.150">
+    <source>10 items</source>
+    <translation />
+  </entry>
+  <entry id="ui.151">
+    <source>20 items</source>
+    <translation />
+  </entry>
+  <entry id="ui.152">
+    <source>30 items</source>
+    <translation />
+  </entry>
+  <entry id="ui.153">
+    <source>50 items</source>
+    <translation />
+  </entry>
+  <entry id="ui.154">
+    <source>100 items</source>
+    <translation />
+  </entry>
+  <entry id="ui.155">
+    <source>5 seconds (Default)</source>
+    <translation />
+  </entry>
+  <entry id="ui.156">
+    <source>50 items (Default)</source>
+    <translation />
+  </entry>
+  <entry id="ui.157">
+    <source>480p – 1.5 Mbps</source>
+    <translation />
+  </entry>
+  <entry id="ui.158">
+    <source>Scan library {library}</source>
+    <translation />
+  </entry>
+  <entry id="ui.159">
+    <source>Requesting scan: {library}…</source>
+    <translation />
+  </entry>
+  <entry id="ui.160">
+    <source>Scan request accepted: {library}.</source>
+    <translation />
+  </entry>
+  <entry id="ui.161">
+    <source>Plex connected · {count} libraries found</source>
+    <translation />
+  </entry>
+  <entry id="ui.162">
+    <source>In progress · {percent}%</source>
+    <translation />
+  </entry>
+  <entry id="ui.163">
+    <source>Resume from {time}</source>
+    <translation />
+  </entry>
+  <entry id="ui.164">
+    <source>Resuming in {seconds} seconds</source>
+    <translation />
+  </entry>
+  <entry id="ui.165">
+    <source>{count} episodes</source>
+    <translation />
+  </entry>
+  <entry id="ui.166">
+    <source>Channel {number}</source>
+    <translation />
+  </entry>
+  <entry id="ui.167">
+    <source>Enable slot {number}</source>
+    <translation />
+  </entry>
+  <entry id="ui.168">
+    <source>Select channel slot {number}</source>
+    <translation />
+  </entry>
+  <entry id="ui.169">
+    <source>Server connected · {count} libraries</source>
+    <translation />
+  </entry>
+  <entry id="ui.170">
+    <source>Playlist loaded · {count} channels</source>
+    <translation />
+  </entry>
+  <entry id="ui.171">
+    <source>Next episode in {seconds} seconds</source>
+    <translation />
+  </entry>
+  <entry id="ui.172">
+    <source>{minutes} min remaining</source>
+    <translation />
+  </entry>
+  <entry id="ui.173">
+    <source>Season {number}</source>
+    <translation />
+  </entry>
+  <entry id="ui.174">
+    <source>Episode {number}</source>
+    <translation />
+  </entry>
+  <entry id="ui.175">
+    <source>Untitled</source>
+    <translation />
+  </entry>
+  <entry id="ui.176">
+    <source>Identifier unavailable</source>
+    <translation />
+  </entry>
+  <entry id="ui.177">
+    <source>Search movies or shows…</source>
+    <translation />
+  </entry>
+  <entry id="ui.178">
+    <source>Press Play to start streaming.</source>
+    <translation />
+  </entry>
+  <entry id="ui.179">
+    <source>This browser does not support HLS playback on this device.</source>
+    <translation />
+  </entry>
+  <entry id="ui.180">
+    <source>Channel URL not found. Check the playlist or enter an alternative URL.</source>
+    <translation />
+  </entry>
+  <entry id="ui.181">
+    <source>Could not update watch status: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.182">
+    <source>Could not open content: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.183">
+    <source>Could not retrieve information: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.184">
+    <source>Could not resume content: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.185">
+    <source>Search error: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.186">
+    <source>Quality change failed: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.187">
+    <source>Could not open content: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.188">
+    <source>Could not restart content: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.189">
+    <source>Episode change error: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.190">
+    <source>Could not start content: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.191">
+    <source>Operation failed: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="ui.192">
+    <source>Configuration unavailable: {detail}</source>
+    <translation />
+  </entry>
+  <entry id="content.info">
+    <source>Information</source>
+    <translation></translation>
+  </entry>
+  <entry id="count.unfinished.one">
+    <source>{count} unfinished item.</source>
+    <translation></translation>
+  </entry>
+  <entry id="count.unfinished.other">
+    <source>{count} unfinished items.</source>
+    <translation></translation>
+  </entry>
+  <entry id="count.completed.one">
+    <source>{count} completed item.</source>
+    <translation></translation>
+  </entry>
+  <entry id="count.completed.other">
+    <source>{count} completed items.</source>
+    <translation></translation>
+  </entry>
+  <entry id="count.recent.one">
+    <source>{count} recently played item.</source>
+    <translation></translation>
+  </entry>
+  <entry id="count.recent.other">
+    <source>{count} recently played items.</source>
+    <translation></translation>
+  </entry>
+  <entry id="count.episodes.one">
+    <source>{count} episode</source>
+    <translation></translation>
+  </entry>
+  <entry id="track.unknown">
+    <source>Track {id}</source>
+    <translation></translation>
+  </entry>
+  <entry id="track.forced">
+    <source>Forced</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.plex.http">
+    <source>Plex returned HTTP {status}</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.connect">
+    <source>Connection failed: {detail}. Check the Plex address and token.</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.track">
+    <source>Track change failed: {detail}</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.next">
+    <source>Episode ended, but the next episode could not start: {detail}</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.retry">
+    <source>{detail} Retrying…</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.playlist.url">
+    <source>Invalid playlist URL</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.playlist.format">
+    <source>Invalid M3U playlist</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.config.http">
+    <source>Could not read config.php (HTTP {status})</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.prepare">
+    <source>Plex rejected preparation ({status}): {detail}</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.transcode">
+    <source>Plex rejected transcoding ({status}): {detail}</source>
+    <translation></translation>
+  </entry>
+  <entry id="error.paused">
+    <source>Plex rejected PAUSED ({status}).</source>
+    <translation></translation>
+  </entry>
+  <entry id="plex.missing">
+    <source>To use Plex, enter the server address and token in Settings.</source>
+    <translation></translation>
+  </entry>
+  <entry id="content.movie">
+    <source>Movie</source>
+    <translation></translation>
+  </entry>
+  <entry id="content.show">
+    <source>TV show</source>
+    <translation></translation>
+  </entry>
+</plexTvLanguage>
