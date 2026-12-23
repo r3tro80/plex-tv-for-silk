@@ -7,7 +7,11 @@ $configFile = __DIR__ . '/config.xml';
 // Configurazione iniziale predefinita
 $defaultConfig = <<<'XML'
 <?xml version="1.0" encoding="UTF-8"?>
-<plexConfig>
+<piumastreamConfig>
+
+  <activeLanguage>English</activeLanguage>
+  <activeTheme>piuma-dark</activeTheme>
+
   <plexEnabled>0</plexEnabled>
   <server></server>
   <token></token>
@@ -94,9 +98,12 @@ $defaultConfig = <<<'XML'
 
   <svgLogos>
 
-    <!-- Custom SVG logos identified by TVG-ID.
-         Use currentColor to match the active theme.
-         Add new logo elements using the example below. -->
+    <!-- Optional custom SVG logos: add one logo element per identifier here,
+         with the SVG markup inside CDATA, as shown in the example below.
+         TV logos are selected by matching tvg-id to the channel's TVG-ID.
+         Use the reserved tvg-id="plex" for the Plex source button.
+         If the Plex SVG is missing or invalid, the button displays PLEX.
+         Use currentColor to match the active theme. -->
 
     <logo tvg-id="logo.test"><![CDATA[
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 76">
@@ -115,12 +122,43 @@ $defaultConfig = <<<'XML'
 
   </svgLogos>
 
-  <activeLanguage>English</activeLanguage>
-  <activeTheme>plex-dark</activeTheme>
-
   <themes>
 
-   <theme id="plex-dark" name="Plex (Default)" scheme="dark" font="IBM Plex Sans">
+    <theme id="piuma-dark" name="piumaStream (Default)" scheme="dark" font="Inter">
+      <colors>
+        <color name="bg" value="#25292E" />
+        <color name="panel" value="#2C3137" />
+        <color name="surface-soft" value="#343A41" />
+        <color name="text" value="#F2F4F5" />
+        <color name="muted" value="#BCC2C7" />
+        <color name="accent" value="#43C2D6" />
+        <color name="accent-hover" value="#65D2E2" />
+        <color name="border" value="#454D55" />
+        <color name="track" value="#48515A" />
+        <color name="input-bg" value="#30363D" />
+        <color name="white" value="#10272D" />
+        <color name="channel-bg" value="#373D44" />
+        <color name="channel-text" value="#F2F4F5" />
+        <color name="channel-border" value="#454D55" />
+        <color name="channel-hover" value="#424B53" />
+        <color name="channel-hover-border" value="#64717B" />
+        <color name="playerbar-bg" value="#2C3137" />
+        <color name="small-bg" value="#373D44" />
+        <color name="small-text" value="#F2F4F5" />
+        <color name="small-border" value="#454D55" />
+        <color name="small-hover" value="#424B53" />
+        <color name="episode-bg" value="#373D44" />
+        <color name="episode-text" value="#F2F4F5" />
+        <color name="episode-border" value="#454D55" />
+        <color name="episode-hover" value="#424B53" />
+        <color name="close-bg" value="#373D44" />
+        <color name="close-text" value="#F2F4F5" />
+        <color name="close-border" value="#454D55" />
+        <color name="close-hover" value="#424B53" />
+      </colors>
+    </theme>
+
+    <theme id="plex-dark" name="Plex" scheme="dark" font="IBM Plex Sans">
       <colors>
         <color name="bg" value="#101114" />
         <color name="panel" value="#1B1D22" />
@@ -427,7 +465,7 @@ $defaultConfig = <<<'XML'
     </theme>
 	
   </themes>
-</plexConfig>
+</piumastreamConfig>
 XML;
 
 // Crea config.xml soltanto se non esiste
@@ -495,43 +533,155 @@ $xml = stream_get_contents($handle);
 flock($handle, LOCK_UN);
 fclose($handle);
 
-if ($xml === false || strpos($xml, '<plexConfig') === false || strpos($xml, '</plexConfig>') === false) {
+if ($xml === false || strpos($xml, '<piumastreamConfig>') === false || strpos($xml, '</piumastreamConfig>') === false) {
     http_response_code(500);
-    echo json_encode(['error' => 'Il file config.xml non sembra valido.']);
+    echo json_encode(['error' => 'Il file config.xml non sembra valido: la radice deve essere piumastreamConfig.']);
     exit;
 }
 
-$themes = [];
+// Legge le definizioni dei temi anche dalla configurazione predefinita.
+function readThemes(string $xml): array {
+    $themes = [];
 
-if (preg_match_all('~<theme\\b([^>]*)>(.*?)</theme>~si', $xml, $themeMatches, PREG_SET_ORDER)) {
-    foreach ($themeMatches as $themeMatch) {
-        $colors = [];
+    if (preg_match_all('~<theme\\b([^>]*)>(.*?)</theme>~si', $xml, $themeMatches, PREG_SET_ORDER)) {
+        foreach ($themeMatches as $themeMatch) {
+            $colors = [];
 
-        if (preg_match_all('~<color\\b([^>]*)/?>~si', $themeMatch[2], $colorMatches, PREG_SET_ORDER)) {
-            foreach ($colorMatches as $colorMatch) {
-                $name = xmlAttribute($colorMatch[1], 'name');
-                $value = xmlAttribute($colorMatch[1], 'value');
+            if (preg_match_all('~<color\\b([^>]*)/?>~si', $themeMatch[2], $colorMatches, PREG_SET_ORDER)) {
+                foreach ($colorMatches as $colorMatch) {
+                    $name = xmlAttribute($colorMatch[1], 'name');
+                    $value = xmlAttribute($colorMatch[1], 'value');
 
-                if ($name !== '' && preg_match('/^[a-z0-9-]+$/', $name) && preg_match('/^#[0-9a-fA-F]{6}$/', $value)) {
-                    $colors[$name] = $value;
+                    if ($name !== '' && preg_match('/^[a-z0-9-]+$/', $name) && preg_match('/^#[0-9a-fA-F]{6}$/', $value)) {
+                        $colors[$name] = $value;
+                    }
                 }
             }
-        }
 
-        $themes[] = [
-            'id' => xmlAttribute($themeMatch[1], 'id'),
-            'name' => xmlAttribute($themeMatch[1], 'name'),
-            'scheme' => xmlAttribute($themeMatch[1], 'scheme') ?: 'light',
-            'font' => xmlAttribute($themeMatch[1], 'font') ?: 'Arial',
-            'colors' => $colors
-        ];
+            $themes[] = [
+                'id' => xmlAttribute($themeMatch[1], 'id'),
+                'name' => xmlAttribute($themeMatch[1], 'name'),
+                'scheme' => xmlAttribute($themeMatch[1], 'scheme') ?: 'light',
+                'font' => xmlAttribute($themeMatch[1], 'font') ?: 'Arial',
+                'colors' => $colors
+            ];
+        }
     }
+    return $themes;
 }
+
+$themes = readThemes($xml);
 
 if (!$themes) {
     http_response_code(500);
     echo json_encode(['error' => 'Nel file config.xml non è definito alcun tema.']);
     exit;
+}
+
+// Rende disponibile il nuovo tema anche con un config.xml precedente.
+// Le preferenze, i colori personalizzati e gli identificativi esistenti restano invariati.
+$defaultThemes = readThemes($defaultConfig);
+$themeIds = array_column($themes, 'id');
+if (!in_array('piuma-dark', $themeIds, true)) {
+    foreach ($defaultThemes as $defaultTheme) {
+        if ($defaultTheme['id'] === 'piuma-dark') {
+            array_unshift($themes, $defaultTheme);
+            break;
+        }
+    }
+}
+
+foreach ($themes as &$theme) {
+    // Aggiorna soltanto le palette standard delle bozze precedenti.
+    // Una palette personalizzata nel config.xml privato resta invariata.
+    if ($theme['id'] === 'piuma-dark') {
+        $previousPalettes = [
+            [
+                'bg' => '#0E1117',
+                'panel' => '#171E26',
+                'surface-soft' => '#22323A',
+                'text' => '#F5F5F5',
+                'muted' => '#ABBFC4',
+                'accent' => '#12DDF0',
+                'accent-hover' => '#50E9F7',
+                'border' => '#30434C',
+                'track' => '#364B54',
+                'input-bg' => '#202B33',
+                'white' => '#08232B',
+                'channel-bg' => '#1C2831',
+                'channel-text' => '#F5F5F5',
+                'channel-border' => '#354A53',
+                'channel-hover' => '#263A42',
+                'channel-hover-border' => '#4C6570',
+                'playerbar-bg' => '#171E26',
+                'small-bg' => '#26363F',
+                'small-text' => '#F5F5F5',
+                'small-border' => '#40555E',
+                'small-hover' => '#344852',
+                'episode-bg' => '#26363F',
+                'episode-text' => '#F5F5F5',
+                'episode-border' => '#40555E',
+                'episode-hover' => '#344852',
+                'close-bg' => '#26363F',
+                'close-text' => '#F5F5F5',
+                'close-border' => '#40555E',
+                'close-hover' => '#344852'
+            ],
+            [
+                'bg' => '#0E1117',
+                'panel' => '#171E26',
+                'surface-soft' => '#22323A',
+                'text' => '#F5F5F5',
+                'muted' => '#ABBFC4',
+                'accent' => '#00CFB4',
+                'accent-hover' => '#27E0C6',
+                'border' => '#30434C',
+                'track' => '#364B54',
+                'input-bg' => '#202B33',
+                'white' => '#062720',
+                'channel-bg' => '#1C2831',
+                'channel-text' => '#F5F5F5',
+                'channel-border' => '#354A53',
+                'channel-hover' => '#263A42',
+                'channel-hover-border' => '#4C6570',
+                'playerbar-bg' => '#171E26',
+                'small-bg' => '#26363F',
+                'small-text' => '#F5F5F5',
+                'small-border' => '#40555E',
+                'small-hover' => '#344852',
+                'episode-bg' => '#26363F',
+                'episode-text' => '#F5F5F5',
+                'episode-border' => '#40555E',
+                'episode-hover' => '#344852',
+                'close-bg' => '#26363F',
+                'close-text' => '#F5F5F5',
+                'close-border' => '#40555E',
+                'close-hover' => '#344852'
+            ]
+        ];
+        foreach ($previousPalettes as $previousPalette) {
+            if (array_map('strtoupper', $theme['colors']) == $previousPalette) {
+                foreach ($defaultThemes as $defaultTheme) {
+                    if ($defaultTheme['id'] === 'piuma-dark') {
+                        $theme['colors'] = $defaultTheme['colors'];
+                        break;
+                    }
+                }
+                break;
+            }
+        }
+    }
+    // Mantiene il nome Plex anche nelle installazioni con la precedente etichetta.
+    if ($theme['id'] === 'plex-dark' && in_array($theme['name'], ['Plex (Default)', 'Amber (Legacy)'], true)) {
+        $theme['name'] = 'Plex';
+    }
+}
+unset($theme);
+
+// Il tema nuovo è il fallback; un tema già selezionato viene rispettato.
+$activeTheme = xmlTextValue($xml, 'activeTheme');
+if (!in_array($activeTheme, array_column($themes, 'id'), true)) {
+    $activeTheme = 'piuma-dark';
 }
 
 $allowedTranscodeQualities = [
@@ -567,13 +717,15 @@ for ($i=1;$i<=10;$i++) {
     }
     $channels[]=$slot;
 }
-// Archivio SVG facoltativo, mantenuto separato dagli slot.
+// Legge tutti i loghi SVG personali per TVG-ID; "plex" è riservato alla sorgente Plex.
 $svgLogos = [];
 if (preg_match('~<svgLogos\b[^>]*>(.*?)</svgLogos>~s', $xml, $section)) {
     if (preg_match_all('~<logo\b([^>]*)>\s*<!\[CDATA\[(.*?)\]\]>\s*</logo>~s', $section[1], $matches, PREG_SET_ORDER)) {
         foreach ($matches as $match) {
             $id = trim(xmlAttribute($match[1], 'tvg-id'));
-            if ($id !== '') $svgLogos[$id] = trim($match[2]);
+            if ($id !== '') {
+                $svgLogos[$id] = trim($match[2]);
+            }
         }
     }
 }
@@ -593,6 +745,6 @@ echo json_encode([
     'channels' => $channels,
     'svgLogos' => (object)$svgLogos,
     'activeLanguage' => xmlTextValue($xml, 'activeLanguage') ?: 'English',
-    'activeTheme' => xmlTextValue($xml, 'activeTheme'),
+    'activeTheme' => $activeTheme,
     'themes' => $themes
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

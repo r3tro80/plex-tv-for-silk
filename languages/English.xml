@@ -357,8 +357,8 @@
     <translation>Connecting…</translation>
   </entry>
   <entry id="ui.090">
-    <source>Plex and TV configuration</source>
-    <translation>Plex and TV configuration</translation>
+    <source>piumaStream configuration</source>
+    <translation>piumaStream configuration</translation>
   </entry>
   <entry id="ui.091">
     <source>Language unavailable</source>
@@ -875,5 +875,21 @@
   <entry id="fullscreen.error">
     <source>Fullscreen is not available in this browser.</source>
     <translation>Fullscreen is not available in this browser.</translation>
+  </entry>
+  <entry id="brand.disclaimer">
+    <source>Independent open-source project. Not affiliated with, endorsed by or sponsored by Plex or Amazon.</source>
+    <translation>Independent open-source project. Not affiliated with, endorsed by or sponsored by Plex or Amazon.</translation>
+  </entry>
+  <entry id="brand.trademarks">
+    <source>Third-party trademarks belong to their respective owners and are referenced only to identify compatibility.</source>
+    <translation>Third-party trademarks belong to their respective owners and are referenced only to identify compatibility.</translation>
+  </entry>
+  <entry id="brand.network">
+    <source>For trusted private networks only. Do not expose this application directly to the Internet.</source>
+    <translation>For trusted private networks only. Do not expose this application directly to the Internet.</translation>
+  </entry>
+  <entry id="theme.piuma">
+    <source>piumaStream (Default)</source>
+    <translation>piumaStream (Default)</translation>
   </entry>
 </plexTvLanguage>

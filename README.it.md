@@ -1,55 +1,18 @@
-# Plex & TV per Amazon Silk
+# piumaStream
 
 Interfaccia web multilingua per Plex e TV in diretta, installabile sul proprio server e pensata per Amazon Echo Show e il browser Amazon Silk, utilizzabile anche su smartphone, tablet e browser desktop.
 
-[Scarica ultima release](https://github.com/r3tro80/plex-tv-for-silk/releases/latest) · Licenza MIT
+Website: https://r3tro80.github.io/piumastream/ · Repository: `piumastream`.
 
 [English](README.md) · [Novità](CHANGELOG.md) · [Sicurezza](SECURITY.md)
 
 ## Funzioni
 
-Ricerca e navigazione Plex, continua a guardare, riprodotti di recente, ripresa, autoplay, qualità di transcodifica, audio e sottotitoli, stato di visione, informazioni e scansione librerie. Dieci slot TV configurabili, importazione M3U, nove temi e cinque lingue.
-
-## Schermate
-
-Fotografie reali di Plex & TV in esecuzione su Amazon Echo Show con Silk:
-
-| TV in diretta su Echo Show | Riproduzione Plex su Echo Show |
-|---|---|
-| <a href="screenshots/11-echo-show-live-tv.webp"><img src="screenshots/11-echo-show-live-tv.webp" alt="TV in diretta su Echo Show" width="420"></a> | <a href="screenshots/12-echo-show-plex.webp"><img src="screenshots/12-echo-show-plex.webp" alt="Riproduzione Plex su Echo Show" width="420"></a> |
-
-### Interfaccia browser
-
-| Libreria Plex e cronologia | Riproduzione episodio Plex |
-|---|---|
-| <a href="screenshots/01-plex-home.webp"><img src="screenshots/01-plex-home.webp" alt="Libreria Plex e cronologia" width="420"></a> | <a href="screenshots/03-plex-player.webp"><img src="screenshots/03-plex-player.webp" alt="Riproduzione episodio Plex" width="420"></a> |
-
-| TV in diretta su desktop | Impostazioni e temi |
-|---|---|
-| <a href="screenshots/05-live-tv-desktop.webp"><img src="screenshots/05-live-tv-desktop.webp" alt="TV in diretta su desktop" width="420"></a> | <a href="screenshots/02-settings.webp"><img src="screenshots/02-settings.webp" alt="Impostazioni e temi" width="420"></a> |
-
-<details>
-<summary>Altre schermate</summary>
-
-| Informazioni film | Impostazioni di riproduzione |
-|---|---|
-| <a href="screenshots/07-content-information.webp"><img src="screenshots/07-content-information.webp" alt="Informazioni film" width="420"></a> | <a href="screenshots/08-playback-settings.webp"><img src="screenshots/08-playback-settings.webp" alt="Impostazioni di riproduzione" width="420"></a> |
-
-| TV in diretta — Rai 1 | TV in finestra compatta |
-|---|---|
-| <a href="screenshots/04-live-tv-rai.webp"><img src="screenshots/04-live-tv-rai.webp" alt="TV in diretta — Rai 1" width="420"></a> | <a href="screenshots/06-live-tv-compact.webp"><img src="screenshots/06-live-tv-compact.webp" alt="TV in finestra compatta" width="420"></a> |
-
-| Player Plex compatto | Layout responsive stretto |
-|---|---|
-| <a href="screenshots/09-compact-player.webp"><img src="screenshots/09-compact-player.webp" alt="Player Plex compatto" width="420"></a> | <a href="screenshots/10-mobile-layout.webp"><img src="screenshots/10-mobile-layout.webp" alt="Layout responsive stretto" width="420"></a> |
-
-</details>
-
-Le schermate sono illustrative; locandine, loghi e fotogrammi appartengono ai rispettivi titolari dei diritti. I dati di connessione sono oscurati.
+Ricerca e navigazione Plex, continua a guardare, riprodotti di recente, ripresa, autoplay, qualità di transcodifica, audio e sottotitoli, stato di visione, informazioni e scansione librerie. Dieci slot TV configurabili, importazione M3U, dieci temi e cinque lingue. Menu delle locandine con effetto pagina ripiegata (grafica 48 px, area tattile 44 px) e comando fullscreen dell’intera pagina.
 
 ## Installazione
 
-Scaricare `Plex-TV-for-Silk-v1.0.0.zip` dalla sezione Releases del repository, quando disponibile.
+Scaricare `piumaStream-v1.1.0.zip` dalla sezione Releases del repository.
 
 1. Copiare i file in una cartella dedicata del server web con PHP (consigliato PHP 8.2).
 2. Copiare `config.example.xml` in `config.xml` oppure lasciare che `config.php` lo crei al primo avvio. Consentire al processo PHP la scrittura necessaria.
@@ -57,12 +20,30 @@ Scaricare `Plex-TV-for-Silk-v1.0.0.zip` dalla sezione Releases del repository, q
 4. Aprire `index.html` tramite HTTP/HTTPS, non come file locale.
 5. Configurare Plex e/o i canali TV dalle impostazioni e salvare.
 
-Non sono inclusi token personali o flussi TV. Utilizzare solo sorgenti autorizzate. Il browser deve raggiungere il server Plex e i flussi; CORS, HTTPS, DRM e codec possono limitare la riproduzione. HLS.js e font sono caricati da CDN esterne.
+Solo per reti private fidate: non esporre direttamente l’applicazione su Internet. Non sono inclusi token personali o flussi TV. Utilizzare solo sorgenti autorizzate. Il browser deve raggiungere il server Plex e i flussi; CORS, HTTPS, DRM e codec possono limitare la riproduzione. HLS.js e font sono caricati da CDN esterne.
 
 ## Traduzioni
 
-Usare `translator-template.xml`, impostare il locale e compilare le traduzioni senza modificare ID, source e segnaposto. Salvare il file nella cartella `languages/`. Inglese come lingua di fallback.
+Usare `translator-template.xml`, impostare il locale e compilare le traduzioni senza modificare ID, source e segnaposto. Salvare il file nella cartella `languages/`. Inglese come lingua di fallback. I titoli e le trame dei contenuti rimangono nella lingua dei metadati della libreria Plex.
+
+## Screenshot
+
+Screenshot reali della versione 1.1.0 e fotografie di un Echo Show fisico. Gli esempi mostrano un’installazione configurata privatamente; loghi, locandine e contenuti di terzi non sono distribuiti come risorse dell’applicazione. Indirizzi del server e dei flussi oscurati.
+
+![Home desktop – tema piumaStream](docs/assets/screenshots/01-home-desktop.webp)
+
+![Home su Echo Show reale](docs/assets/screenshots/11-echo-show-home.webp)
+
+[Informazioni contenuto – tema Azure](docs/assets/screenshots/02-content-information.webp) · [Riproduzione Plex – tema Azure](docs/assets/screenshots/03-plex-playback.webp) · [TV in diretta – tema Azure](docs/assets/screenshots/04-live-tv.webp) · [Impostazioni e temi – tema Netflix (valori privati oscurati)](docs/assets/screenshots/05-settings.webp) · [Serie e stagioni – tema Netflix](docs/assets/screenshots/06-series-browsing.webp) · [Layout orizzontale compatto](docs/assets/screenshots/07-tablet-layout.webp) · [Layout verticale smartphone](docs/assets/screenshots/08-mobile-layout.webp) · [Slot TV e playlist (indirizzi dei flussi oscurati)](docs/assets/screenshots/09-tv-settings.webp) · [Riproduzione Plex su Echo Show reale](docs/assets/screenshots/10-echo-show-playback.webp)
 
 ## Licenza
 
-Il codice originale del progetto è distribuito con [licenza MIT](LICENSE). Le risorse di terzi mantengono le rispettive licenze. Progetto indipendente, non affiliato a Plex, Amazon o emittenti. Marchi e risorse di terzi appartengono ai rispettivi titolari. I loghi delle emittenti della configurazione privata non sono inclusi in attesa di verifica dei diritti.
+Il codice originale del progetto è distribuito con [licenza MIT](LICENSE). Le risorse di terzi mantengono le rispettive licenze. piumaStream è un progetto indipendente e open source, non affiliato, approvato o sponsorizzato da Plex o Amazon. Plex, Amazon, Echo Show, Amazon Silk e gli altri marchi e risorse di terzi appartengono ai rispettivi proprietari e i marchi sono citati solo per indicare la compatibilità. I loghi delle emittenti della configurazione privata non sono inclusi in attesa di verifica dei diritti.
+
+## Aggiornamento dalla 1.0.0
+
+Eseguire un backup dell’applicazione e conservare il proprio `config.xml` privato. Prima dell’avvio rinominare manualmente i tag di apertura e chiusura della radice in `piumastreamConfig` e, se desiderato, spostare `activeLanguage` e `activeTheme` in cima come nell’esempio. Se il logo Plex di una versione preliminare usa `id="plex"`, sostituirlo con `tvg-id="plex"`. Sostituire i file pubblici e aggiungere `assets/` e `manifest.webmanifest`. Il tema grafite e azzurro tenue è il predefinito delle nuove installazioni; la selezione già salvata viene rispettata. Per cambiarla selezionare **piumaStream (Predefinito)** nelle impostazioni e salvare. Il vecchio tema è disponibile come **Plex**, con lo stesso ID XML. Nessuna migrazione di credenziali o contenuti. Il manifest dichiara icone e avvio standalone; installabilità e fullscreen dipendono dal browser e dal contesto sicuro. Non è previsto un service worker offline.
+
+### Loghi SVG personalizzati facoltativi
+
+Nella sezione `svgLogos` del proprio `config.xml`, aggiungere un elemento `logo` per ogni SVG utilizzando l'attributo `tvg-id` e inserendo il codice SVG nel CDATA. I loghi televisivi sono selezionati in base al TVG-ID del canale. L'identificativo riservato `tvg-id="plex"` indica il logo facoltativo del pulsante Plex; se assente o non valido, compare PLEX. Consultare `config.example.xml` per il formato. Utilizzare esclusivamente SVG autorizzati e non pubblicare la configurazione privata.

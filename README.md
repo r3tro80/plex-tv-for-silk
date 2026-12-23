@@ -1,8 +1,8 @@
-# Plex & TV for Amazon Silk
+# piumaStream
 
 A lightweight, multilingual, self-hosted web interface for Plex Media Server and live TV, designed for Amazon Echo Show and the Amazon Silk browser, also compatible with tablets, smartphones and desktop browsers.
 
-[Download latest release](https://github.com/r3tro80/plex-tv-for-silk/releases/latest) · MIT License
+Website: https://r3tro80.github.io/piumastream/ · Repository: `piumastream`.
 
 [Italiano](README.it.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
@@ -12,46 +12,11 @@ A lightweight, multilingual, self-hosted web interface for Plex Media Server and
 - Movie and episode playback, resume, next episode and autoplay.
 - Selectable transcoding quality, audio and subtitles.
 - Watch-state controls, content information and library refresh.
+- Compact folded-corner content menu (48 px artwork, 44 px touch target).
+- Full-page fullscreen toggle with browser-dependent support.
 - Ten configurable live TV slots, M3U import and individual stream URLs.
-- Responsive layout, nine themes and five interface languages: English, Italian, French, German and Spanish.
+- Responsive layout, ten themes and five interface languages: English, Italian, French, German and Spanish.
 - PHP-backed configuration and XML-based translations.
-
-## Screenshot
-
-Real photographs of Plex & TV running on Amazon Echo Show with Silk:
-
-| Live TV on Echo Show | Plex playback on Echo Show |
-|---|---|
-| <a href="screenshots/11-echo-show-live-tv.webp"><img src="screenshots/11-echo-show-live-tv.webp" alt="Live TV on Echo Show" width="420"></a> | <a href="screenshots/12-echo-show-plex.webp"><img src="screenshots/12-echo-show-plex.webp" alt="Plex playback on Echo Show" width="420"></a> |
-
-### Browser interface
-
-| Plex library and viewing history | Plex episode player |
-|---|---|
-| <a href="screenshots/01-plex-home.webp"><img src="screenshots/01-plex-home.webp" alt="Plex library and viewing history" width="420"></a> | <a href="screenshots/03-plex-player.webp"><img src="screenshots/03-plex-player.webp" alt="Plex episode player" width="420"></a> |
-
-| Live TV on desktop | Settings and themes |
-|---|---|
-| <a href="screenshots/05-live-tv-desktop.webp"><img src="screenshots/05-live-tv-desktop.webp" alt="Live TV on desktop" width="420"></a> | <a href="screenshots/02-settings.webp"><img src="screenshots/02-settings.webp" alt="Settings and themes" width="420"></a> |
-
-<details>
-<summary>More screenshots</summary>
-
-| Movie information | Playback settings |
-|---|---|
-| <a href="screenshots/07-content-information.webp"><img src="screenshots/07-content-information.webp" alt="Movie information" width="420"></a> | <a href="screenshots/08-playback-settings.webp"><img src="screenshots/08-playback-settings.webp" alt="Playback settings" width="420"></a> |
-
-| Live TV — Rai 1 | Live TV in a compact browser window |
-|---|---|
-| <a href="screenshots/04-live-tv-rai.webp"><img src="screenshots/04-live-tv-rai.webp" alt="Live TV — Rai 1" width="420"></a> | <a href="screenshots/06-live-tv-compact.webp"><img src="screenshots/06-live-tv-compact.webp" alt="Live TV in a compact browser window" width="420"></a> |
-
-| Compact Plex player | Narrow responsive layout |
-|---|---|
-| <a href="screenshots/09-compact-player.webp"><img src="screenshots/09-compact-player.webp" alt="Compact Plex player" width="420"></a> | <a href="screenshots/10-mobile-layout.webp"><img src="screenshots/10-mobile-layout.webp" alt="Narrow responsive layout" width="420"></a> |
-
-</details>
-
-Screenshots are illustrative; media artwork, channel logos and video frames belong to their respective rights holders. Connection details are hidden.
 
 ## Requirements
 
@@ -59,7 +24,7 @@ A PHP-enabled web server (PHP 8.2 recommended), a modern browser, and a reachabl
 
 ## Installation
 
-Download `Plex-TV-for-Silk-v1.0.0.zip` from the repository Releases section when available.
+Download `piumaStream-v1.1.0.zip` from the repository Releases section.
 
 1. Copy the application files to a dedicated directory on your PHP web server (for example QNAP Web Station or an equivalent PHP hosting setup).
 2. Copy `config.example.xml` to `config.xml` if you want to initialize manually; otherwise `config.php` creates defaults on first use. Grant the PHP process only the necessary write permissions.
@@ -73,7 +38,7 @@ The browser must be able to reach Plex and the streams. CORS, mixed-content rest
 
 **How can I watch Plex on Amazon Echo Show using Silk?**
 
-Host Plex & TV on a PHP-enabled web server, open its address in Amazon Silk, and configure your reachable Plex Media Server in Settings. This is an independent browser-based interface, not an official Plex app or Alexa skill. Playback depends on browser and server capabilities.
+Host piumaStream on a PHP-enabled web server, open its address in Amazon Silk, and configure your reachable Plex Media Server in Settings. This is an independent browser-based interface, not an official Plex app or Alexa skill. Playback depends on browser and server capabilities.
 
 **Can I watch live TV on Echo Show?**
 
@@ -87,6 +52,24 @@ No. The responsive interface is also designed for smartphones, tablets and deskt
 
 Copy `translator-template.xml` into `languages/` under the desired display name, set its `locale`, and fill in the `translation` elements. Preserve IDs, source strings and placeholders such as `{count}`. The language selector discovers valid XML files automatically. English is the fallback. Plex metadata is requested in the selected locale where supported; stored titles and summaries remain as supplied by Plex.
 
+## Screenshots
+
+Actual screenshots of version 1.1.0 and photographs of a physical Echo Show. Examples show a privately configured instance; third-party logos, artwork and media are not supplied as application assets. Private server and stream values are hidden.
+
+![Desktop home – piumaStream theme](docs/assets/screenshots/01-home-desktop.webp)
+
+![Home on a real Echo Show](docs/assets/screenshots/11-echo-show-home.webp)
+
+[Content information – Azure theme](docs/assets/screenshots/02-content-information.webp) · [Plex playback – Azure theme](docs/assets/screenshots/03-plex-playback.webp) · [Live TV – Azure theme](docs/assets/screenshots/04-live-tv.webp) · [Settings and themes – Netflix theme (private values hidden)](docs/assets/screenshots/05-settings.webp) · [Series and seasons – Netflix theme](docs/assets/screenshots/06-series-browsing.webp) · [Compact landscape layout](docs/assets/screenshots/07-tablet-layout.webp) · [Portrait smartphone layout](docs/assets/screenshots/08-mobile-layout.webp) · [TV slots and playlist settings (stream addresses hidden)](docs/assets/screenshots/09-tv-settings.webp) · [Plex playback on a real Echo Show](docs/assets/screenshots/10-echo-show-playback.webp)
+
 ## License and attribution
 
-Original project code is licensed under the [MIT License](LICENSE). Third-party assets are not relicensed. Plex & TV is an independent project, not affiliated with Plex, Amazon or broadcasters. Their trademarks and third-party assets remain their owners' property. HLS.js and fonts are subject to their own licenses. Broadcaster SVG artwork from the private installation is not included in the example configuration pending rights review.
+Original project code is licensed under the [MIT License](LICENSE). Third-party assets are not relicensed. piumaStream is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Plex or Amazon. Plex, Amazon, Echo Show, Amazon Silk and other third-party trademarks remain the property of their respective owners and are referenced only to identify compatibility. HLS.js and fonts are subject to their own licenses. Broadcaster SVG artwork from the private installation is not included in the example configuration pending rights review.
+
+## Updating from 1.0.0
+
+Back up the application and keep your existing private `config.xml`. Before starting, manually rename its opening and closing root tags to `piumastreamConfig` and, if desired, move `activeLanguage` and `activeTheme` to the top as shown in the example. If a preliminary Plex SVG uses `id="plex"`, change it to `tvg-id="plex"`. Replace the public application files and add `assets/` and `manifest.webmanifest`. The new graphite and soft cyan theme is the default for clean installs; existing selections remain unchanged. Select **piumaStream (Default)** in Settings and save to switch. The former amber palette remains available as **Plex** (the existing XML ID is retained). No migration of media or credentials is required. The manifest declares the icons and standalone launch mode; installation and fullscreen support depend on the browser and secure-context requirements. No offline service worker is included.
+
+### Optional custom SVG logos
+
+Add one `logo` element inside `svgLogos` for each custom SVG, using the `tvg-id` attribute and placing the SVG markup inside CDATA. TV logos are selected by matching the channel's TVG-ID. The reserved `tvg-id="plex"` identifies the optional Plex source logo; if it is missing or invalid, the button displays PLEX. See `config.example.xml` for the format. Only use authorized SVG artwork and do not publish private configuration files.

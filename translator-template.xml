@@ -357,7 +357,7 @@
     <translation />
   </entry>
   <entry id="ui.090">
-    <source>Plex and TV configuration</source>
+    <source>piumaStream configuration</source>
     <translation />
   </entry>
   <entry id="ui.091">
@@ -875,5 +875,21 @@
   <entry id="fullscreen.error">
     <source>Fullscreen is not available in this browser.</source>
     <translation></translation>
+  </entry>
+  <entry id="brand.disclaimer">
+    <source>Independent open-source project. Not affiliated with, endorsed by or sponsored by Plex or Amazon.</source>
+    <translation />
+  </entry>
+  <entry id="brand.trademarks">
+    <source>Third-party trademarks belong to their respective owners and are referenced only to identify compatibility.</source>
+    <translation />
+  </entry>
+  <entry id="brand.network">
+    <source>For trusted private networks only. Do not expose this application directly to the Internet.</source>
+    <translation />
+  </entry>
+  <entry id="theme.piuma">
+    <source>piumaStream (Default)</source>
+    <translation />
   </entry>
 </plexTvLanguage>

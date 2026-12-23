@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Plex &amp; TV</title>
+<title>piumaStream</title>
+<meta name="application-name" content="piumaStream">
+<meta name="theme-color" content="#43C2D6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <script>
   const themeSafetyTimer = setTimeout(()=>{
     document.documentElement.classList.add('theme-ready');
@@ -26,35 +30,36 @@ html:not(.transitions-ready) *{
 
 :root{
   color-scheme: dark;
-  --bg: #101114;
-  --panel: #1B1D22;
-  --surface-soft: #292C33;
-  --text: #F5F5F5;
-  --muted: #AEB3BD;
-  --accent: #E5A00D;
-  --accent-hover: #F0B323;
-  --border: #2F333D;
-  --track: #393D47;
-  --input-bg: #252830;
-  --white: #FFFFFF;
-  --channel-bg: #252830;
-  --channel-text: #F5F5F5;
-  --channel-border: #393D47;
-  --channel-hover: #30343E;
-  --channel-hover-border: #4A5060;
-  --playerbar-bg: #1B1D22;
-  --small-bg: #343943;
-  --small-text: #FFFFFF;
-  --small-border: #444B57;
-  --small-hover: #414855;
-  --episode-bg: #343943;
-  --episode-text: #F5F5F5;
-  --episode-border: #515967;
-  --episode-hover: #414855;
-  --close-bg: #343943;
-  --close-text: #F5F5F5;
-  --close-border: #515967;
-  --close-hover: #414855;
+  --bg: #25292E;
+  --panel: #2C3137;
+  --surface-soft: #343A41;
+  --text: #F2F4F5;
+  --muted: #BCC2C7;
+  --accent: #43C2D6;
+  --accent-hover: #65D2E2;
+  --border: #454D55;
+  --track: #48515A;
+  --input-bg: #30363D;
+  /* Colore del testo sui controlli accentati (chiave storica dei temi XML). */
+  --white: #10272D;
+  --channel-bg: #373D44;
+  --channel-text: #F2F4F5;
+  --channel-border: #454D55;
+  --channel-hover: #424B53;
+  --channel-hover-border: #64717B;
+  --playerbar-bg: #2C3137;
+  --small-bg: #373D44;
+  --small-text: #F2F4F5;
+  --small-border: #454D55;
+  --small-hover: #424B53;
+  --episode-bg: #373D44;
+  --episode-text: #F2F4F5;
+  --episode-border: #454D55;
+  --episode-hover: #424B53;
+  --close-bg: #373D44;
+  --close-text: #F2F4F5;
+  --close-border: #454D55;
+  --close-hover: #424B53;
   --poster-size: 132px;
   --shadow: 4px 5px 8px rgba(0,0,0,.25);
 }
@@ -99,7 +104,7 @@ input{
 
 input:focus{
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0,168,224,.13);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 button{
@@ -152,48 +157,79 @@ header{
 
 .brand{
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1.4fr) minmax(max-content,1fr);
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: center;
-  gap: 12px;
-  font-size: 25px;
+  column-gap: 14px;
+  row-gap: 6px;
+  font-size: clamp(18px, 2.2vw, 25px);
   font-weight: 700;
-  letter-spacing: .5px;
-  margin-bottom: 0;
+  letter-spacing: .2px;
   color: var(--text);
 }
 
 .brand-name{
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
+  gap: 8px;
+  white-space: nowrap;
 }
 
-/* Icona contestuale e messaggio centrato rispetto all'intero header. */
+/* Marchio fisso e informazioni contestuali raggruppate a sinistra. */
 
 #brandIcon{
-  color: var(--accent);
-  width: 24px;
+  width: 29px;
   height: 24px;
-  flex: 0 0 24px;
+  flex: 0 0 29px;
+}
+
+.brand-word{
+  white-space: nowrap;
+}
+
+.brand-word-accent{
+  color: #43C2D6;
+}
+
+.header-context{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--border);
+  letter-spacing: 0;
 }
 
 #brandTitle{
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 45%;
+  font-size: clamp(13px, 1.6vw, 18px);
+  font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+#brandTitle:empty{
+  display: none;
+}
+
 #headerStatus{
+  flex: 1 1 auto;
   color: var(--muted);
-  font-size: clamp(12px,1.5vw,17px);
+  font-size: clamp(12px, 1.3vw, 16px);
   font-weight: 400;
-  letter-spacing: 0;
-  text-align: center;
   min-width: 0;
   overflow: hidden;
+  text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+#brandTitle:not(:empty) + #headerStatus{
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--border);
 }
 
 #headerDateTime{
@@ -327,15 +363,21 @@ header{
   border-color: var(--accent);
 }
 
-.channel-logo{
-  display: block;
-  width: auto;
-  height: 38px;
-  max-width: 100%;
-  object-fit: contain;
+/* Sorgente Plex con logo personale facoltativo e ricerca integrata */
+
+.plex-source-name{
+  font-size: clamp(17px, 2.2vw, 25px);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
-/* Pulsante Plex e ricerca integrata */
+.plex-source-logo{
+  display: block;
+  width: auto;
+  height: clamp(25px, 3.4vw, 38px);
+  max-width: 100%;
+  max-height: 100%;
+}
 
 .plex-tab{
   padding: 6px 10px;
@@ -495,7 +537,7 @@ header{
 
 .setupgrid select:focus{
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0,168,224,.13);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .setupgrid select:disabled{
@@ -1020,6 +1062,25 @@ header{
   min-height: 34px;
 }
 
+/* Informazioni sul progetto, mantenute nel pannello impostazioni. */
+
+.project-attribution{
+  margin-top: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.project-attribution strong{
+  color: var(--text);
+}
+
+.project-attribution p{
+  margin: 4px 0;
+}
+
 /* 07. Player Plex e TV */
 
 /* Contenitore video e barra comune */
@@ -1517,10 +1578,6 @@ video{
     flex-basis: clamp(54px, 8vw, 88px);
   }
 
-  .plex-tab .channel-logo{
-    height: clamp(25px, 3.4vw, 38px);
-  }
-
   .plex-tab .searchrow input{
     width: 100%;
     height: clamp(32px, 3.8vw, 42px);
@@ -1559,26 +1616,35 @@ video{
   }
 
   .brand{
+    grid-template-columns: minmax(0, 1fr) auto;
     font-size: 20px;
-    gap: 8px;
-    margin-bottom: 0;
+    column-gap: 8px;
+    row-gap: 6px;
   }
 
   .brand-name{
+    grid-row: 1;
+    grid-column: 1;
     gap: 6px;
   }
 
-  /* In verticale rimangono soltanto icona, titolo e orologio. */
+  /* Sui telefoni il titolo e lo stato scendono insieme sotto il marchio. */
 
-  .brand{
-    grid-template-columns: minmax(0,1fr) auto;
+  .header-context{
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    gap: 8px;
   }
 
-  #headerStatus{
-    display: none;
+  #brandTitle:not(:empty) + #headerStatus{
+    padding-inline-start: 8px;
   }
 
   #headerDateTime{
+    grid-row: 1;
+    grid-column: 2;
     font-size: 14px;
     gap: 8px;
   }
@@ -1644,11 +1710,7 @@ video{
     padding: 0;
   }
 
-  .channel-logo{
-    height: 32px;
-  }
-
-  .plex-tab .channel-logo{
+  .plex-source-logo{
     height: 28px;
   }
 
@@ -1888,6 +1950,31 @@ video{
   }
 }
 
+/* Su schermi piccoli il marchio lascia spazio all’orologio. */
+@media (max-width:430px) and (orientation:portrait){
+  .brand{
+    font-size: clamp(14px, 4vw, 18px);
+    letter-spacing: 0;
+    column-gap: 5px;
+    row-gap: 5px;
+  }
+
+  #brandIcon{
+    width: 23px;
+    height: 20px;
+    flex-basis: 23px;
+  }
+
+  #headerDateTime{
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  #currentTime{
+    font-size: 17px;
+  }
+}
+
 /* Ultima risorsa per viewport eccezionalmente stretti: niente pulsanti tagliati. */
 
 @media (max-width:350px){
@@ -1918,17 +2005,17 @@ video{
   visibility: hidden;
 }
 
-/* Menu contestuale: area tattile quadrata da 100 px,
-   arco circolare concavo con gradiente radiale inverso
-   e colore determinato dallo stato di visione. */
+/* Menu contestuale con effetto pagina ripiegata,
+   ombra sulla locandina e area tattile da 44 px.
+   Il colore del triangolo indica lo stato di visione. */
 
 .content-more{
   --menu-fill: #000;
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 100px;
-  height: 100px;
+  width: 44px;
+  height: 44px;
   min-height: 0;
   padding: 0;
   border: 0;
@@ -1937,8 +2024,9 @@ video{
   color: white;
   display: grid;
   place-items: center;
-  cursor: pointer;
+  cursor: help;
   box-shadow: none;
+  overflow: visible;
 }
 
 .content-more.is-watched{
@@ -1946,10 +2034,14 @@ video{
 }
 
 .content-more svg{
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
   display: block;
-  filter: none;
+  border-bottom-right-radius: 9px;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -1957,6 +2049,7 @@ video{
 .content-more:active{
   background: transparent;
   box-shadow: none;
+  transform: none;
 }
 
 .content-menu{
@@ -2141,11 +2234,14 @@ video{
 <header>
   <div class="brand">
     <div class="brand-name">
-      <svg id="brandIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
-      <span id="brandTitle"></span>
+      <img id="brandIcon" src="assets/feather.svg" alt="" width="29" height="24">
+      <span class="brand-word">piuma<span class="brand-word-accent">Stream</span></span>
     </div>
-    <!-- Stato sintetico della sezione attiva -->
-    <span id="headerStatus" role="status"></span>
+    <!-- Titolo contestuale e stato, accanto al marchio -->
+    <div class="header-context">
+      <span id="brandTitle"></span>
+      <span id="headerStatus" role="status"></span>
+    </div>
     <div id="headerDateTime">
       <span id="currentDate"></span>
       <strong id="currentTime"></strong>
@@ -2164,22 +2260,8 @@ video{
 <div class="toolbar">
   <nav class="channels" aria-label="Content selection" data-i18n-aria-label="ui.050">
     <div class="channel plex-tab active" data-view="plex">
-      <button class="plex-tab-main" id="plexTabBtn" type="button" title="PLEX">
-        <svg
-          class="channel-logo"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 971 453"
-          role="img"
-          aria-label="Plex">
-          <g fill="currentColor">
-            <path d="M161.29 80.92C122.45 80.92 97.1 92.25 75.52 118.69V89.56H0V448.82C0 448.82 1.53 449.54 5.14 450.32C10.74 451.52 38.34 457.89 58.97 440.24C76.82 424.97 80.92 407.29 80.92 386.93V335C102.5 358.19 127.31 367.91 161.84 367.91C236.28 367.91 293.46 307.49 293.46 227.11C293.46 141.34 238.43 80.92 161.29 80.92ZM144.57 293.46C106.8 293.46 76.6 262.18 76.6 223.87C76.6 185.56 107.35 156.44 144.57 156.44C181.79 156.44 212.54 186.11 212.54 224.41C212.54 262.71 182.87 293.46 144.57 293.46Z"/>
-            <path d="M398.88 219.32C398.88 250.43 403.34 288.16 434.01 329.44C434.61 330.25 436.28 332.26 436.28 332.26C423.88 353.54 406.23 367.86 385.78 367.86C369.64 367.86 352.85 359.32 339.73 344.44C325.7 328.53 317.98 307.75 317.98 286.12V0H398.91L398.88 219.32Z"/>
-            <path d="M709.23 228.19C709.23 144.04 647.73 80.92 566.81 80.92C485.89 80.92 426.56 145.12 426.56 225.49C426.56 305.86 489.67 367.91 568.43 367.91C625.61 367.91 674.7 333.92 700.05 275.12H617.52C617.52 275.12 615.45 277.23 613.74 278.89C596.48 295.08 584.61 300.47 564.11 300.47C532.28 300.47 508.55 279.97 505.31 249.22H707.06C708.68 240.59 709.22 236.82 709.22 228.18L709.23 228.19ZM506.93 194.75C513.4 166.16 536.06 148.9 567.35 148.9C598.64 148.9 622.91 167.78 628.31 194.75H506.93Z"/>
-            <path d="M774.47 359.3H677.74L768.67 224.5L677.74 89.58H774.47L865.4 224.5L774.47 359.3Z"/>
-            <path d="M887.42 213.6L971 89.53H874.27L839.05 141.84L887.42 213.6Z"/>
-            <path d="M838.91 307.28C838.94 307.34 855.32 331.19 855.32 331.19C871.16 356.03 891.48 367.84 915.71 367.92C940.83 367.47 958.73 345.2 965.29 337.4C965.29 337.39 952.89 326.48 937.53 308.24C916.61 283.4 888.44 237.24 887.37 235.31L838.91 307.29V307.28Z"/>
-          </g>
-        </svg>
+      <button class="plex-tab-main" id="plexTabBtn" type="button" title="Plex Media Server" aria-label="Plex Media Server">
+        <span class="plex-source-name">PLEX</span>
       </button>
       <div class="searchrow" id="plexSearchRow">
         <input id="search" type="search" placeholder="Search movies or shows…" data-i18n-placeholder="ui.177" autocomplete="off">
@@ -2346,6 +2428,12 @@ video{
         <button id="channelPickerClose" type="button"><span data-i18n="ui.030">Close</span></button>
       </dialog>
       <div id="saveStatus" class="note" role="status"></div>
+      <div class="project-attribution">
+        <strong>piumaStream 1.1.0</strong>
+        <p data-i18n="brand.disclaimer">Independent open-source project. Not affiliated with, endorsed by or sponsored by Plex or Amazon.</p>
+        <p data-i18n="brand.trademarks">Third-party trademarks belong to their respective owners and are referenced only to identify compatibility.</p>
+        <p data-i18n="brand.network">For trusted private networks only. Do not expose this application directly to the Internet.</p>
+      </div>
       <!-- Pulsanti -->
       <div class="settings-actions">
         <button class="apply-btn" id="connect" type="button" hidden><span data-i18n="ui.033">Save and close</span></button>
@@ -2566,7 +2654,7 @@ const englishFallback = {
   "ui.087": "Changing track…",
   "ui.088": "Changing quality…",
   "ui.089": "Connecting…",
-  "ui.090": "Plex and TV configuration",
+  "ui.090": "piumaStream configuration",
   "ui.091": "Language unavailable",
   "ui.092": "Server unreachable",
   "ui.093": "Configure the Plex server",
@@ -2695,7 +2783,11 @@ const englishFallback = {
   "content.show": "TV show",
   "fullscreen.enter": "Enter fullscreen",
   "fullscreen.exit": "Exit fullscreen",
-  "fullscreen.error": "Fullscreen is not available in this browser."
+  "fullscreen.error": "Fullscreen is not available in this browser.",
+  "brand.disclaimer": "Independent open-source project. Not affiliated with, endorsed by or sponsored by Plex or Amazon.",
+  "brand.trademarks": "Third-party trademarks belong to their respective owners and are referenced only to identify compatibility.",
+  "brand.network": "For trusted private networks only. Do not expose this application directly to the Internet.",
+  "theme.piuma": "piumaStream (Default)"
 };
 let languageCatalog = {English:{locale:'en',translations:englishFallback}};
 let languageLocale = 'en';
@@ -2963,13 +3055,14 @@ updateFullscreenButton();
 
 // Recupera o genera l’identificativo persistente del client Plex.
 function getPlexClientId(){
+  // Chiave storica conservata per non registrare nuovamente i client esistenti.
   const storageKey = 'plex-tv-client-id';
 
   try{
     let id = localStorage.getItem(storageKey);
 
     if(!id){
-      id = 'plex-tv-' + Date.now().toString(36) +
+      id = 'piumastream-' + Date.now().toString(36) +
         '-' + Math.random().toString(36).slice(2,12);
 
       localStorage.setItem(storageKey, id);
@@ -2977,7 +3070,7 @@ function getPlexClientId(){
 
     return id;
   }catch(e){
-    return 'plex-tv-' + Date.now().toString(36) +
+    return 'piumastream-' + Date.now().toString(36) +
       '-' + Math.random().toString(36).slice(2,12);
   }
 }
@@ -3033,8 +3126,8 @@ function detectPlexDevice(){
   }
 
   return {
-    'X-Plex-Product': 'Plex e TV',
-    'X-Plex-Version': '1.0',
+    'X-Plex-Product': 'piumaStream',
+    'X-Plex-Version': '1.1.0',
     'X-Plex-Platform': platform,
     'X-Plex-Device': device,
     'X-Plex-Device-Name': device + ' - ' + browser,
@@ -3317,37 +3410,86 @@ async function refreshLibrary(key, name, requestKey){
   }
 }
 
-// Accept only static SVG geometry and safe presentation attributes.
-// Legge e valida un logo SVG integrato nella configurazione.
-function integratedLogo(id){
- const logos=appConfig?.svgLogos;
- id=String(id||'').trim();
- if(!logos||!Object.prototype.hasOwnProperty.call(logos,id)||typeof logos[id]!=='string')return null;
- const doc=new DOMParser().parseFromString(logos[id],'image/svg+xml');
- const root=doc.documentElement, ns='http://www.w3.org/2000/svg';
- if(doc.doctype||root.localName!=='svg'||root.namespaceURI!==ns||doc.querySelector('parsererror'))return null;
- const tags=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','title','desc']);
- const attrs=new Set(['viewBox','width','height','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','d','points','transform','fill','fill-rule','fill-opacity','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-miterlimit','stroke-dasharray','stroke-dashoffset','stroke-opacity','opacity','clip-rule','preserveAspectRatio','vector-effect']);
- // Copia ricorsivamente soltanto gli elementi e attributi SVG consentiti.
- function copy(node){
-  if(node.namespaceURI!==ns||!tags.has(node.localName))return null;
-  const out=document.createElementNS(ns,node.localName);
-  for(const a of node.attributes){
-   if(!a.namespaceURI&&attrs.has(a.name)&&!/url\s*\(|[\\]/i.test(a.value))out.setAttribute(a.name,a.value);
+// Valida un SVG personale e ricostruisce solo geometria e attributi statici consentiti.
+function sanitizeIntegratedLogo(markup){
+  if(typeof markup !== 'string' || !markup.trim()) return null;
+
+  const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+  const root = doc.documentElement;
+  const ns = 'http://www.w3.org/2000/svg';
+
+  if(doc.doctype || root.localName !== 'svg' || root.namespaceURI !== ns || doc.querySelector('parsererror')) return null;
+
+  const tags = new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','title','desc']);
+  const attrs = new Set(['viewBox','width','height','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','d','points','transform','fill','fill-rule','fill-opacity','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-miterlimit','stroke-dasharray','stroke-dashoffset','stroke-opacity','opacity','clip-rule','preserveAspectRatio','vector-effect']);
+
+  // Copia ricorsivamente soltanto gli elementi SVG consentiti.
+  function copy(node){
+    if(node.namespaceURI !== ns || !tags.has(node.localName)) return null;
+
+    const out = document.createElementNS(ns, node.localName);
+
+    for(const a of node.attributes){
+      if(!a.namespaceURI && attrs.has(a.name) && !/url\s*\(|[\\]/i.test(a.value)){
+        out.setAttribute(a.name, a.value);
+      }
+    }
+
+    for(const child of node.children){
+      const safe = copy(child);
+      if(safe) out.append(safe);
+    }
+
+    if(['title', 'desc'].includes(node.localName)) out.textContent = node.textContent;
+    return out;
   }
-  for(const child of node.children){const safe=copy(child);if(safe)out.append(safe);}
-  if(['title','desc'].includes(node.localName))out.textContent=node.textContent;
-  return out;
- }
- const svg=copy(root);
- if(!svg||!svg.querySelector('path,rect,circle,ellipse,line,polyline,polygon'))return null;
- svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
- return svg;
+
+  const svg = copy(root);
+
+  if(!svg || !svg.querySelector('path,rect,circle,ellipse,line,polyline,polygon')) return null;
+
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  return svg;
 }
-// Determina il logo da usare per uno slot TV.
-function slotLogo(slot,playlist){
-  const id=slot.tvgId.trim();
-  return {svg:integratedLogo(id)||(!httpUrl(slot.logo)&&integratedLogo(slot.logo)),url:playlist?.entries.get(id)?.logo||httpUrl(slot.logo)||playlist?.entries.get(slot.logo)?.logo||''};
+
+// Recupera un logo personale tramite TVG-ID, incluso quello riservato a Plex.
+function integratedLogo(id){
+  const logos = appConfig?.svgLogos;
+  id = String(id || '').trim();
+
+  if(!logos || !Object.prototype.hasOwnProperty.call(logos, id)) return null;
+  return sanitizeIntegratedLogo(logos[id]);
+}
+
+// Usa il TVG-ID riservato "plex" oppure mostra la semplice etichetta PLEX.
+function renderPlexSourceLogo(){
+  const button = $('plexTabBtn');
+  const svg = integratedLogo('plex');
+
+  if(svg){
+    svg.classList.add('plex-source-logo');
+    button.replaceChildren(svg);
+    return;
+  }
+
+  const label = document.createElement('span');
+  label.className = 'plex-source-name';
+  label.textContent = 'PLEX';
+  button.replaceChildren(label);
+}
+
+// Determina il logo dello slot TV, escludendo l'identificativo riservato a Plex.
+function slotLogo(slot, playlist){
+  const id = slot.tvgId.trim();
+  const customLogo = String(slot.logo || '').trim();
+  const primarySvg = id === 'plex' ? null : integratedLogo(id);
+  const fallbackSvg = customLogo !== 'plex' && !httpUrl(customLogo) ? integratedLogo(customLogo) : null;
+
+  return {
+    svg: primarySvg || fallbackSvg,
+    url: playlist?.entries.get(id)?.logo || httpUrl(slot.logo) || playlist?.entries.get(slot.logo)?.logo || ''
+  };
 }
 // Costruisce le righe di configurazione dei canali TV.
 function renderSlots(){
@@ -3546,6 +3688,9 @@ async function loadConfig(){
 
     const name = document.createElement('span');
     name.textContent = theme.name;
+    if(theme.id === 'piuma-dark'){
+      name.dataset.i18n = 'theme.piuma';
+    }
 
     button.append(dot, name);
     button.addEventListener('click', ()=>applyTheme(theme.id));
@@ -3901,26 +4046,62 @@ function createPoster(item,contextual){
   img.addEventListener('load',ready,{once:true});img.addEventListener('error',fallback,{once:true});
   if(contextual){
     const b=document.createElement('button');b.type='button';b.className='content-more';b.classList.toggle('is-watched',watchStatus(item) === 'completed');b.setAttribute('aria-label','Opzioni '+itemTitle(item));b.setAttribute('aria-expanded','false');
-    const gradient='poster-gradient-'+(++posterSequence);
-    // Arco concavo da 100x100 px con gradiente radiale inverso:
-    // opacità del 100% nel vertice inferiore destro e dello 0%
-    // lungo l'intero arco. Tre lineette bianche a dimensione fissa.
-    b.innerHTML=`
-      <svg viewBox="0 0 100 100" aria-hidden="true">
+    const foldId = 'poster-fold-' + (++posterSequence);
+    const shadowId = foldId + '-shadow';
+
+    // Disegna una piega compatta con ombra semitrasparente.
+    // Il triangolo indica lo stato di visione del contenuto.
+    // Le lineette mantengono dimensioni e spessore originali.
+    b.innerHTML = `
+      <svg viewBox="0 0 48 48" aria-hidden="true">
         <defs>
-          <radialGradient id="${gradient}"
-            gradientUnits="userSpaceOnUse"
-            cx="0" cy="0" r="141.421356">
-            <stop offset="70.710678%" stop-color="var(--menu-fill)" stop-opacity="0"/>
-            <stop offset="100%" stop-color="var(--menu-fill)" stop-opacity="1"/>
-          </radialGradient>
+          <linearGradient id="${foldId}"
+            x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#AAB1B9"/>
+            <stop offset="30%" stop-color="#747D87"/>
+            <stop offset="65%" stop-color="#464E57"/>
+            <stop offset="100%" stop-color="#252B32"/>
+          </linearGradient>
+
+          <filter id="${shadowId}"
+            x="-40%" y="-40%"
+            width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2"/>
+          </filter>
         </defs>
-        <path d="M100 0V100H0 A100 100 0 0 0 100 0Z"
-          fill="url(#${gradient})"/>
-        <path d="M87 81H94M82 87H94M77 93H94"
-          fill="none" stroke="#fff" stroke-width="2"
+
+        <!-- Ombra proiettata sulla locandina -->
+        <path
+          d="M48 4 Q34 30 12 48
+             Q23 35 20 21
+             Q36 20 48 4Z"
+          fill="#000"
+          opacity="0.6"
+          transform="translate(-2 -2)"
+          filter="url(#${shadowId})"/>
+
+        <!-- Triangolo del menu completamente opaco -->
+        <path
+          d="M48 4 V48 H12
+             Q34 30 48 4Z"
+          fill="var(--menu-fill)"/>
+
+        <!-- Superficie della pagina ripiegata -->
+        <path
+          d="M48 4 Q34 30 12 48
+             Q23 35 20 21
+             Q36 20 48 4Z"
+          fill="url(#${foldId})"/>
+
+        <!-- Icona del menu contestuale -->
+        <path
+          d="M35 29H42 M30 35H42 M25 41H42"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2"
           stroke-linecap="round"/>
       </svg>`;
+
     b.contentItem=item;
     b.addEventListener('click',e=>{e.stopPropagation();if(contentMenuAnchor===b){closeContentMenu();return;}openContentMenu(b,item);});wrap.append(b);
   }
@@ -5808,40 +5989,84 @@ function renderToolbarPreview(){
  if(appConfig && $('setup').classList.contains('open')) renderToolbar(true);
  updateSettingsDirty();
 }
-// Costruisce i pulsanti Plex e TV nella barra superiore.
-function renderToolbar(preview=false){
- if(!appConfig)return;
- const nav=document.querySelector('.channels');let count=0;
- const enabled=preview?$('plexEnabled').checked:!!appConfig.plexEnabled;
- const slots=preview?draftSlots:appConfig.channels;
- const playlist=preview?draftPlaylist:activePlaylist;
- const plexTab=$('plexTabBtn').parentElement;
- plexTab.hidden=!enabled;
- nav.classList.toggle('plex-visible',enabled);
- for(let i=0;i<10;i++){const slot=slots[i]||emptySlot(),key='slot'+(i+1),b=nav.querySelector('[data-view="'+key+'"]');let entry=null;
- if(slot.enabled==='1'&&slot.name.trim()&&httpUrl(slot.url))entry={name:slot.name.trim(),url:httpUrl(slot.url),logo:slotLogo(slot,playlist).url};
- b.hidden=!entry;b.replaceChildren();if(!preview)delete STREAMS[key];if(!entry)continue;count++;if(!preview)STREAMS[key]={title:entry.name,url:entry.url,logo:entry.logo||''};b.title=entry.name;b.setAttribute('aria-label',entry.name);
- const svg=slotLogo(slot,playlist).svg;if(svg){b.append(svg);}else if(entry.logo){const img=document.createElement('img');img.src=entry.logo;img.alt=entry.name;img.referrerPolicy='no-referrer';img.onerror=()=>{if(img.parentNode===b)b.textContent=entry.name};b.append(img);}else b.textContent=entry.name;
- }
- // Distribuzione mobile: righe bilanciate, senza modificare il layout desktop.
- const patternsOn=[[],[1],[2],[3],[4],[2,3],[3,3],[3,4],[4,4],[3,3,3],[3,3,4]];
- const patternsOff=[[0],[1],[2],[1,2],[2,2],[2,3],[3,3],[2,2,3],[2,3,3],[3,3,3],[3,3,4]];
- const pattern=(enabled?patternsOn:patternsOff)[count];
- const visibleSlots=Array.from(nav.querySelectorAll('.slot-button:not([hidden])'));
- let offset=0;
- pattern.forEach((size,row)=>{
-   const withSettings=!enabled && row===pattern.length-1;
-   if(!size)return;
-   const reserved=8*(size-1)+(withSettings?54:0);
-   for(const button of visibleSlots.slice(offset,offset+size)){
-     button.style.setProperty('--mobile-order',String(row+2));
-     button.style.setProperty('--mobile-width',`calc((100% - ${reserved}px) / ${size} - 0.02px)`);
-   }
-   offset+=size;
- });
- $('toggleSetup').style.setProperty('--mobile-order',enabled?'1':'99');
- nav.classList.toggle('no-tv',!count);
- if(!preview)updatePlexSearchVisibility();
+// Costruisce i pulsanti Plex e TV, applicando i loghi personali della configurazione.
+function renderToolbar(preview = false){
+  if(!appConfig) return;
+
+  const nav = document.querySelector('.channels');
+  let count = 0;
+  const enabled = preview ? $('plexEnabled').checked : !!appConfig.plexEnabled;
+  const slots = preview ? draftSlots : appConfig.channels;
+  const playlist = preview ? draftPlaylist : activePlaylist;
+  const plexTab = $('plexTabBtn').parentElement;
+
+  renderPlexSourceLogo();
+  plexTab.hidden = !enabled;
+  nav.classList.toggle('plex-visible', enabled);
+
+  for(let i = 0; i < 10; i++){
+    const slot = slots[i] || emptySlot();
+    const key = 'slot' + (i + 1);
+    const b = nav.querySelector('[data-view="' + key + '"]');
+    let entry = null;
+    let svg = null;
+
+    if(slot.enabled === '1' && slot.name.trim() && httpUrl(slot.url)){
+      const logo = slotLogo(slot, playlist);
+      entry = {name: slot.name.trim(), url: httpUrl(slot.url), logo: logo.url};
+      svg = logo.svg;
+    }
+
+    b.hidden = !entry;
+    b.replaceChildren();
+    if(!preview) delete STREAMS[key];
+    if(!entry) continue;
+
+    count++;
+    if(!preview) STREAMS[key] = {title: entry.name, url: entry.url, logo: entry.logo || ''};
+    b.title = entry.name;
+    b.setAttribute('aria-label', entry.name);
+
+    if(svg){
+      b.append(svg);
+    }else if(entry.logo){
+      const img = document.createElement('img');
+      img.src = entry.logo;
+      img.alt = entry.name;
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = () => {
+        if(img.parentNode === b) b.textContent = entry.name;
+      };
+      b.append(img);
+    }else{
+      b.textContent = entry.name;
+    }
+  }
+
+  // Distribuzione mobile: righe bilanciate, senza modificare il layout desktop.
+  const patternsOn = [[], [1], [2], [3], [4], [2,3], [3,3], [3,4], [4,4], [3,3,3], [3,3,4]];
+  const patternsOff = [[0], [1], [2], [1,2], [2,2], [2,3], [3,3], [2,2,3], [2,3,3], [3,3,3], [3,3,4]];
+  const pattern = (enabled ? patternsOn : patternsOff)[count];
+  const visibleSlots = Array.from(nav.querySelectorAll('.slot-button:not([hidden])'));
+  let offset = 0;
+
+  pattern.forEach((size, row) => {
+    const withSettings = !enabled && row === pattern.length - 1;
+    if(!size) return;
+
+    const reserved = 8 * (size - 1) + (withSettings ? 54 : 0);
+
+    for(const button of visibleSlots.slice(offset, offset + size)){
+      button.style.setProperty('--mobile-order', String(row + 2));
+      button.style.setProperty('--mobile-width', `calc((100% - ${reserved}px) / ${size} - 0.02px)`);
+    }
+
+    offset += size;
+  });
+
+  $('toggleSetup').style.setProperty('--mobile-order', enabled ? '1' : '99');
+  nav.classList.toggle('no-tv', !count);
+  if(!preview) updatePlexSearchVisibility();
 }
 // Mostra la vista Plex e aggiorna i contenuti.
 async function showPlex(){
@@ -6222,42 +6447,57 @@ $('nextEpisodeBtn').addEventListener('click',()=>{
   navigateEpisode(1);
 });
 
-// --- Barra di stato contestuale: icone SVG inline e stato dei servizi ---
-const headerIcons={
-  idle:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-  plex:'<path transform="translate(-5.14 -5.14) scale(.857)" fill="currentColor" stroke="none" d="M20,34h0A14,14,0,0,1,6,20H6A14,14,0,0,1,20,6h0A14,14,0,0,1,34,20h0A14,14,0,0,1,20,34Zm0-23.06H15.06L20,20l-4.94,9.06H20L25.76,20Z"/>',
-  tv:'<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m7 2 5 5 5-5"/>',
-  setup:'<path d="m9 3 1-2h4l1 2 3 2 2-.2 2 3.5-1.5 2v3l1.5 2-2 3.5-2-.2-3 2-1 2h-4l-1-2-3-2-2 .2-2-3.5 1.5-2v-3L2 8.3l2-3.5 2 .2z"/><circle cx="12" cy="12" r="3"/>'
-};
+// --- Barra di stato contestuale, separata dall’identità del progetto ---
 let headerTvStatus=t("ui.089");
 let headerPlexConnecting=false;
 let headerLibraryKeys=[];
-// Deriva titolo e messaggio dalla vista attiva, senza modificare il player.
+// Aggiorna solo titolo contestuale e stato; il marchio resta sempre visibile.
 function updateHeaderStatus(){
-  const view=document.querySelector('.channel.active')?.dataset.view;
-  let icon='idle', title='', message='';
+  const view = document.querySelector('.channel.active:not([hidden])')?.dataset.view;
+  let title = '';
+  let message = '';
+
   if($('setup').classList.contains('open')){
-    icon='setup';title=t("ui.002");message=t("ui.090");
-  }else if(view==='plex' && appConfig?.plexEnabled){
-    icon='plex';title='PLEX';
-    if(currentPlaybackItem && $('player').style.display==='block' && !$('playerBar').classList.contains('resume-open')){
-      const q=playbackQuality();
-      const audio=plexTracks(currentPlaybackItem,2);
-      const track=audio.find(plexTrackSelected)||audio[0];
-      message=[q.split('-')[0],(TRANSCODE_PROFILES[q].bitrate/1000).toLocaleString(languageLocale)+' Mbps',track?.language||track?.languageCode||t("ui.091")].join(' · ');
-    }else if(headerPlexConnecting)message=t("ui.089");
-    else if(plexConnected){const n=headerLibraryKeys.filter(k=>includedIds().map(String).includes(k)).length;message=t("ui.169",{count:n});}
-    else message=base&&token?t("ui.092"):t("ui.093");
+    title = t("ui.002");
+    message = t("ui.090");
+  }else if(view === 'plex' && appConfig?.plexEnabled){
+    title = 'PLEX';
+
+    if(currentPlaybackItem && $('player').style.display === 'block' && !$('playerBar').classList.contains('resume-open')){
+      const q = playbackQuality();
+      const audio = plexTracks(currentPlaybackItem, 2);
+      const track = audio.find(plexTrackSelected) || audio[0];
+      message = [
+        q.split('-')[0],
+        (TRANSCODE_PROFILES[q].bitrate / 1000).toLocaleString(languageLocale) + ' Mbps',
+        track?.language || track?.languageCode || t("ui.091")
+      ].join(' · ');
+    }else if(headerPlexConnecting){
+      message = t("ui.089");
+    }else if(plexConnected){
+      const n = headerLibraryKeys.filter(k => includedIds().map(String).includes(k)).length;
+      message = t("ui.169", {count: n});
+    }else{
+      message = base && token ? t("ui.092") : t("ui.093");
+    }
   }else if(view && STREAMS[view]){
-    icon='tv';title=STREAMS[view].title.toUpperCase();message=headerTvStatus;
+    title = STREAMS[view].title.toUpperCase();
+    message = headerTvStatus;
   }else{
-    const plex=!!appConfig?.plexEnabled, tv=Object.keys(STREAMS).length>0;
-    message=plex&&tv?t("ui.094"):tv?t("ui.095"):plex?t("ui.096"):t("ui.097");
+    const plex = !!appConfig?.plexEnabled;
+    const tv = Object.keys(STREAMS).length > 0;
+    message = plex && tv ? t("ui.094") : tv ? t("ui.095") : plex ? t("ui.096") : t("ui.097");
   }
-  const svg=$('brandIcon');
-  if(svg.dataset.icon!==icon){svg.dataset.icon=icon;svg.innerHTML='<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+headerIcons[icon]+'</g>';}
-  if($('brandTitle').textContent!==title)$('brandTitle').textContent=title;
-  if($('headerStatus').textContent!==message){$('headerStatus').textContent=message;$('headerStatus').title=message;}
+
+  if($('brandTitle').textContent !== title){
+    $('brandTitle').textContent = title;
+    $('brandTitle').title = title;
+  }
+
+  if($('headerStatus').textContent !== message){
+    $('headerStatus').textContent = message;
+    $('headerStatus').title = message;
+  }
 }
 // Gli eventi del video TV distinguono caricamento, buffering e riproduzione.
 function setHeaderTvStatus(message){headerTvStatus=message;updateHeaderStatus();}

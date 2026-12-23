@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<plexConfig>
+<piumastreamConfig>
+
+  <activeLanguage>English</activeLanguage>
+  <activeTheme>piuma-dark</activeTheme>
+
   <plexEnabled>0</plexEnabled>
   <server></server>
   <token></token>
@@ -86,9 +90,12 @@
 
   <svgLogos>
 
-    <!-- Custom SVG logos identified by TVG-ID.
-         Use currentColor to match the active theme.
-         Add new logo elements using the example below. -->
+    <!-- Optional custom SVG logos: add one logo element per identifier here,
+         with the SVG markup inside CDATA, as shown in the example below.
+         TV logos are selected by matching tvg-id to the channel's TVG-ID.
+         Use the reserved tvg-id="plex" for the Plex source button.
+         If the Plex SVG is missing or invalid, the button displays PLEX.
+         Use currentColor to match the active theme. -->
 
     <logo tvg-id="logo.test"><![CDATA[
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 76">
@@ -107,12 +114,43 @@
 
   </svgLogos>
 
-  <activeLanguage>English</activeLanguage>
-  <activeTheme>plex-dark</activeTheme>
-
   <themes>
 
-   <theme id="plex-dark" name="Plex (Default)" scheme="dark" font="IBM Plex Sans">
+    <theme id="piuma-dark" name="piumaStream (Default)" scheme="dark" font="Inter">
+      <colors>
+        <color name="bg" value="#25292E" />
+        <color name="panel" value="#2C3137" />
+        <color name="surface-soft" value="#343A41" />
+        <color name="text" value="#F2F4F5" />
+        <color name="muted" value="#BCC2C7" />
+        <color name="accent" value="#43C2D6" />
+        <color name="accent-hover" value="#65D2E2" />
+        <color name="border" value="#454D55" />
+        <color name="track" value="#48515A" />
+        <color name="input-bg" value="#30363D" />
+        <color name="white" value="#10272D" />
+        <color name="channel-bg" value="#373D44" />
+        <color name="channel-text" value="#F2F4F5" />
+        <color name="channel-border" value="#454D55" />
+        <color name="channel-hover" value="#424B53" />
+        <color name="channel-hover-border" value="#64717B" />
+        <color name="playerbar-bg" value="#2C3137" />
+        <color name="small-bg" value="#373D44" />
+        <color name="small-text" value="#F2F4F5" />
+        <color name="small-border" value="#454D55" />
+        <color name="small-hover" value="#424B53" />
+        <color name="episode-bg" value="#373D44" />
+        <color name="episode-text" value="#F2F4F5" />
+        <color name="episode-border" value="#454D55" />
+        <color name="episode-hover" value="#424B53" />
+        <color name="close-bg" value="#373D44" />
+        <color name="close-text" value="#F2F4F5" />
+        <color name="close-border" value="#454D55" />
+        <color name="close-hover" value="#424B53" />
+      </colors>
+    </theme>
+
+    <theme id="plex-dark" name="Plex" scheme="dark" font="IBM Plex Sans">
       <colors>
         <color name="bg" value="#101114" />
         <color name="panel" value="#1B1D22" />
@@ -419,4 +457,4 @@
     </theme>
 	
   </themes>
-</plexConfig>
+</piumastreamConfig>
